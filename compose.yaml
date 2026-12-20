@@ -1,0 +1,23 @@
+name: waddleby-site
+services:
+  website:
+    image: busybox:1.37
+    command: ["busybox", "httpd", "-f", "-p", "8080", "-h", "/site"]
+    ports: ["127.0.0.1:${WADDLEBY_SITE_PORT:-8090}:8080"]
+    volumes:
+      - ./index.html:/site/index.html:ro
+      - ./docs:/site/docs:ro
+      - ./assets:/site/assets:ro
+    read_only: true
+    user: "10001:10001"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/docs/"]
+      interval: 10s
+      start_period: 5s
+      timeout: 3s
+    logging:
+      driver: local
+      options: {max-size: 5m, max-file: "2"}

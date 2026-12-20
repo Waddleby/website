@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="round" data-buttons="pill" data-motion="on" data-ground="sky">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Meet Pip, your self-hosted AI assistant for Mac and iPhone. Keep plans, reminders and follow-ups together with Waddleby.">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<title>Waddleby — A little bird looking out for you</title>
+<link rel="canonical" href="https://waddleby.app/">
+<link rel="icon" href="assets/pip-face.svg">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="mast">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><img src="assets/pip-face.svg" alt="" width="40" height="40">Waddleby</a>
+    <nav aria-label="Main" id="navigation">
+      <a href="#tour">How it works</a>
+      <a href="docs/index.html">Documentation</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn small" href="docs/index.html#configure">Configure <i data-icon="diagonal"></i></a>
+    <button class="icon-only hamburger" aria-label="Menu" aria-controls="navigation" aria-expanded="false"><i data-icon="menu"></i></button>
+  </div>
+</header>
+<main id="content">
+  <section class="hero" data-enter aria-labelledby="headline">
+    <div class="scenery">
+      <div class="panorama">
+        <img fetchpriority="high" alt="" src="assets/bern.jpg" width="1984" height="793">
+        <div class="glints" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></div>
+      </div>
+    </div>
+    <svg class="plane" viewBox="0 0 282 144" aria-hidden="true">
+      <path d="M-6 106C68 180 175 102 128 70C85 42 79 138 174 83Q200 68 218 43" fill="none" stroke="#4d89bf" stroke-width="2" stroke-dasharray="5 7" stroke-linecap="round"/>
+      <g><path fill="#ff8a25" d="M201 27 276 5 238 66 228 41Z"/><path fill="#dc4a0b" d="m228 41-1 15 12-9 37-42Z"/><path fill="#ffba60" d="m219 37 57-32-48 36-1 15Z"/><path fill="#ff7313" d="m228 41 48-36-38 61Z"/></g>
+    </svg>
+    <svg class="swifts" aria-hidden="true" viewBox="0 0 162 93" fill="#3165a0">
+      <path d="M18 39q13-3 23 4 6-10 24-13-18 6-23 19-8-9-24-10Z"/>
+      <path d="M74 62q11-4 20 1 6-8 17-9-11 5-16 14-9-6-21-6Z"/>
+      <path d="M100 16q14 0 21 8 6-5 19-4-12 2-19 10-8-10-21-14Z"/>
+    </svg>
+    <div class="wrap intro">
+      <div class="greeting">
+        <button type="button" class="mascot" aria-label="Say hello to Pip">
+          <svg class="penguin" viewBox="0 0 1254 1254" aria-hidden="true">
+  <g id="feet" fill="#FF8000">
+    <path id="planted-foot" d="M401 1001C370 1023 318 1060 304 1090C289 1121 321 1135 371 1141C421 1147 479 1152 512 1140C542 1130 538 1108 518 1087L473 1041Z"/>
+    <path id="raised-foot" d="M730 1012L792 1094C809 1116 832 1116 859 1097C900 1068 962 1002 976 966C989 931 960 906 927 909C890 911 849 932 819 952Z"/>
+  </g>
+  <path class="flipper" fill="#0038ee" d="M870 598Q991 450 1031 479C1116 517 1013 710 884 794Z"/>
+  <path id="plumage" fill="#0038EE" d="M315 676
+    C222 582 245 435 321 325
+    C350 284 387 250 431 226
+    C416 211 397 205 376 198
+    C365 194 366 186 376 177
+    C403 149 452 138 504 159
+    C497 142 484 128 465 120
+    C447 113 455 101 473 91
+    C526 60 609 87 647 194
+    C801 212 951 345 934 534
+    Q907 670 923 766
+    C940 872 888 952 794 1005
+    C693 1062 535 1091 428 1063
+    C326 1036 288 961 324 847
+    C263 892 188 908 159 873
+    C125 831 201 729 315 676Z"/>
+  <path id="face-and-belly" fill="#FFF" d="M549 688
+    C455 680 379 604 389 498
+    C399 398 476 344 571 354
+    C622 359 664 389 695 434
+    C691 359 730 306 786 305
+    C860 304 907 394 904 482
+    C902 551 867 607 812 641
+    C870 685 901 775 875 848
+    C840 949 735 1016 627 1025
+    C524 1035 442 972 442 874
+    C442 800 488 739 549 688Z"/>
+  <g class="look"><g id="eyes" fill="#09102F">
+    <ellipse cx="583" cy="507.5" rx="36.4" ry="55.5" transform="rotate(-13 583 507.5)"/>
+    <ellipse cx="819.8" cy="449.5" rx="33" ry="53" transform="rotate(-13 819.8 449.5)"/>
+  </g>
+  </g><path id="beak" fill="#FF8000" d="M669 536C674 511 703 488 728 489C749 489 776 504 778 518C779 537 761 568 742 576C725 583 687 567 673 551C669 546 667 542 669 536Z"/>
+</svg>
+
+          <svg class="rays" aria-hidden="true" viewBox="0 0 40 38" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M5 17 9 4M15 22 30 10M21 31 36 29"/></svg>
+        </button>
+        <span id="hello" role="status">Grüessech!</span>
+      </div>
+      <h1 id="headline">A little bird<br>looking out <span>for you.<svg aria-hidden="true" viewBox="0 0 276 22" preserveAspectRatio="none"><path d="M4 18Q109-5 271 10Q143 6 28 21Q5 23 4 18Z" fill="currentColor"/></svg></span></h1>
+      <p>Pip is a self-hosted AI assistant for Mac and iPhone that remembers your plans and follows up when things change.</p>
+      <div class="actions">
+        <a class="btn primary" href="docs/index.html#quickstart">Get started <i data-icon="arrow"></i></a>
+        <a class="btn glass" href="#tour"><i data-icon="play"></i>Try the demo</a>
+      </div>
+    </div>
+    <div class="routes" role="group" aria-label="Choose a route for the demo">
+      <a href="#tour" data-trip="tram"><i data-icon="tram"></i>Take the tram</a>
+      <a href="#tour" data-trip="bike"><i data-icon="bike"></i>Go by bike</a>
+    </div>
+  </section>
+  <section class="tour" id="tour" tabindex="-1" aria-labelledby="tour-heading">
+    <div class="wrap columns">
+      <div>
+        <h2 id="tour-heading">A day in Bern<br>with Pip.</h2>
+        <p class="lead">Pick a ride to a photo shoot in the Old Town. See how Pip handles a mix-up with the studio.</p>
+        <div class="switch" role="group" aria-label="Travel by">
+          <button data-trip="tram" aria-pressed="true"><i data-icon="tram"></i>Tram</button>
+          <button data-trip="bike" aria-pressed="false"><i data-icon="bike"></i>Bike</button>
+        </div>
+        <div class="scenarios" role="group" aria-label="Explore the conversation">
+          <button aria-pressed="true" aria-controls="example" data-scene="0"><i data-icon="chat"></i>Start with a plan<i data-icon="next"></i></button>
+          <button aria-pressed="false" aria-controls="example" data-scene="1"><i data-icon="mail"></i>Catch a date mix-up<i data-icon="next"></i></button>
+          <button aria-pressed="false" aria-controls="example" data-scene="2"><i data-icon="bell"></i>Set a reminder<i data-icon="next"></i></button>
+        </div>
+      </div>
+      <div class="stage" data-route="tram">
+        <div class="window">
+          <div class="window-head">
+            <span class="lights" aria-hidden="true"></span>
+            <img src="assets/pip-face.svg" width="34" height="34" alt="">Pip
+          </div>
+          <div id="example" aria-live="polite" aria-atomic="true">
+            <div class="chat">
+              <div class="time">Tuesday, 09:12</div>
+              <p class="bubble owner">Let’s plan Thursday’s shoot in Bern. There’ll be six of us. We’re taking the tram to the Old Town.</p>
+              <p class="bubble">I’ve started a topic for the shoot and added a reminder to check the tram tickets.</p>
+              <button class="attachment" data-open="plan"><i data-icon="chat"></i>Bern day trip<i data-icon="next"></i></button>
+            </div>
+          </div>
+          <button id="continue">The studio replied <i data-icon="arrow"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="faq" id="faq" aria-labelledby="questions">
+    <div class="wrap columns">
+      <div><h2 id="questions">Good to know.</h2>
+        <a class="text-link" href="docs/index.html">Read the documentation<i data-icon="arrow"></i></a>
+      </div>
+      <div class="answers">
+        <details open><summary>Where does Waddleby run?</summary><p>You run the server on your own machine with Docker Compose. The native apps on your Mac and iPhone share one conversation through that server.</p></details>
+        <details><summary>Do I need a ChatGPT account?</summary><p>Yes. Sign in to a compatible ChatGPT account during <a href="docs/index.html#codex">Codex setup</a>. Waddleby checks one live reply before you start chatting.</p></details>
+        <details><summary>What stays on my server?</summary><p>Your database holds your chats, topics, tasks and memories. Pip sends relevant context to OpenAI when processing a request. <a href="docs/index.html#privacy">See what’s shared</a>.</p></details>
+        <details><summary>What happens when I send a booking confirmation?</summary><p>Pip can match it to a project, check the dates and update the budget. You can <a href="docs/index.html#topics/records">review the original and undo an update</a>. Nothing gets booked or paid automatically.</p></details>
+        <details><summary>Can Pip check on my home?</summary><p>Connect <a href="docs/index.html#home">Home Assistant</a> to sync all visible devices or select just a few. Pip learns familiar readings, groups changes and can flag updates or repairs. Try a <a href="docs/index.html#home/routines">routine</a> that checks for open windows when the last person leaves. Every device change requires <a href="docs/index.html#connectors">your approval in chat</a>.</p></details>
+        <details><summary>Can Pip send email for me?</summary><p>With <a href="docs/index.html#connectors/google-setup">Google Workspace</a> connected, Pip can compare a booking confirmation with your calendar and draft a reply. Sending is off by default. If enabled, every email still needs your approval in Chat or For You.</p></details>
+        <details><summary>Does Pip work when I close the app?</summary><p>Yes, while your server is running. Pip can <a href="docs/index.html#reminders/events">start work when a price drops</a>, <a href="docs/index.html#topics/scenarios">compare the full cost of two plans</a> and <a href="docs/index.html#topics/reviews">flag a project blocker</a>. Routine updates during quiet hours wait for your morning brief. You can <a href="docs/index.html#notifications">review Activity and set up Apple Push</a>.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">
+  <a class="brand" href="index.html"><img src="assets/pip-face.svg" width="40" height="40" alt="">Waddleby</a>
+  <a href="docs/index.html">Documentation</a><a href="docs/index.html#configure">Configuration generator</a><a href="#content">Back to top <i data-icon="up"></i></a>
+</div></footer>
+<dialog id="demo" aria-labelledby="demo-title">
+  <div class="dialog-top"><h3 id="demo-title"></h3><button class="icon-only" data-close aria-label="Close"><i data-icon="close"></i></button></div>
+  <div id="detail"></div>
+</dialog>
+</body></html>

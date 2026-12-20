@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="round" data-buttons="pill" data-motion="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Set up Waddleby, connect the Mac and iPhone apps, and explore topics, memory and reminders.">
+<title>Quickstart · Waddleby Docs</title>
+<link rel="canonical" href="https://waddleby.app/docs/">
+<link rel="icon" href="../assets/pip-face.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/docs.css">
+<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="../assets/configure.css?v=caddy1">
+<link rel="stylesheet" href="../assets/models.css?v=45a">
+<link rel="stylesheet" href="../assets/connections.css?v=45a">
+<script src="../assets/models.js?v=45a" defer></script>
+<script src="../assets/compose-profile.js?v=caddy1" defer></script>
+<script src="../assets/connections.js?v=caddy1" defer></script>
+<script src="../assets/compiler.js?v=caddy1" defer></script>
+<script src="../assets/bundle.js?v=45a" defer></script>
+<script src="../assets/configure.js?v=caddy1" defer></script>
+<script src="../assets/docs.js" defer></script>
+</head>
+<body class="docs">
+<a class="skip" href="#reader">Skip to guide</a>
+<header class="mast">
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../assets/pip-face.svg" width="40" height="40" alt="">Waddleby</a>
+    <a href="#quickstart" class="docs-label">Docs</a>
+    <button class="find" aria-label="Search documentation" aria-keyshortcuts="Control+k Meta+k"><i data-icon="search"></i><span>Search docs</span><kbd>⌘ K</kbd></button>
+    <a id="switch-guide" class="btn small" href="#configure"><i data-icon="tune"></i>Configure</a>
+    <button class="icon-only hamburger" aria-expanded="false" aria-label="Chapters" aria-controls="navigation"><i data-icon="menu"></i></button>
+  </div>
+</header>
+<div class="wrap guide">
+  <nav id="navigation" aria-label="Chapters">
+    <h2>Getting started</h2>
+    <a href="#quickstart"><i data-icon="bolt"></i>Quickstart</a>
+    <a href="#configure"><i data-icon="tune"></i>Setup generator</a>
+    <a href="#testing"><i data-icon="terminal"></i>Local testing</a>
+    <a href="#server"><i data-icon="server"></i>Self-hosting</a>
+    <a href="#apps"><i data-icon="phone"></i>Mac &amp; iPhone</a>
+    <a href="#codex"><i data-icon="terminal"></i>Codex setup</a>
+    <h2>Using Waddleby</h2>
+    <a href="#topics"><i data-icon="chat"></i>Chat &amp; topics</a>
+    <a href="#memory"><i data-icon="book"></i>Memory</a>
+    <a href="#reminders"><i data-icon="bell"></i>Tasks &amp; reminders</a>
+    <h2>Reference</h2>
+    <a href="#notifications"><i data-icon="bell"></i>Activity &amp; alerts</a>
+    <a href="#connectors"><i data-icon="plug"></i>Connectors &amp; tools</a>
+    <a href="#home"><i data-icon="server"></i>Home Assistant</a>
+    <a href="#settings-guide"><i data-icon="list"></i>Configuration files</a>
+    <a href="#operations"><i data-icon="server"></i>Backups &amp; upgrades</a>
+    <a href="#privacy"><i data-icon="shield"></i>Data &amp; privacy</a>
+    <a href="#help"><i data-icon="help"></i>Troubleshooting</a>
+  </nav>
+  <main id="reader" tabindex="-1">
+    <div id="crumbs"></div>
+    <article id="quickstart">
+      <h1>Quickstart</h1>
+      <p>Bring Pip to your Mac or iPhone. Start your own server, connect a device and plan a day in Bern.</p>
+      <div class="postcard" aria-hidden="true"><div class="stamp"><img src="../assets/pip.svg" alt="" width="90" height="90"></div></div>
+      <h2>Before you start</h2>
+      <p>Use the matching backend source, Docker Compose v2.24.4 or newer, Python 3 and a DNS hostname you control. Replace <code>pip.example.com</code> throughout. Choose <a href="#server/remote">how Caddy will get its certificate</a> before you start. For a separate test, follow <a href="#testing">Local testing</a>.</p>
+      <h2>Start with Docker Compose</h2>
+      <p>For a fresh source install, put these lines in a private <code>.env</code> next to the backend Dockerfile. On an existing server keep your project name and overlays. Place <code>compose.caddy.yaml</code> last. If you use the <a href="#configure">generator</a>, skip this example and use the downloaded files instead.</p>
+      <pre><code>COMPOSE_FILE=compose.yaml:compose.caddy.yaml
+WADDLEBY_HOST=pip.example.com</code></pre>
+      <p>For a private CA, add <code>WADDLEBY_CADDY_TLS="tls internal"</code> to that file. Run the following in the backend folder.</p>
+      <pre><code>chmod 600 .env
+python3 deploy/prepare.py
+docker compose config --quiet
+docker compose build
+docker compose up -d --wait nats agent
+docker compose exec agent codex login --device-auth
+docker compose up -d --wait
+docker compose logs chat</code></pre>
+      <p>Trust the <a href="#server/remote">Caddy root</a> first if you chose a private CA. Open <code>https://pip.example.com</code>. Find the one-time password in <code>docker compose logs chat</code>. Choose a different password within 30 minutes. Name the egg, then enter your own name. Each step adds a crack to the shell. Confirm your host login. If you use the separate ChatGPT plan provider, complete its login on the host before setup. Its local callback is separate from the HTTPS connector callbacks. Choose how you want replies, briefs and notifications to work, then link apps. Select a reply bubble to edit it. The conversation runs in this tab until you finish. While the egg wiggles, Dreamer turns your answers into reusable preferences. A second assistant configures your writing preferences, supported notification rules and bird color. Your explicit choices take priority. The egg hatches after preparation. Main Chat opens while your assistant prepares its introduction and checks any eligible apps. Setup answers stay out of your message history. Sign-in and account permissions save separately. Return to this page to edit personality, link accounts and manage tools. Keep models and project keys in your private Compose environment.</p>
+      <p>Open <strong>Settings → Connectors → Add → Connect account</strong> for each account. See <a href="#connectors/slack">Slack setup</a>, <a href="#connectors/google-setup">Google setup</a> or the <a href="#connectors/discord-setup">Discord account warning</a> before linking. Review permissions separately for each account.</p>
+      <p>To receive starting suggestions in Main Chat, allow the relevant tools for scheduled reads. Pip will include all eligible accounts automatically. You can select one or more suggestions, write your own answer or decline.</p>
+      <p>For <strong>meeting prep</strong>, ask Pip for a brief before meetings and turn on automatic Calendar checks with List events allowed. For <strong>meeting recaps</strong>, allow Search files and Read file content for scheduled tasks on the Drive containing your notes. In Calendar permissions, choose that Drive under After meetings. Waddleby looks for matching notes about 20 minutes after the meeting. Late or missing transcripts can be missed. Ask in Main Chat to check again. Follow-ups are drafts until you approve an external change.</p>
+      <p>In the browser, Chat opens by default. Open the menu next to your assistant to create a topic or filter the list. Press ⌘F or Ctrl+F to search. Use For You for decisions and your plan, Tasks for open work, and Artifacts for documents and shared files. Sent means the server accepted your message. Read means processing started. The bird shows what Pip is doing. Three dots appear while Pip writes, and the full reply appears together. Open Conversation details to see running and scheduled work under Tasks. Media groups photos and videos. Documents includes shared files. In Main Chat, Memory shows global notes. In a topic it shows only that topic’s notes.</p>
+      <p>In Settings, open Account to change your full name, preferred name, occupation and personal context. Choose your assistant’s name for appearance, reply style and instructions. Leave a choice on Default to let the assistant adapt. The example you write during setup helps your assistant learn how to reply. It can save a short preference, such as “Explain the impact. Offer practical alternatives.” You can edit or remove it under Saved instructions.</p>
+      <p>Use Your Day to check work hours and notification rules. On Apple devices, open Notifications. Choose Morning and lunch briefs to batch routine work updates at the start of work and at noon. If noon falls outside your work window, the second batch is halfway through your shift. Important alerts still respect quiet hours. After work holds routine personal updates until your workday ends.</p>
+      <p>Under your assistant’s name, pick the tone and level of detail. Expand Advanced reply settings to adjust warmth, enthusiasm, emoji, visual answers, headings and what to put first.</p>
+      <h3>Choose how your assistant sounds</h3>
+      <p>If Live voice is enabled, choose one of the three voices shown during setup. For the full list or a new voice, open <strong>Customize voice → All voices</strong> and select a voice or <strong>Generate a custom voice</strong>. For a custom voice, pick Male or Female, choose a personality or keep Match my answers, and select <strong>Generate voice</strong>. The description uses your selected tone, reply approach and delivery choices. Your examples, biography and chat history stay out of it. OpenAI saves the generated voice. Creating it can take a minute.</p>
+      <p><strong>Preview</strong> plays a short AI-generated sample without opening the microphone. Marin, Cedar and Coral include English samples you can replay without API charges. Other voices and previews with your custom settings use API credits and are labeled before playback. Finish setup to apply your choice. If creation times out, use <strong>Check saved voice</strong> before creating another.</p>
+      <p>To change it later, open <strong>Settings → your assistant → Voice mode</strong> on the web or <strong>Reply Style &amp; Voice → Voice mode</strong> on Apple. Choose a saved voice, or expand <strong>Customize voice</strong> to adjust the language and pace, then save. Advanced voice settings include accent, expressiveness, reply timing, interruptions, greeting, answer length and follow-up questions. Voice-only instructions go to OpenAI for calls. Keep private details out. Changes apply to the next call. On Apple you can override the shared voice and pace before starting a call.</p>
+      <p>In Security, change your password or add a passkey on a trusted HTTPS hostname. Changing your password signs out other browsers and cancels unused pairing codes. Remove paired devices separately under Devices. Lock the workspace when you leave a shared computer.</p>
+      <p>On Mac, open <strong>Artifacts</strong> in the sidebar to find saved documents and shared files across topics. Open <strong>Apps</strong> to see linked accounts and their permissions. Choose <strong>Manage apps</strong> to make changes in web settings.</p>
+      <p>Open <strong>What I learned</strong> to see why a schedule or priority changed. Undo a change there, or tell Pip what to do instead in Main Chat. Under <strong>Your day</strong>, preview the morning brief. Select a suggestion on your Mac, iPhone or iPad to review a draft before sending.</p>
+      <h2>Use the configuration generator instead</h2>
+      <p>Enter your DNS hostname and choose a certificate option. Follow the five steps, or choose <strong>Use defaults</strong> to review the remaining defaults. Select <strong>Download setup bundle</strong>. Extract the ZIP in your backend folder next to the Dockerfile. Keep <code>deploy/Caddyfile</code> in its subdirectory. If you customized that file, compare it before replacing it.</p>
+      <a class="launch" href="#configure"><i data-icon="tune"></i>Open configuration generator<i data-icon="arrow"></i></a>
+      <h2>Start the server</h2>
+      <p>Review the setup script, then run it from the backend folder. Prepare any <a href="#connectors/slack">Slack credentials</a>, <a href="#connectors/google-setup">Google OAuth JSON</a>, <a href="#notifications/apple">Apple key</a> or <a href="#settings-guide/read-only-tools">MCP tokens</a> on your host first.</p>
+      <pre><code>sh setup.sh</code></pre>
+      <p>Follow the ChatGPT device sign-in prompt on your host. Setup checks one live reply using your account. A successful HTTPS health check returns <strong>HTTP 204</strong>. Use <code>docker compose -f compose.waddleby.yaml logs chat</code> to find the first sign-in password.</p>
+      <aside>New requests can share relevant context with OpenAI. <a href="#privacy">Review your data settings</a> before your first conversation.</aside>
+      <h2>Connect a device</h2>
+      <p>Sign in to Waddleby. The first time, enter the temporary password from the chat service console and set your password. Choose the phone with a plus beside Settings in the sidebar to pair the Apple app. You can also use Settings → Devices → Pair device.</p>
+      <p>Select <strong>Pair device → Create setup code</strong>. For mobile pairing, enter an HTTPS address your device can reach, then tap <strong>Scan QR Code</strong> in Waddleby. You can also copy and paste the code on Mac, iPhone or iPad. Verify the address and choose <strong>Connect</strong>. Each code works once and expires in five minutes. Make a separate code for each device.</p>
+      <h2>Meet Pip</h2>
+      <p>Send your first message in Chat. Try this one.</p>
+      <blockquote>Let’s plan a day in Bern on Thursday. There are six of us. Start a topic for the trip and remind me at 8 that morning to bring the tram tickets.</blockquote>
+      <p>Open the topic from Pip’s reply. Check the reminder time and time zone before you close the app.</p>
+    </article>
+    <article id="testing">
+      <h1>Local testing</h1>
+      <p>Try the whole setup on your Mac with Docker Desktop, or on a Linux host. Sign in to ChatGPT when setup prompts you.</p>
+      <h2>Keep your existing server separate</h2>
+      <p>Use a clean backend copy with no existing <code>private/</code> or <code>.env</code>. Map <code>pip.test</code> to your test host in local DNS or your hosts file. In the <a href="#configure">generator</a>, enter <code>pip.test</code>, enable <strong>Use Caddy’s private CA</strong> and choose an unused HTTPS port such as 8443 under <strong>Server → Advanced</strong>. Extract the ZIP into that copy. For Google sign-in use a domain you own with a public suffix instead of <code>.test</code>.</p>
+      <p>Run these commands in that folder. The project name keeps test containers and volumes separate. Set it again if you open a new shell.</p>
+      <pre><code>export COMPOSE_PROJECT_NAME=waddleby-test
+docker compose -f compose.waddleby.yaml config --quiet
+sh setup.sh
+docker compose -f compose.waddleby.yaml ps
+curl --cacert ./Waddleby-root.crt -i https://pip.test:8443/readyz</code></pre>
+      <h2>Check sync</h2>
+      <p>Look for HTTP 204. Trust the <a href="#server/remote">public root</a>. Open <code>https://pip.test:8443/</code>, finish web setup and select <strong>Pair device</strong> to connect the <a href="#apps">Mac app</a>.</p>
+      <h2>Check AI and delivery</h2>
+      <p>Set a short quiet window when generating your test bundle. Check that Pip’s reply appears in the conversation.</p>
+      <blockquote>Remind me in two minutes to pack my tram pass.</blockquote>
+      <p>Send this during quiet hours, at least three minutes before they end. Check the time on the schedule card. Look for a deferred run in Activity and a morning brief in Chat when quiet hours end. Try an <a href="#home">optional connector</a> after these checks pass.</p>
+      <h2>Stop the test</h2>
+      <pre><code>docker compose -p waddleby-test -f compose.waddleby.yaml down</code></pre>
+      <p>This keeps your test data. Use the same directory and project name to start it again.</p>
+    </article>
+    <article id="server">
+      <h1>Self-hosting</h1>
+      <p>One private host runs the services that keep your conversation available across devices.</p>
+      <h2 data-key="remote">HTTPS with Caddy</h2>
+      <p>Use a DNS hostname such as <code>pip.example.com</code>. Enter only the hostname in the generator. The same HTTPS address drives web settings, passkeys, Apple pairing and OAuth callbacks. The generator includes Caddy and mounts <code>deploy/Caddyfile</code> from the backend. Only Caddy publishes a port. It proxies HTTP and WebSocket traffic to <code>chat:8080</code> inside Docker.</p>
+      <p><strong>Automatic public certificate.</strong> Point your domain’s DNS records to the correct address. Allow Caddy to reach its issuer and allow inbound TCP 443 for <a href="https://caddyserver.com/docs/automatic-https">certificate validation and renewal</a>. Use private DNS so your devices reach the host over the LAN or VPN. If public validation is unavailable, use the private CA option.</p>
+      <p><strong>Private CA.</strong> Choose this in the generator or add <code>WADDLEBY_CADDY_TLS="tls internal"</code> to the source installation’s private environment. Resolve the hostname on every device. The generated setup script exports <code>Waddleby-root.crt</code>. For source installs run the command below after starting the stack.</p>
+      <pre><code>docker compose cp caddy:/data/caddy/pki/authorities/local/root.crt ./Waddleby-root.crt
+openssl x509 -in Waddleby-root.crt -noout -fingerprint -sha256</code></pre>
+      <p>Verify the fingerprint on the server. Transfer only the public root through a trusted channel and trust it on each client. On iPhone or iPad, install the profile and enable full trust under <a href="https://support.apple.com/en-us/102390">Settings → General → About → Certificate Trust Settings</a>. Keep the private key on your server. Preserve <code>caddy_data</code> and <code>caddy_config</code> across restarts.</p>
+      <aside>The default proxy allows private client addresses. Keep a firewall in front of the host, particularly if Docker or another proxy rewrites client addresses. Keep the owner interface off the public internet. Do not run a second Caddy listener on the same port.</aside>
+      <h2>Check your installation</h2>
+      <p>For a generated installation run the following. For source overlays omit <code>-f compose.waddleby.yaml</code>. Use <code>--cacert ./Waddleby-root.crt</code> with curl when using a private CA. A 403 can mean Caddy received the request from outside a private address range.</p>
+      <pre><code>docker compose -f compose.waddleby.yaml ps
+curl -i https://pip.example.com/readyz</code></pre>
+      <p>Expect HTTP 204. If the certificate is pending, check Caddy’s logs, DNS and TCP 443. The migration job should exit successfully.</p>
+      <h2>Choose a port</h2>
+      <p>Keep 443 for automatic public certificates. A private CA deployment can use another HTTPS port in <strong>Server → Advanced</strong>. For example, use <code>https://pip.example.com:8443</code> for both clients and include <code>:8443</code> in every OAuth redirect URI. The proxy’s internal port stays at 443.</p>
+      <h2>How work moves</h2>
+      <p>The Go service stores chat history in PostgreSQL. The worker and Codex agent exchange work and streaming updates over NATS. Separate conversations can run in parallel. A follow-up to an active conversation can steer the current reply.</p>
+    </article>
+    <article id="apps">
+      <h1>Mac &amp; iPhone</h1>
+      <p>Use the native SwiftUI apps to pick up the same conversation on either device.</p>
+      <h2>Build the apps</h2>
+      <p>In the Apple source folder, open <code>Waddleby.xcodeproj</code> in Xcode 27.2. Select the Waddleby scheme and run on your Mac or iPhone simulator.</p>
+      <p>To build and verify both local bundles from the Apple folder, run</p>
+      <pre><code>sh build-local.sh</code></pre>
+      <h2>Connect to your host</h2>
+      <p>Choose <strong>Pair device</strong> in web settings. Check the server address before creating your setup code. Use the same trusted <a href="#server/remote">Caddy HTTPS address</a> on Mac, iPhone and iPad. Paste the code into the app, verify the destination and connect. The app saves its own device key in Keychain.</p>
+      <p>To switch servers, choose <strong>Settings → Server → Disconnect</strong>. Your conversation history stays on the server. If the connection drops, the app retries automatically and keeps unsent drafts on your device.</p>
+    </article>
+    <article id="codex">
+      <h1>Codex setup</h1>
+      <p>Use your ChatGPT account to enable replies, planning and follow-ups on your server.</p>
+      <h2>Sign in</h2>
+      <p>The <a href="#quickstart/start-the-server">setup script</a> starts the agent, checks for a session and prompts for device sign-in when needed. Complete the official login on your own device. Keep your code private.</p>
+      <h2>Check the connection</h2>
+      <p>From the backend folder, check the login inside the running container. Codex keeps its session in a Docker volume, separate from any login on the host.</p>
+      <pre><code>docker compose -f compose.waddleby.yaml exec agent codex login status</code></pre>
+      <p>If sign-in has expired, run <code>sh setup.sh</code> again. After sign-in, send a fresh question in Chat.</p>
+      <h2>Choose a model</h2>
+      <p>Open <strong>Models</strong> in the <a href="#configure">generator</a>. Choose Recommended unless you want to tune individual roles. Waddleby checks which models, reasoning levels and speeds your account supports. The recommended setup uses GPT-6.2 Sol for Wren’s first pass and GPT-6.3 Astra for the other roles. Direct conversations in Main Chat and topics use Priority when available. Background work runs at standard speed. Pip, Wren and Owl use low reasoning. Robin, Kite and Lark use medium, with high reasoning for complex Kite investigations. Open <strong>Models → Advanced</strong> to change a role’s model, reasoning or speed. The Lightweight preset uses Sol at standard speed. Thorough gives Robin and Lark more reasoning and raises Kite to High. You can change or disable Kite’s separate escalation profile. A custom model ID must be available to your account.</p>
+      <p>On Mac and iPhone, the phone button starts a live call with the microphone on, using your saved voice and pace. Live calls use API credits. To dictate an editable draft on your device, use the waveform in the message field. The timer starts when the call connects. During calls, Pip hands complex work to GPT-6.3 in the original chat. You can keep talking or hang up while it runs. External changes still require approval. Pip greets you first unless you choose <strong>Wait for me</strong>. OpenAI processes microphone audio and returns captions. Waddleby saves the transcript on your server when the call ends. It saves no raw audio.</p>
+      <p>Open <strong>Call ended</strong> on Mac, iPhone or web to see who said what. The first excerpt updates when the background model finishes the recap. Ask Pip about the call in that conversation to look up details. Captions can be incomplete, especially after interruptions. On web, keep the tab open until the call is saved and retry any failed upload before leaving.</p>
+      <p>Try “Wait for the hotel to confirm before preparing my arrival notes.” Pip can link tasks to expected outcomes, park an investigation until evidence arrives or schedule a private check-in with another worker. A check-in alone never authorizes a booking or a send.</p>
+      <p>For You can suggest a next step based on your existing tasks, promises or Home Assistant activity. Choose <strong>Dismiss suggestion</strong> to hide that example across devices, or <strong>Undo</strong> to restore it.</p>
+      <p>Right-click a message on Mac or touch and hold it on iPhone to choose <strong>Reply</strong>. Select the quote to return to the original. Use <strong>Answer in Composer</strong> for a specific question and <strong>Correct Answer</strong> to follow up on an earlier decision. Your original answer stays in history.</p>
+      <p>Ask for a chart, budget, comparison, timeline or map. Open the map only when you want to view locations with Apple Maps. A date picker and checklist let you review your choices before sending them.</p>
+      <p>Open a private review’s progress to inspect individual findings. Choose <strong>Review details</strong> to correct all active reviewers, exclude one, retry a failed part or cancel the group. In a topic’s Decisions section, <strong>Review impact</strong> prepares a message you can edit before sending.</p>
+      <p>When Pip asks a question, select one or more options as indicated. You can add a note or type a different answer. Choose <strong>Send Answer</strong> when you’re ready. Your choice stays on this device until you send it. Select the saved answer to see all the original options, with your selections marked. This view is read-only. It also works after you type your own answer or reopen the chat on another device.</p>
+      <p>If a reply asks for several approvals, open the group and select the actions you want. The button shows how many will run and how many will be skipped. Close the sheet to decide later. Pip returns to that conversation once they all settle and reports what happened. A further change requires a new approval. If a result is uncertain, check the original app before trying again.</p>
+      <p>Answering a question never sends an email or changes a device. A separate approval shows the exact action and lets you accept it once or decline.</p>
+      <p>Already have a project? Ask for a document, a change or research in Main Chat and name the topic. Pip can take the request there and leave you a link. If several topics match, choose one on the question card. Say “keep this in Main Chat” when you only want a quick answer.</p>
+      <p>Ask “Stress-test the itinerary, budget and risks before I commit.” Pip can run independent private reviews and combine them as soon as they finish. For a later return, specify a time. Open the progress line beneath the reply to read individual findings. While a group is collecting, send a correction to one reviewer or cancel its contribution.</p>
+      <p>Open the research heading to see reported sites and cited pages. Choose <strong>Open report</strong> to read the document. On Mac, choose <strong>Open in Window</strong> to work alongside chat. Choose <strong>Edit</strong> to change Markdown, review the differences and save a version. Select saved text in the editor and choose <strong>Ask Pip about selection</strong> to prepare a draft in the original conversation. Review it before sending. The version picker lets you compare and restore earlier text.</p>
+      <p>Give a topic a goal and a next step. When a manual task is ready, Pip can prepare a checklist or draft in <strong>Project Review</strong> without sending anything. A time-sensitive decision can get a later check before its deadline. Dismiss a draft to hide it until the work changes.</p>
+      <p>Open <strong>Research</strong> in the topic overview to compare report versions. The source list identifies new and removed links. A listing that becomes available again on the same dates can appear in For You. Always check availability before choosing.</p>
+      <p>Open <strong>Memory</strong> from the assistant profile to search a conversation’s notes and procedures. Choose <strong>Needs review</strong> for assumptions, conflicts and suggested skills. Where available, expand supporting messages before confirming, changing the category or forgetting a note. Skills never authorize external actions.</p>
+      <h3>Set work hours and personal boundaries</h3>
+      <p>In Main Chat, say “I work Monday to Friday from 09:00 to 17:00” and “Save routine personal updates for a brief called After work. Let important ones through.” Pip keeps working in the background. Work updates and questions wait for work hours unless critical. During work, important and critical personal updates can still reach you.</p>
+      <p>The brief follows the end of your workday in the server’s time zone. It appears only when there are updates to share. Quiet hours and existing delivery limits still apply. For a separate recurring agenda, ask for a named brief below.</p>
+      <p>Choose <strong>Project Context → Area → New Area…</strong> to add an area. Set hours and delivery rules in Notifications. Try “I lead Sample Studio at work” or “Save a preference for my Garden club area only. Use metric units in planting plans.” An area note can inform confirmed projects in that area. Notes kept in a single topic stay there. Unclassified items follow normal delivery rules and stay out of area-specific agendas.</p>
+      <h3>Choose your briefs</h3>
+      <p>Ask Pip in Main Chat, “Give me a Lunch brief at 12:30 on weekdays with pending decisions and today’s remaining meetings.” Or open a project and ask, “Every Friday at 16:00, send me a Wrap-up with completed tasks and next steps.”</p>
+      <p>Open <strong>Tasks → Routines</strong> to create, edit, pause or delete a routine. Choose a time in the server’s time zone, watch for changes, or check for meetings starting in the next 15 minutes. A condition like “A decision is pending” limits when the routine runs. Change watches start from the current snapshot.</p>
+      <p>Pick decisions, next steps, completed work, deadlines, reminders or follow-through. Follow-through surfaces stalled tasks, unanswered questions and newly cleared dependencies. Only Main Chat can combine visible projects or check a connected calendar. Choose <strong>Across projects</strong> to flag tight handoffs and overlapping plans. Costs in different currencies stay separate.</p>
+      <p>By default, named routines skip unchanged entries. Choose <strong>Full recap</strong> to see all matching items on each scheduled run. A focus like “Lead with the most urgent decision” guides Pip’s recommendation. If the recommendation is unavailable, the current facts can still arrive. Quiet hours delay delivery. Empty briefs stay silent.</p>
+      <p><strong>Post Preview</strong> adds a sample using current facts to the destination chat. It skips AI, push and delivery history. The built-in morning plan, evening recap and meeting notices remain independent. A routine can surface a draft. Open it to review the exact action before approving or declining.</p>
+      <p>For shorter replies, open web Settings, choose your assistant and set Level of detail to Brief. Ask for a different style for just one message whenever needed.</p>
+      <p>Photos appear in the message box as soon as an image preview is ready. You can send before local text recognition finishes. In that case Pip sees the image without extracted text. Open the sent thumbnail for Quick Look or use the menu to save the original. Reply counts jump to quoted or delayed answers in the loaded conversation.</p>
+      <p>When you repeat a workflow in one conversation, Pip can suggest a procedure in <strong>For You → Personal skills</strong>. Try summarizing two sets of workshop notes in the same format. Edit the proposed steps before enabling them. A saved procedure cannot authorize an action. You can pause or delete it at any time.</p>
+      <p>To teach Pip a local procedure, add a trusted <code>skills/&lt;name&gt;/SKILL.md</code> in the backend directory. The agent reads changes between turns. Keep private details and keys out of guides. They can reach the model and cannot grant new permissions. Run <code>go run ./cmd/waddleby eval --skills-dir ./skills</code> from the backend checkout to check the synthetic examples without using model quota.</p>
+    </article>
+    <article id="topics">
+      <h1>Chat &amp; topics</h1>
+      <p>Use Chat for the ongoing conversation. Give a plan its own topic when it needs dedicated notes, questions or tasks.</p>
+      <h2>Ask about projects</h2>
+      <blockquote>How much is left in the Japan trip budget?</blockquote>
+      <p>Name one project or both projects you want to compare in Main Chat. For example, “Do the dates for Japan trip overlap with Milan expo?” Pip can compare dates, budget totals, progress or recent choices. Each project must match uniquely. Open the relevant topic for its conversations, notebook, files and individual expenses.</p>
+      <p>When new evidence changes a decision, check <strong>For You</strong> for comparable options and the budget impact. A lower fare can require another hotel night. A newly verified cost can turn a hypothetical change into a saving. Review the underlying quote and compare before making a choice.</p>
+      <p>For a simple acknowledgement, Pip can react directly to your message. A reaction never grants permission. Follow-up questions and approvals stay on their original cards.</p>
+      <h2>Take meeting notes on Mac</h2>
+      <p>Open <strong>For You → Meeting notes</strong>, or choose <strong>Take notes</strong> next to a calendar event. Select the meeting app and language. Get everyone’s agreement before starting. Waddleby transcribes audio from the whole selected app, including other tabs. Headphones help prevent echo. Pip never joins your meeting.</p>
+      <p>On macOS 27.3 or later, turn on <strong>Settings → Notifications → Offer to take notes in Slack Huddles</strong>. Allow notifications. In <strong>System Settings → Privacy &amp; Security → System &amp; App Protection Override</strong>, add the running Waddleby app and choose only Slack. This grants control of Slack. Waddleby checks audio activity and looks for Huddle controls locally. It needs no Slack connector. Keep Waddleby running. Pause All and local quiet hours suppress prompts.</p>
+      <p>When you join a Huddle in Slack’s Mac app, choose <strong>Review</strong> or <strong>Skip</strong>. Review opens the audio options. Your microphone is off by default for Slack notes. If you include it, muting in Slack can still leave your microphone live in Waddleby. Confirm everyone agrees and choose <strong>Start taking notes</strong>. Notes opened from a prompt pause if the Huddle can’t be confirmed and go to review when Waddleby detects the end. You can always stop manually.</p>
+      <p>For optional Slack speaker suggestions, choose <strong>Suggest names from speaking tiles</strong> before starting and keep the full Huddle window open. During transcription, Waddleby reads profile labels inside participant tiles. Open <strong>Review speaker suggestions</strong> and expand a name to confirm or remove it for each turn. Confirm remaining turns together only if every label is correct. Gaps or a slow tile update can leave a speaker unnamed. When sharing, any unconfirmed label becomes Meeting. Overlap, a hidden grid or missing labels can leave a turn labelled Meeting.</p>
+      <p>Pause to stop capture temporarily. Choose <strong>Stop and review</strong> to correct words and identify speakers. Microphone and Meeting label the two audio sources. They cannot identify everyone in the room. Save a local copy before quitting the app. Discard clears the local draft.</p>
+      <p><strong>Hybrid</strong> is the default. After review, choose a conversation and select <strong>Share for recap</strong>. Only the reviewed text and meeting title are shared. Waddleby stores them on your server and uses OpenAI for the recap. The model receives the transcript without your chat history or connector access. Waddleby copies the original lines for commitments into a linked document. Review who promised what before acting. Pip can track an explicit promise from an identified speaker. Anonymous or uncertain turns remain in the recap for review. No follow-up is sent automatically.</p>
+      <p>Choose <strong>Keep on Mac</strong> for a local transcript without an AI recap. Use <strong>Save locally</strong> before quitting. Audio is never saved or uploaded by Waddleby. Each share supports up to 192 KiB of text. Longer transcripts need separately reviewed parts. If a send fails, retry it in Chat using the saved outbox entry.</p>
+      <h2>Use a Google Meet transcript</h2>
+      <p>Connect <strong>Google Meet</strong> separately using the <a href="#connectors/google-setup">Google Workspace instructions</a>. In that account’s permissions, set <strong>Check meet transcript</strong> and <strong>Read meet transcript</strong> to <strong>Always allow</strong> for Mac imports. This also allows Pip to use those tools in chat. Scheduled reads are a separate choice.</p>
+      <p>On Mac, open <strong>For You → Meeting notes → Google Meet</strong>. Choose your account, paste the link or meeting code and choose a time during that call. Use <strong>Check and import when ready</strong>. Keep the window open. Waddleby checks the same occurrence for up to four hours. It cannot start Google transcription for you. After the call, review the speaker labels and text before sharing. The imported text passes through your Waddleby server. No microphone access is needed.</p>
+      <p>For automatic recaps instead, enable scheduled reads for the Meet account. Under <strong>Google Calendar → Permissions</strong>, allow scheduled event checks and choose that Meet account under <strong>After meetings</strong>. This sends the transcript to the configured model automatically. On servers with Workspace Events and Pub/Sub configured, enable <strong>Check as soon as Google finishes a transcript</strong> to run sooner. A backup check looks for a finished transcript covering the meeting’s midpoint about 20 minutes after the scheduled end. If Google is still processing, Waddleby can check once more after 30 minutes. It skips missing, ambiguous or oversized results. An automatic recap and a manual share are separate requests.</p>
+      <p>The optional Chromium companion in the <code>extension</code> folder of the <code>waddleby-meet</code> repository offers a shortcut inside Meet. If Google isn’t transcribing, you can use the extension menu to collect visible captions with everyone’s agreement. Save the text file before closing the tab. Choose <strong>Review a text transcript</strong> on Mac to open it.</p>
+      <h2>When a reply takes longer</h2>
+      <p>Watch the typing indicator for progress. If the model is busy before it starts, Pip can try once more. For a failed reply, choose <strong>Try Again</strong> on the latest eligible message. The message stays in place on both devices, and the text you’re composing stays in the box.</p>
+      <p>If you see an unsent draft instead, check your connection and retry the send. You can check a failed turn in <a href="#notifications">Activity</a>. Retrying a reply never authorizes an external action.</p>
+      <h2>What runs in the background?</h2>
+      <p>You talk to Pip. Robin coordinates each topic. Wren sorts connector updates and can send a change straight to the worker investigating it. Kite checks evidence, Owl reviews preferences and Lark prepares briefs. These roles share one installation.</p>
+      <p>For example, a travel update can change a route comparison while you continue chatting. Open <strong>Activity → Background</strong> to see what ran. A private result can stay with its parent until it matters. A worker can ask you a question on a card in the topic. Answer there to continue the investigation.</p>
+      <h2>Start a topic</h2>
+      <p>Describe what you’re working on in Chat. Pip can create a topic and link to it directly in the reply.</p>
+      <blockquote>Let’s plan Thursday’s shoot in Bern. Start a topic and add a task to confirm the studio booking.</blockquote>
+      <h2>Delegate a project goal</h2>
+      <p>Pip can propose an ordered plan with prerequisites. Independent steps can proceed together. Pip can prepare any ready task when it matters most. You can review or change the plan in Tasks.</p>
+      <p>Open the topic inspector and select <strong>Tasks → Set a goal</strong>. In Balanced or Proactive mode, Pip can outline an empty project with up to five tasks, then prepare a draft for a ready step. Review the draft and mark the task complete when you have checked the result. Monitoring prices still requires an approved public scope. <strong>Stop managing</strong> leaves your tasks in place. Existing schedules and monitors have their own controls.</p>
+      <p>Use <strong>Pause</strong> to suspend the goal while keeping its plan. Resume when ready, or edit the goal to redirect Pip. Pip can flag a risk from recent project evidence and draft a response for you to review. <strong>Delegate research</strong> starts one public research run. Enter only the question you want sent to search providers. Pausing or stopping cancels unfinished goal research. It cannot recall searches already made.</p>
+      <h2>Run a workflow across apps</h2>
+      <p>Try “Plan a workflow for the spring exhibit. Prepare a Google Doc with an agenda, then create an event that includes its link.” Pip checks the available apps and proposes an ordered plan in the project. Ask for changes in the topic, then open <strong>Tasks → Review plan</strong>. Check the accounts, reorder or edit the steps and choose <strong>Start workflow</strong>. Until then, the draft stays idle.</p>
+      <p>Pause withdraws a pending review. Resume prepares a fresh one. If Pip needs more details before requesting approval, revise the current step without repeating the earlier ones. A write that was already submitted can still finish after you stop. Check its receipt.</p>
+      <p>In a project topic, open <strong>Tasks → New workflow</strong>. Start with an existing task list or ask Pip to outline the project first. Choose an account and action for each of two to six steps. Review any prefilled tasks. For a step that makes a change, optionally select the checkbox to mark the task complete when the app confirms success. A read or a denied request never completes the task. Include details like dates, recipients and the output to use from the previous step.</p>
+      <p>For example, create a Google Doc with the workshop agenda, prepare a Calendar event with its link, then draft an announcement in Slack. Review each request in the conversation or For You. Even an allowed read needs approval as part of a workflow. A later step can use confirmed results from earlier steps in this workflow.</p>
+      <p>A skipped, expired or uncertain action stops the remaining steps. A step that uses a previous result expires when that result becomes unavailable, including after a server restart. Stop an active workflow before archiving its topic. If more information is needed, stop the workflow and create a new one with just the remaining steps. Check the original app before retrying an uncertain action. <strong>Stop workflow</strong> blocks further approvals. It cannot recall an action already submitted. Workflows and scheduled project reviews have separate controls.</p>
+      <h2>Build a tool with Pip</h2>
+      <p>Open an app next to the conversation and ask Pip to revise it. On the web use the app’s chat view. On Mac open the app under Documents in the chat inspector. <strong>Edit</strong> shows a read-only preview with empty inputs while you type. Run the saved version to interact with it. Each new version, including a restore, starts with empty state and requires a new grant. Export any data you need before changing versions.</p>
+      <p>Ask for a chart, filterable table or a schematic route map using known coordinates. Pin an app for quick access. For a recurring check, ask Pip to include an alert condition, select a refresh interval and turn on <strong>Enable app alerts</strong>. The app alerts you once when the condition holds at a permitted scheduled check. If it clears, a later occurrence can alert again.</p>
+      <p>Try “Build a Python dashboard showing open commitments and completed tasks. Include a progress chart, filter and Excel download.” Review the requested inputs before running. The server supports JavaScript and a limited Python runtime. You can save plain reports as PDF, Word, Excel or PowerPoint. The export contains no macros. Run history shows the last twelve outcomes.</p>
+      <p>Find personal apps under <strong>Artifacts → Apps</strong> on the web and Mac, or <strong>Tasks → Personal apps</strong> on iPhone. Ask Pip to make a follow-up board for this topic with separate lists for your promises and replies you’re waiting for. Approve access to open commitments when you run it. A check date tells you when to follow up. The board cannot complete a commitment or send a message. Each new edition starts with fresh state and asks again for access.</p>
+      <p>Ask Pip to save an interactive artifact. For example, “Make a workshop calculator that remembers the guest count and shows the total at CHF 7 each.” Open the result in <strong>Artifacts</strong>. Inspect the source and requested data. Choose <strong>Once</strong>, <strong>Every 15 minutes</strong>, <strong>Hourly</strong> or <strong>Daily</strong>, then <strong>Run</strong>. The tool works on the server even when you close the app.</p>
+      <p>Buttons send named field values back to your server. Use ordinary data only. Never type passwords, tokens or pairing codes into a generated tool. Controls use the most recent connector snapshot. Run again to refresh it. A connector needs automatic read permission and the exact tool must be allowed. You can decline by leaving the tool idle.</p>
+      <p>Find active schedules and failed runs in <strong>Activity → Background tools</strong>. Stop cancels refreshes and keeps the last result. Clear result removes the saved state too. Editing or restoring source starts a new edition with fresh permissions and empty state. Save any results you need first. Custom tools require a connection to your server.</p>
+      <h2>Explore a table</h2>
+      <p>Ask for an itinerary or budget as a Markdown table. Open the document in <strong>Artifacts</strong> and choose <strong>Explore table</strong>. Filter rows, sort by a heading, edit cells and save a new version. Totals use the visible numeric cells. Use separate columns for different currencies. Put addresses in a Place column to open them in Maps. On Apple devices, Latitude and Longitude columns let you show pins. On the web you can open the visible route in Maps. Opening Maps shares the requested locations with Apple.</p>
+      <h2 data-key="overview">See the whole project</h2>
+      <p>Open the topic and select its name or mascot. On a Mac, press <strong>Shift–Command–O</strong> or click the topic name to keep a smaller overview beside your conversation. Look here for questions that need an answer, upcoming dates, progress, recent decisions, research and files.</p>
+      <h2 data-key="requirements">Set project requirements</h2>
+      <p>Open <strong>Topic Overview → Set Requirements</strong>. Add a maximum with a currency and price basis, travel dates, preferred airlines, accommodation and other requirements. You can also tell Pip what changed. Reopen the editor from the budget or date summary.</p>
+      <p>Turn on <strong>Use travel filters in web research</strong> if you want dates, airlines and accommodation added to public queries. When Pip changes those filters in chat, you decide whether to share them again. Your budget and private notes stay out of the automatic filters. Keep sensitive details out of public research questions.</p>
+      <h2 data-key="shortlists">Compare a shortlist</h2>
+      <blockquote>Compare three hotels near Tokyo Station from 12 to 14 April 2027. Show prices in CHF per night and what I’d give up by choosing the cheapest one.</blockquote>
+      <p>When the search finds comparable options, open the shortlist in the reply or Topic Overview. Review the sources and expand a price change to see earlier checks. Choose <strong>Select</strong> to update the project. A priced option can add an estimate to the budget. You can also dismiss an option and restore it later. No choice books, buys or sends anything.</p>
+      <p>Look in <strong>For You → Opportunities</strong> for savings and date changes. Check the original quote before acting. Flight savings cover the fare alone. A changed requirement can make an earlier comparison outdated. Dismiss the recommendation to hide the same offer.</p>
+      <h2 data-key="budget">Track a project budget</h2>
+      <p>Open <strong>Topic Overview → Planning → Budget</strong>. Set the group size and add an expense. Choose <strong>Shared by group</strong> for a room or rental car. Choose <strong>Each person</strong> for an individual ticket. Use <strong>Edit Limit</strong> to set a ceiling for the group or each person.</p>
+      <p>Move each line from estimated to selected, committed or actual. The forecast counts it once. A change in group size scales per-person estimates. Bills and committed amounts keep the original headcount. Different currencies stay separate.</p>
+      <h2 data-key="scenarios">Compare a plan before switching</h2>
+      <blockquote>Compare the current return fare of CHF 900 per person with a flight a day earlier at CHF 820. There are two of us. We would need one more night in a shared room at CHF 190.</blockquote>
+      <p>The flights save CHF 160 together. The extra night costs CHF 190, making the earlier trip CHF 30 more expensive. Open <strong>Compare a Plan</strong> to change the assumptions. Use an existing expense name to replace its estimate. Exclude a cost to leave it out of that alternative. Paid and committed costs stay in every plan.</p>
+      <p>Missing a rate? Choose <strong>Look up a missing price</strong> and give one public question for a single unit. The break-even figure is the total extra cost your savings could cover. Pip can use a scheduled check if the price matters to the decision. Keep identifying details out of the question. A quote needs a new check after 24 hours.</p>
+      <h2 data-key="decisions">Apply or undo a choice</h2>
+      <p>Choose <strong>Use This Plan</strong> or select an option on a shortlist. Pip updates the project budget and matching tasks, adds the decision to following documents and pauses related monitors. Check the estimate before booking. Changing a plan never pays, books or sends anything.</p>
+      <p>Choose <strong>Undo</strong> beside the latest decision to restore the previous plan. Once an affected item has been edited, Waddleby protects that newer work. External actions always require their own approval.</p>
+      <h2 data-key="reviews">Review an active project</h2>
+      <p>In <strong>Tasks</strong>, open a group of private reviews to correct a part, prioritize a queued check or cancel it. Prioritizing keeps the original return time. <strong>For You</strong> summarizes progress and upcoming work in your server’s time zone. Open today’s plan to change the order.</p>
+      <p>Ask about an earlier choice inside its topic to compare messages, research and document versions. Main Chat can check a named project’s recent decision and document titles. To bring a call back into the conversation, open the call recap and choose <strong>Continue in a Draft</strong>. Review the text before sending it.</p>
+      <p>Open <strong>Project Review</strong> in the overview, or follow a review in <strong>For You</strong>. Check deadlines, blockers, overruns, outdated facts and better alternatives. Use <strong>Check Now</strong> for a local review. Dismiss findings until they change.</p>
+      <p>Balanced checks every six hours. Proactive checks hourly. When project facts change, a scheduled review can decide whether anything needs your attention. Ordinary updates during quiet hours wait until morning. Quiet mode and Pause All suspend automatic reviews.</p>
+      <p>When two plans overlap, an event moves past a related date or a selected flight starts a day before check-in, Pip can check whether it matters. A linked review shows the dates and the other project. An overnight flight may already explain the gap. Both Balanced and Proactive can use a scheduled AI check for a new conflict.</p>
+      <h2>Update a plan</h2>
+      <p>Open the topic and change a detail. You can send another message while Pip is working. If a question appears, answer it on the card so the question and your decision stay together.</p>
+      <blockquote>Our trip has moved from April 4 to April 12. Keep the same budget and shift the flights, hotels and itinerary by eight days.</blockquote>
+      <p>You can also tell Pip in Main Chat. When the destination is clear, Pip can record the new decision in the topic, stop work using the old dates and start a replacement search. Open <strong>Overview</strong> to check what changed. If a task needs a new plan, review it before restarting it. A suggestion alone should leave the plan in place.</p>
+      <h2>Research a decision</h2>
+      <p>While research is scheduled or running, open the button beside Call. The spinning number counts active researchers. Main Chat shows active work across topics. When the last check finishes, the button disappears. Select the topic name and open <strong>Research &amp; Monitors</strong> for findings, search terms and sources, even before your next brief.</p>
+      <p>For separate reports, try “Research rail passes and hotel locations independently.” Checks can run together when capacity and your daily allowance permit.</p>
+      <blockquote>Compare direct trains and flights, find a hotel near the station and put the options in one itinerary.</blockquote>
+      <p>Pip can split a public research question into two to four smaller searches and combine their findings in the topic. Each search gets its own public brief and no private chat history or write tools. Check progress in <strong>Schedules</strong> and cancel there to stop the group. The server reserves one scheduled check per part plus one for the summary. When only a smaller budget remains, Pip can run one combined check instead.</p>
+      <h2 data-key="records">Turn a confirmation into a project update</h2>
+      <p>Drop a receipt, invoice, ticket or confirmation into a topic, or send it in Chat. Pip can match an existing project. If the destination is unclear, open <strong>For You → Project updates</strong> to choose or create a project.</p>
+      <blockquote>Lake Hotel confirmed LH-4392 for April 3, 2027 to April 7, 2027. Total CHF 640. Deposit paid CHF 120. Free cancellation until March 25, 2027.</blockquote>
+      <p>Open the source link under the reply. The budget counts CHF 120 as paid and CHF 520 as outstanding. A cancellation removes the unpaid balance. The deposit stays recorded until there’s evidence of a refund.</p>
+      <p>Choose <strong>Overview → Planning → Timeline &amp; Changes</strong>. Timeline shows dates in order. Changes shows what Pip updated and the source excerpts. Review lets you resolve a difference or keep the previous version. If you edit a cost while a question is open, choose <strong>Recalculate</strong> to see the new comparison. An eligible <strong>Undo Update</strong> restores the previous local details.</p>
+      <p>Pip can remind you before a deadline, including a cancellation window, permit filing or check-in. Ask for a specific lead time, or say “Keep the deadline without a reminder.” Quiet hours can move a notice earlier or hold it for the morning brief. A correction or payment can withdraw an obsolete reminder. No reminder makes a payment or changes a booking.</p>
+      <p>When there is a matching completed public search, Pip can reuse that question to check for a lower total until the cancellation deadline. Otherwise choose <strong>Watch for a Lower Price</strong> and write a public question. Omit personal details and booking numbers. This uses the scheduled allowance. Always check the offer with the provider.</p>
+      <h2>Attach a file</h2>
+      <p>Choose the paperclip in Chat or a topic. Add one image, PDF, Word document (.docx) or UTF-8 text file up to 8 MiB. The app reads calendar files and text exports. Unfamiliar UTF-8 formats get a .txt suffix and open as plain text. Ask what you want to know about the file.</p>
+      <blockquote>Compare the dates in this confirmation with our itinerary. Save a revised plan and flag anything I still need to verify.</blockquote>
+      <p>Open the file to preview it. The menu beside it lets you save the original or attach it to an open task in the same conversation. Each task can use one file. Files sent with <code>/private</code> stay out of tasks.</p>
+      <h2 data-key="documents">Keep a document up to date</h2>
+      <p>New topic documents follow related changes. When a decision changes or research arrives, Pip can use a scheduled check to revise a document in place. Earlier documents stay fixed until you turn this on. Documents in Main Chat are updated on request.</p>
+      <p>Select <strong>Changes</strong> to compare the current version with the previous one. Switch back to <strong>Read</strong> for the full text and sources. Expand <strong>Document Details</strong> to see the last check or turn off automatic updates. When a research question changes, a revised search can update the same research document.</p>
+      <p>Ask Pip to save the plan, then ask in the same topic to add a day or change the budget. Open the document from the topic or its original message. Use the version menu to read or restore an earlier copy. Restoring creates another version. Choose PDF for a copy to share or Markdown for text you can keep editing. Both exports use the version you selected.</p>
+      <h2>Find a topic again</h2>
+      <p>Search by title or pin a topic from its details. Use the navigation filter to see archived topics. Resolve open tasks, commitments, schedules and requests before archiving.</p>
+    </article>
+    <article id="memory">
+      <h1>Memory</h1>
+      <p>Keep general preferences in <strong>Global</strong> and project details in the topic where they belong. Pip looks up notes when they can change an answer.</p>
+      <p>Under a reply, <strong>1 memory saved</strong> means Pip added a note. <strong>1 memory suggested</strong> means you can review it in Memory. Select the count to read the exact notes from that reply and see whether each is global or belongs to the topic. Choose <strong>Review</strong> to confirm a suggestion or <strong>Edit</strong> to change or forget a note. The count stays in chat after a change, but the original text is no longer available if you edit or forget it. Reading a note stays silent.</p>
+      <p>A standing preference you state in a project, such as your usual flight preferences, can be saved in Global. When you give a trip-specific answer and a lasting preference together, Pip can suggest the preference separately. For example, a departure time can stay with the trip while your preference for trains goes to <strong>Global → Needs review</strong>. Open the memory indicator below the reply to check the exact wording before confirming.</p>
+      <h2>Review suggestions from Dreamer</h2>
+      <p>Open <strong>Activity → Decision Lab → Outcomes over time</strong> on Apple devices or <strong>Settings → Activity → Outcomes</strong> on the web. Compare recent corrections, suggestions, routines, skill feedback and workflow results with the previous period. A count can prompt a review. Pip still needs supporting examples before recommending a change. Forget a memory, pause or delete a skill, or cancel a routine to reverse an accepted change.</p>
+      <p>Open <strong>Main Chat → Memory</strong> to see your two most recent memories and learning history entries. Choose <strong>Show more</strong> in either section to browse the rest. In a topic, the same tab shows only its own memories. Select a memory to review, correct or forget it.</p>
+      <p>With <strong>Learn my routine</strong> on, Dreamer reviews Main Chat and eligible active topics about every two days when you’re idle. Suggestions learned in an active topic stay there. It can consider turns flagged by a topic agent and topics you recently consulted. Archiving a topic queues a separate review of the entire eligible conversation, including earlier messages. Private turns are excluded. Reopening the topic cancels its outstanding review.</p>
+      <p>Dreamer can suggest a past experience from one clear report. One complete statement of a lasting preference can also become a suggestion for review. A pattern, correction, opportunity or procedure needs two different supporting messages. Confirm memories in Main Chat and review proposed procedures in Skills. A suggestion never starts a task or grants access. Pip can recall relevant confirmed experiences in Main Chat. Forgetting a note removes its learning entries.</p>
+      <h3>Recover a background check</h3>
+      <p>Open a failed research run to see the recorded reason and progress. Choose <strong>Retry research</strong> on an eligible one-time check to run it again within your daily budget. Recent completed parts can be reused for one hour. A new run may use model quota. Cancel an active schedule to stop future work.</p>
+      <p>For a longer saved memory, a background review may suggest shorter wording. Open the suggestion to compare it with the original. Pip keeps using the original until you accept or edit the change.</p>
+      <h2>Shape how your assistant helps</h2>
+      <p>During setup, name your assistant and show it how you like to receive updates. Setup answers stay out of the visible chat. Pip can split one message across several parts of your profile. For example, “Help me focus on what matters. Be concise and welcoming. Compare two sources before recommending a route.” describes a role, a voice and a working method.</p>
+      <ul>
+        <li><code>IDENTITY.md</code> holds the assistant’s name, color and role.</li>
+        <li><code>SOUL.md</code> describes personality, tone and initiative.</li>
+        <li><code>USER.md</code> describes your background.</li>
+        <li><code>MEMORY.md</code> holds lasting facts and decisions.</li>
+        <li><code>AGENTS.md</code> describes repeatable ways of working.</li>
+      </ul>
+      <p>Select the memory count below a reply to review what was saved. In later chats you can confirm, edit or decline proposed profile changes individually. Asking for more initiative never grants permission to act.</p>
+      <p>On Mac, open the assistant in Main Chat and choose <strong>Memory → Manage preferences &amp; skills</strong>. Select Operating Manual. Set a voice and working habits across conversations, or choose a topic for its own instructions. About me and Core memory are included automatically only in their own conversation. Confirm suggested changes with the pencil. A private message skips the profile.</p>
+      <p>When planning together, try “We’d love to see cherry blossoms in Japan next year.” Your assistant can ask how long you have while checking historical bloom dates. Say “Hold off on research” to keep the conversation local to your plans.</p>
+      <h2>Ask about an earlier decision</h2>
+      <p>Open the conversation where you made the decision. You can ask “Why did we pick this hotel?” or “What changed in our plans since Friday?” In Main Chat, ask Pip to help find the right topic. Open it to discuss its messages, research and documents.</p>
+      <p>When a reply cites conversation or project evidence, open <strong>Sources checked</strong> beneath it. Look for the date, the passage and whether a newer version replaced it. If a source has changed or you’ve withdrawn it, Waddleby marks it unavailable. A private request skips this lookup.</p>
+      <h2>Save a preference</h2>
+      <p>In Chat, ask Pip to remember a specific preference you use frequently.</p>
+      <blockquote>Remember that I like at least 20 minutes to change trains, especially when I have camera gear.</blockquote>
+      <h2>Review what Pip knows</h2>
+      <p>Use the Apple app’s <strong>Operating Manual</strong> to tell Pip how to compare options, research a question or write for you. Choose Global or a project, then add a preference or a short writing example. Review suggested patterns before confirming them. An example never authorizes a send.</p>
+      <p>Open the conversation inspector and choose <strong>Memory</strong>. Switch to Main Chat for global notes or open a topic for its own notes. Use the pencil to confirm, change or forget a note. When you archive a topic, Owl can identify preferences that may help elsewhere. You can check their source and expiry here. Suggestions marked for confirmation stay out of recall until you accept them.</p>
+      <p>Send <code>/correct I prefer direct trains. =&gt; I prefer the cheapest fare.</code> to replace an exact note. Use <code>/forget I prefer the cheapest fare.</code> to remove it and memories derived from that revision. A partial match can pause use of several notes for review. Original chat messages and backups are separate.</p>
+      <h2 data-key="relationships">Connect people, places and projects</h2>
+      <p>In <strong>Memory</strong>, select Global or a topic and open <strong>People, Places &amp; Projects</strong>. Connect the same room name to its thermometer and light. You can also link a person to a sender or a trip to a booking reference.</p>
+      <blockquote>The temperature sensor on my desk and the desk lamp are both in the study. Remember that.</blockquote>
+      <p>Try “How warm is the study?” Review, edit or forget links in the same view. A connection to a different account makes the old links inactive. Naming a device gives Pip no extra control over it.</p>
+      <h2>Keep details local to a trip</h2>
+      <p>In a trip topic, try <code>/remember We need space for two bikes.</code> Use <code>/remember --global</code> for a preference that applies on every trip. Direct commands save immediately in General. Choose a more specific category in the memory editor. In ordinary chat, Pip chooses a category based on what you’re deciding. For example, a flight preference can stay under Travel even if the cost of a hotel affects your choice. Workers can be given selected notes or permission to search a specific category. Later additions stay outside that grant.</p>
+      <p>Start a message with <code>/private</code> to ask about just that text. This skips history, saved memory and tools. The message still goes to OpenAI and remains in chat. Keep secrets out of messages and notes.</p>
+    </article>
+    <article id="reminders">
+      <h1>Tasks &amp; reminders</h1>
+      <p>A task tracks work to finish. A reminder brings something back to your attention at a particular time.</p>
+      <h2>Add a task</h2>
+      <p>Ask Pip to add a task to your trip or open the topic details and choose <strong>New Task</strong>. You can also see work across topics in Tasks.</p>
+      <h2 data-key="dependencies">Plan work across topics</h2>
+      <blockquote>When my time off is confirmed, compare direct flights from Zurich to Tokyo in April 2027. After that, compare hotels near Tokyo Station.</blockquote>
+      <p>Ask in Main Chat to connect projects. Or open <strong>Tasks</strong>, select a task and choose <strong>Add a Plan</strong>. Select tasks or commitments that must finish first. Add a deadline if needed. Choose <strong>Wait for me</strong> for decisions and real-world actions.</p>
+      <p>A topic can prepare a reply or research a public question once all prerequisites are complete. Only completion status carries over. Write a self-contained brief without personal details. A delivered result can unlock the next step. A deadline stops late automatic work. For an alert at a specific time, use a reminder.</p>
+      <p>Open <strong>Edit Plan</strong> to change a prerequisite or restart a stopped step. Removing the plan leaves your task intact. Renaming or reopening the task removes its previous plan.</p>
+      <h2>Track a commitment</h2>
+      <p>In <strong>Tasks</strong>, open a commitment and check <strong>Sources and progress</strong>. Pip can match a unique Linear workspace or GitHub repository reference to a recent assignment. Similar wording suggests a link for you to review. Choose <strong>Link</strong> or <strong>Keep separate</strong>. You can also select a task from a connected app yourself. Unlinking leaves it unchanged in that app.</p>
+      <p>To keep one reminder for two similar promises, open the one with the deadline you want to keep. Combine the possible duplicate, or choose <strong>Undo combination</strong> while the primary commitment is open. A new issue, a draft or a missing notification does not prove the work is done.</p>
+      <p>Pip can pick up promises in chat, call recaps, authorized meeting notes, Slack and incoming mail. Automatic Gmail checks see only the sender and subject. Pip can miss promises that appear only in the body. Without a stated deadline, Pip checks back in two days. In Proactive mode, a long-standing deadline can get an advance reminder in the last 90 minutes, subject to quiet hours and notification limits.</p>
+      <blockquote>Lake Hotel promised to send the booking confirmation by Friday at noon. Follow up with me if it hasn’t arrived.</blockquote>
+      <p>Open <strong>For You</strong> or <strong>Tasks</strong> to see what Pip is waiting for. You can mark it done, change the deadline or stop tracking it. A reminder fires at a fixed time. A commitment can finish early if Pip finds evidence in a matching update.</p>
+      <p>Waiting uses no model calls. A connected account can provide evidence during its usual checks. Coverage depends on the source and your filters. If Pip can’t confirm the outcome by the deadline, you’ll get one question in chat or your next brief. Pip won’t contact the hotel for you.</p>
+      <blockquote>Watch Gmail and Linear for NORTH-714. By Friday at noon I need confirmation that the final figures arrived. A draft doesn’t count.</blockquote>
+      <p>Name both connected services, one shared reference and what would prove success. Open the commitment to see the watches. Either original account can supply evidence. Changing accounts won’t transfer the watch. This works with Google, GitHub, Linear and Notion when the reference and proof are visible in an update. A follow-up tied to a sent message stays with the original conversation.</p>
+      <h2>Follow a reply after sending</h2>
+      <p>If an email or comment expects an answer, expand <strong>After delivery</strong> on the approval card. Review the goal and the unsent follow-up. The 48-hour check starts only after the connector confirms the send.</p>
+      <p>A reply saying “we’ll check” leaves the outcome open. Pip looks for evidence of the actual change. For a booking with a matching reference, the calendar and confirmation need to agree. Open the commitment in <strong>For You</strong> or <strong>Tasks</strong> to stop tracking or change the check-in time.</p>
+      <p>If a draft is available, edit it and choose <strong>Prepare for Review</strong>. Check the new message in chat before approving it. Each send needs its own approval. When a reply arrives or Waddleby can’t verify the conversation, check the source before making another request.</p>
+      <h2 data-key="events">Start a task when something changes</h2>
+      <blockquote>When a nonstop Zurich to Tokyo flight on 12 April 2027 drops below CHF 900 for one adult including fees, compare hotels near Tokyo Station from 12 to 14 April. Don’t book anything.</blockquote>
+      <p>In a topic task, choose <strong>Add a Plan → Start after</strong>. Pick an active web monitor, home routine, or a GitHub, Linear or Notion item that Pip can see. A work item triggers on its next observed change. You can also require another task or commitment to finish first.</p>
+      <p>Saving waits for a new match. If the condition reverses before delivery, Pip can withdraw the result. Open a stopped plan to review and save it again. The follow-up uses a scheduled check. It cannot make a change in a connected app.</p>
+      <h2 data-key="monitors">Watch a public price or change</h2>
+      <blockquote>Watch one-way nonstop flights from Zurich to Tokyo on April 12, 2027 for one adult. Tell me once if the total including taxes drops below CHF 900. Stop on April 1.</blockquote>
+      <p>Ask in the topic or choose <strong>Tasks → Web Monitors → New Web Monitor</strong>. Choose a conversation, then select <strong>Review in Chat</strong>. Send the draft to start monitoring. Include dates and units, and leave personal details out of public searches.</p>
+      <p>Pip can watch a number, availability or a change from an initial reading. A price check needs a source and the right currency. Open the monitor to inspect recent readings, follow the source link, check now, pause or stop. Unverified readings don’t trigger an alert.</p>
+      <p>Checks share the scheduled budget. Stable results are checked less often. A value close to the target may get another check in six hours. By default a price or availability watch ends after a match, a change watch repeats, and a watch without a deadline expires after 30 days. Closing a linked task also ends the watch.</p>
+      <p>Public listings can lag or omit live prices. Follow the source to verify an offer. Watching a price never buys or reserves anything.</p>
+      <h2>Schedule a reminder</h2>
+      <blockquote>Remind me in 30 minutes to check the studio schedule.</blockquote>
+      <p>Open the schedule from the link in chat to check the next run and time zone. For a single reminder, give Pip a specific date and time.</p>
+      <h2>While you’re away</h2>
+      <p>In Proactive mode, Pip can revisit an open decision up to three times over seven days. Open Schedules to see the stop condition or cancel early. Switching to Balanced or Quiet stops these automatic follow-ups. Your own recurring schedules stay in place.</p>
+      <p>Open a topic’s details to see the goal, progress, open question and next step Pip has saved. In Proactive mode, Pip can revisit a specific decision with a stop condition. Cancel a check from the topic’s schedule.</p>
+      <p>Leave the host running. Check <strong>Tasks → Schedules</strong> for upcoming reminders and recurring AI checks. During quiet hours, updates wait for the <a href="#notifications">morning brief</a>.</p>
+    </article>
+    <article id="notifications">
+      <h1>Activity &amp; alerts</h1>
+      <p>Pip can keep checking while you sleep. Quiet hours decide when you hear about the results.</p>
+      <h2>For You</h2>
+      <p>Pip assesses possible next steps in the background, separately for each topic. You can open For You without starting a model run. Until the assessment is ready, you may see factual reminders and verified comparisons. A suggestion alone never books time or sends a message.</p>
+      <p><strong>Suggested next steps</strong> can highlight a new opening in your calendar, an upcoming recurring meeting, a direct request for a reply, a commitment near its deadline or parallel discussions of the same issue. With Proactive enabled, Pip can also compare a project decision with an older document that follows updates. Expand <strong>Why this suggestion?</strong> to see the evidence. A reply sent elsewhere may be missing.</p>
+      <p><strong>Open in Chat</strong> prepares a message for you to review. It does not send anything, book time or edit a document. <strong>Dismiss</strong> hides the suggestion until the evidence changes. Pip considers recent dismissals when assessing new suggestions. An unrelated task can still appear if it matters today. You can undo the latest dismissal for up to a day while its evidence remains current.</p>
+      <p>Open <strong>For You</strong> for unanswered questions, exact actions awaiting approval, upcoming commitments and recent research. Choose a conversation name to open the source. Updates cover up to 40 published messages from the last seven days. At 18:00 local time, Pip can collect completed tasks and tomorrow’s scheduled commitments into an evening brief when automation is active and quiet hours permit.</p>
+      <p><strong>Waiting on others</strong> collects outstanding promises. <strong>In the background</strong> shows active tasks, research and briefing jobs. <strong>Worth knowing</strong> highlights recent project reports. Rate research in Activity on the web or under the result on Apple. Repeated dismissals can move routine findings into briefs and consolidate future searches. You can undo a rating.</p>
+      <h2>Catch up with a person</h2>
+      <p>Open <strong>Activity → People</strong> to search confirmed links by name, organization or account. Review recent reports, invitations, what you owe and what you’re waiting for. A private note such as “Prefers morning calls” can guide Pip in Main Chat. Clear the field and save to remove it. For a briefing across visible projects, mention a contact by their full name or an unambiguous first name in Main Chat. Pip looks up the profile when needed. If two people share a name, use the full name.</p>
+      <p>Under <strong>Connectors</strong>, enable <strong>Recognize invited contacts</strong> on the Calendar account before confirming Calendar links through Google Contacts. Allow automatic Calendar checks and List events, then allow Search contacts. Pip compares addresses during those checks and keeps only matching link IDs with the event. Invitations don’t prove who attended. <strong>People by topic</strong> keeps separate source controls for unconfirmed identities.</p>
+      <h2>Explore relationships</h2>
+      <p>Under <strong>Activity → Relationships</strong>, search recent connections between people, organizations, projects, meetings, documents, decisions and open commitments. Select one to see its source, date and related records. Correct or hide a connection, or undo your change. Feedback affects how Pip interprets the relationship. It does not change a contact or grant access to another app.</p>
+      <h2>Follow an issue across apps</h2>
+      <p>Open <strong>Activity</strong> on Apple or <strong>Settings → Activity</strong> on the web. Expand <strong>Ongoing matters</strong> to see the latest report and earlier updates. A merged fix can still be waiting for deployment or verification. Open <strong>People</strong> to see who reported what. These sections appear when there are reports.</p>
+      <p>Exact Linear issue links can bring reports together within a conversation. For a ticket number shared by different accounts, open a source and choose <strong>Link with</strong> after checking both origins. You can give each source a name or role. <strong>Separate</strong> restores independent histories. Linking never grants access or selects a recipient.</p>
+      <h2>Review a suggested routine</h2>
+      <p>With learning on, Dreamer can recognize work you requested on separate occasions. In <strong>Activity → Suggested routines</strong>, open <strong>Why this routine?</strong> to review the examples. Edit the task, choose daily or weekly and check the first run. Only <strong>Schedule</strong> starts the routine. Results go to the original conversation using existing permissions. Dismiss unwanted ideas or cancel a scheduled task under <strong>Scheduled</strong>.</p>
+      <h2>Choose what matters</h2>
+      <p>Open the explanation on a notification to see why Pip surfaced it. Pip considers the last 30 days of repeats, dismissals and accepted or declined actions on the same account. Mail feedback follows the sender across messages. After three occurrences, Pip can suggest a rule. A suggestion cannot authorize a change.</p>
+      <p>Open <strong>Memory</strong> in Pip’s profile to save a notification rule in your own words. Include what you care about and when you want to hear about it.</p>
+      <blockquote>Keep ordinary desk light changes out of Chat. If the light is still on late at night, mention it in my morning brief.</blockquote>
+      <p>Each eligible connector event gets a separate AI decision. Pip considers saved preferences and rules, initiative, local time, quiet hours and relevant topic names. Pip can stay silent, save an update for the brief, or tell you now in Chat or a topic. With quiet hours disabled, background updates can appear in chat without a push.</p>
+      <blockquote>Save routine Home Assistant changes for my Sunday brief.</blockquote>
+      <p>Ask in Main Chat to set a delivery rule. Choose important alerts only, the morning brief or the Sunday brief. You can also say “Tell me about important changes now and save the rest for Sunday.” Set separate rules for software updates and repairs. Change or remove a rule in <strong>Tasks</strong>. Device feedback and watches you set up take precedence. Urgent exceptions still apply.</p>
+      <h2>Give feedback</h2>
+      <p>Ask “Why did you alert me about this?” in the conversation with the update. Pip can check the decision recorded at the time, including quiet hours and delivery rules. That record can’t tell you whether the notification reached your phone.</p>
+      <p>Open the feedback menu to choose <strong>Useful</strong>, <strong>Not useful</strong> or <strong>Clear rating</strong>. This rates the update. Delivery choices control when you hear about it. If an alert repeats too often, choose <strong>Too frequent</strong> to receive at most one routine alert about that subject in 24 hours. Further updates go into the brief. You can also ask to see only repeats or send routine alerts straight to the brief.</p>
+      <p>After two routine dismissals in 30 days, Pip can start saving similar updates for the brief. Your explicit choices take priority. Open <strong>Settings → Notifications</strong> to see what Pip learned, adjust a preference or reset it. Muting a subject also silences urgent updates about it.</p>
+      <p>Choose <strong>Rate research</strong> below a result in a topic. If you mark two results as unhelpful in 30 days and haven’t marked one useful or selected an option, Pip can hold optional reviews for your next brief. Requested research and deadlines before the brief keep their usual timing. Clear a rating in <strong>Settings → Notifications → Research feedback</strong>.</p>
+      <h2>Plan focus time</h2>
+      <p>In <strong>For You → Focus plan</strong>, review up to 24 ready tasks during a configured workday. Change a task’s minutes with <strong>Estimate</strong>. Set the actual time and choose <strong>Finish &amp; log</strong> to complete it. After two logged completions, the median for that topic over the last 90 days replaces the 30-minute starting estimate.</p>
+      <p>Pip fits tasks into uninterrupted time before their deadlines. Muted meetings still count as busy time. Only their time spans are used to plan focus time. Suggestions reserve noon to 1 PM for lunch, ten minutes either side of busy events, and your quiet hours. They refresh with the calendar. Stale calendar checks leave tasks unscheduled. <strong>Plan in Chat</strong> opens a draft so Pip can recheck availability before requesting approval. Existing events never move automatically.</p>
+      <h2>Adjust today’s plan</h2>
+      <p>Pip can prepare a first draft or checklist for an open task before breakfast. Review it in the brief or under the task in today’s plan. A commitment can show the next step, who owes it and what will prove it is done. You can ask “What is still blocking my refund?” in its conversation.</p>
+      <p>In <strong>Activity → Decision Lab → Your feedback</strong>, compare helpful and missed updates with ratings of personal skills. The time and tokens shown cover the entire reply. A negative skill rating pauses that version until you review it.</p>
+      <p>Open <strong>Activity → Decision Lab → Kept quiet</strong> to see why updates stayed silent. A failed check or a message held for your brief is counted separately.</p>
+      <p>Choose <strong>For You → Today’s plan</strong> or open the plan below the latest morning brief. Check what needs you, what to do first, which checks Pip is handling and what can wait.</p>
+      <blockquote>Move sorting the photos to later today. What still needs me?</blockquote>
+      <p><strong>Suggested focus</strong> uses your work hours, quiet hours, task dependencies and deadlines. It uses the same time windows as Focus plan, allows ten minutes for meeting transitions and checks that the whole task fits. As your calendar changes, the suggestion can move. If the calendar is unavailable, you may see just the task. No time is booked.</p>
+      <p>In Main Chat, name the task you want to move. Or use the menu next to a flexible task and choose <strong>Move to top</strong>, <strong>Move to later</strong> or <strong>Undo last move</strong>. The order resets at midnight in your server’s time zone. Deadlines, calendar events, approvals and scheduled checks stay in place.</p>
+      <h2>Read your morning brief</h2>
+      <p>Pip can bring together a scheduling conflict, an incoming update and a promise you made. A suggested draft stays unsent. Select a preparation action to put a request in your composer, then edit or send it.</p>
+      <p>Set your local time zone and quiet window in the <a href="#configure">generator</a>. During that window, routine alerts, reminders and useful check results wait. At the end, Chat collects the highlights, links to updated topics and counts actions still waiting for approval. You can always open a pending request yourself.</p>
+      <aside>Only an event classified as an immediate safety concern or a risk of irreversible loss can interrupt quiet hours. AI can miss or misjudge events. Keep dedicated alarms and emergency notifications enabled.</aside>
+      <h2>Trace a decision</h2>
+      <p>Open Activity for work in progress, schedules, pending decisions, commitments and usage. You can undo learned timing or priority changes here. Estimated API costs are for comparison and may differ from plan charges.</p>
+      <p>The daily brief combines overnight changes, upcoming reminders, pending decisions and recent progress. Open a linked task, check the suggested next step or review a proposed action in Chat. When quiet hours are off, the planning section starts at 08:00 local time. Topic research stays in its conversation. Open saved reports in the conversation or Tasks and export as Markdown.</p>
+      <p>Open <strong>Activity</strong> to inspect a run, its timing and reported usage. A silent check found nothing to surface. A deferred result is waiting for the brief. Pausing automation stops new checks. Scheduled checks have a daily allowance. Connector checks have no daily cap and can be paused separately under <strong>Routine → Advanced</strong>. Plain reminders use no AI runs.</p>
+      <h2 data-key="lab">Compare filters in Decision Lab</h2>
+      <p>In <strong>Activity → Decision Lab</strong>, pick 24 hours, 7 days or 30 days. Compare how many routine changes each filter would keep. Group counts estimate how changes could fit together. The usage totals are actual reported tokens. Reviewing a period makes no new model calls.</p>
+      <p>A potential miss is a useful or flagged change a filter would have skipped. Unverified means there was no reliable verdict. Expand a change to see why Pip stayed silent. Choose <strong>Pip missed this</strong> to give similar changes extra attention for 30 days. Undo removes your mark. This never replays the old alert.</p>
+      <p>Open <strong>Proactive checks</strong> to compare expected and actual outcomes for 18 fixed examples. See how the server handles quiet hours, changed prices, stale recommendations, private filters and approvals. These checks use synthetic inputs and make no model calls.</p>
+      <h2>Usage and cost</h2>
+      <p>Open <strong>Activity → Usage &amp; Cost</strong> and choose today, seven days or 30 days. Compare reply speed, model calls and tokens by role. The connector section shows how many updates reached the server and which needed agent checks. One check can cover several updates.</p>
+      <p>See the agent, actual model, speed, effort and estimated cost in <strong>Usage &amp; Cost → Agents &amp; models</strong>. Supported models start with <a href="https://developers.openai.com/api/docs/pricing">OpenAI API prices</a> for short-context text as of December 15, 2026. Estimates include reported input, cached input and output. <strong>Customize model rates</strong> replaces the automatic tier prices for that model on this device. Unreported or unpriced usage stays outside the estimate. These are estimates, separate from subscription billing.</p>
+      <h2 data-key="apple">Set up Apple Push</h2>
+      <p>Chat works without push. For alerts outside the app, sign the native build with the Push Notifications capability and the matching platform entitlements. Local ad-hoc builds can still review requests in chat.</p>
+      <p>Under <strong>Tools → Apple notifications</strong>, enter your team ID and APNs key ID. Open <strong>Advanced</strong> to match the signed bundle ID and sandbox setting to the build. Run <code>python3 deploy/prepare.py</code> and put your Apple .p8 signing key at <code>private/apns_key</code> on the host before setup.</p>
+      <p>Enable <strong>Notify when I’m needed</strong> in Settings on each device. Test with a new approval request. Approvals, questions, reminders, research, discoveries and briefs use generic alerts. A tap opens the matching item when available, or the conversation. Tapping never grants permission. Device quiet hours can delay routine alerts further. Delivery depends on Apple and the device’s notification settings.</p>
+    </article>
+    <article id="connectors">
+      <h1>Connectors &amp; tools</h1>
+      <p>A connector can wake Pip when something changes. An MCP tool lets Pip look something up during a conversation.</p>
+      <p>Connect one account at a time in the private web settings. Each account has independent tool permissions. The server uses the <a href="#connectors/slack">Slack</a> and <a href="#connectors/google-setup">Google</a> APIs directly. Other services can use remote MCP servers. Your model never receives the access token.</p>
+      <h2 data-key="discord-setup">Discord</h2>
+      <p><strong>This connector is unofficial.</strong> Discord <a href="https://support.discord.com/hc/en-us/articles/115002192352-Automated-User-Accounts-Self-Bots">prohibits personal account automation</a> and may terminate your account. This risk applies even if sending is blocked. Leave Discord off if you don’t accept that risk.</p>
+      <h3>Enable Discord on your server</h3>
+      <p>In the <a href="#configure">generator</a>, select <strong>Tools → Discord</strong>. The ZIP enables Discord in the chat service and adds a private volume. It contains no Discord credentials. You don’t need an application ID, bot token or OAuth callback. For a source installation, add <code>compose.discord.yaml</code> before <code>compose.caddy.yaml</code> in the existing <code>COMPOSE_FILE</code> list. Keep your other overlays.</p>
+      <h3>Manage a profile</h3>
+      <p>Open <strong>Settings → Connectors → Discord → Configure</strong> on your own HTTPS server. Read and acknowledge the warning, give the profile a distinct label and review its access. <strong>Save profile</strong> opens QR sign-in. To return later, open the saved profile and choose <strong>Sign in with Discord</strong>. On Mac, open <strong>Apps</strong>. On iPhone, open <strong>Settings → Connections → Apps</strong>. Both take you to web settings for sign-in.</p>
+      <p>QR sign-in grants your server a <strong>full Discord session</strong>. Only approve a login you initiated on a server you control. Never share a login code or screenshot. If you see an unexpected request, cancel it. Read <a href="https://support.discord.com/hc/en-us/articles/360039213771-QR-Code-Login-FAQ">Discord’s QR safety advice</a>.</p>
+      <p>If the code expires, choose <strong>Sign in again</strong>. Cancelling leaves the profile saved and inactive. Check for <strong>Connected</strong> before expecting updates. For another account, choose <strong>Add another profile</strong> from the profile menu. You can save up to eight profiles. Each needs a different account and has its own settings. Use <strong>Sign out</strong> to stop a session and keep the profile, or <strong>Remove profile</strong> to delete its settings.</p>
+      <h3>Choose what Pip can see and send</h3>
+      <p><strong>Follow Discord notifications</strong> is on by default. It uses live events for unmuted direct messages and eligible server messages. Discord’s channel overrides and mention rules apply. Selected text can reach your configured model. Pip applies your Waddleby delivery rules separately. There’s no history backfill, so interruptions can leave gaps.</p>
+      <p>Under <strong>Advanced settings</strong>, leave the conversation filter blank to follow Discord or narrow it with comma-separated channel links or DM IDs. Include a thread’s own link to select it. Channel listing and sending are off by default. To allow drafts for review, specify destinations under <strong>Where Pip can propose messages</strong>. If you limit monitoring, choose destinations from that same list. Each send requires your approval of the exact account, destination and text.</p>
+      <h2 data-key="google-setup">Google Workspace</h2>
+      <p>Use one Google Cloud project for the installation. Waddleby uses the Google APIs directly. No Google MCP service, AI agent option or service account is required. You can own it with a personal account and invite another account, including a work account if its administrator allows the app. You don’t need a Cloud project in each mailbox.</p>
+      <ol>
+        <li>In <a href="https://console.cloud.google.com/">Google Cloud Console</a>, select or create your project. Under APIs &amp; Services → Library enable the <a href="https://console.cloud.google.com/apis/library/tasks.googleapis.com">Tasks API</a>, <a href="https://console.cloud.google.com/apis/library/gmail.googleapis.com">Gmail API</a>, <a href="https://console.cloud.google.com/apis/library/calendar-json.googleapis.com">Google Calendar API</a>, <a href="https://console.cloud.google.com/apis/library/drive.googleapis.com">Google Drive API</a>, <a href="https://console.cloud.google.com/apis/library/people.googleapis.com">People API</a>, <a href="https://console.cloud.google.com/apis/library/docs.googleapis.com">Docs API</a>, <a href="https://console.cloud.google.com/apis/library/sheets.googleapis.com">Sheets API</a>, <a href="https://console.cloud.google.com/apis/library/slides.googleapis.com">Slides API</a> and <a href="https://console.cloud.google.com/apis/library/meet.googleapis.com">Google Meet REST API</a> for the services you need. Alternatively run the command below in Cloud Shell after selecting your project.</li>
+        <li>In Google Auth Platform → Branding, set the app name, support email and developer contact. In Audience, select <strong>External</strong> to use personal and work accounts across organizations. While Testing, add every address you plan to link under Test users.</li>
+        <li>Under Data Access → Add or remove scopes, add the scopes you plan to request with the prefix <code>https://www.googleapis.com/auth/</code>. For Tasks use <code>tasks.readonly</code> or <code>tasks</code> to enable changes. For Gmail use <code>gmail.readonly</code>, or <code>gmail.modify</code> to manage mail. Filters also need <code>gmail.settings.basic</code>. Calendar uses <code>calendar.calendarlist.readonly</code>, <code>calendar.events.freebusy</code> and either <code>calendar.events.readonly</code> or <code>calendar.events</code>. For Meet add <code>meetings.space.readonly</code>. For Contacts add <code>contacts.readonly</code>. Other Contacts and the Workspace directory are optional and use <code>contacts.other.readonly</code> and <code>directory.readonly</code> respectively. Drive uses <code>drive.readonly</code> plus optional <code>drive.file</code> for changes to files available to this app.</li>
+        <li>Open Clients → Create client → <strong>Web application</strong>. Register <code>https://pip.example.com/oauth/google/callback</code> as an authorized redirect URI. Use the exact <a href="#server/remote">Caddy hostname and HTTPS port</a>. Google requires a domain with a public suffix, even with private DNS. Use a domain you control instead of an IP, <code>.local</code> or <code>.test</code>. Do not add a trailing slash.</li>
+        <li>Download the web client JSON after saving the callback. Run <code>python3 deploy/prepare.py</code> in the backend folder, then place the export at <code>private/google_oauth.json</code>. Keep the parent directory owner-only. Never paste the contents into chat or the public generator.</li>
+      </ol>
+      <pre><code>gcloud services enable gmail.googleapis.com calendar-json.googleapis.com drive.googleapis.com meet.googleapis.com people.googleapis.com tasks.googleapis.com docs.googleapis.com sheets.googleapis.com slides.googleapis.com</code></pre>
+      <p>For a generated stack, select <strong>Tools → Google Workspace</strong> and run the generated setup script after preparing the JSON. The script checks for the file and sets its permissions. For source overlays, use the following example in the backend’s private <code>.env</code>. Keep existing overlays and add the Google overlay before Caddy.</p>
+      <pre><code>COMPOSE_FILE=compose.yaml:compose.google.yaml:compose.caddy.yaml
+WADDLEBY_HOST=pip.example.com
+WADDLEBY_GOOGLE_REDIRECT_URI=https://pip.example.com/oauth/google/callback</code></pre>
+      <p>For an existing source installation, apply the changes below. For a new server, follow <a href="#quickstart">Quickstart</a> once the file permissions are set.</p>
+      <pre><code>chmod 600 .env
+chmod 700 private
+chmod 444 private/google_oauth.json
+docker compose config --quiet
+docker compose up -d --build --wait</code></pre>
+      <p>Open the web settings on the registered origin. Choose <strong>Connectors → Add → Connect account</strong>, select Gmail, Google Calendar, Google Contacts, Google Tasks, Google Docs, Google Sheets, Google Slides, Google Meet or Google Drive, label it Personal and leave sending and editing off to start. Continue to sign in, select the correct account and grant offline access. Return to the original tab and refresh. Repeat with a distinct label such as Work.</p>
+      <p>Open <strong>Gmail → Permissions</strong> under Your connectors. The tools are ready when you link an account. By default Pip can find mail by sender and subject, list events and find files. Opening message bodies or documents requires approval. Scheduled checks start off. Link Calendar and Drive separately. To unlock tools, expand the list of tools needing access. Choose <strong>Grant additional Google permissions</strong>, select the access you need and sign in with the same account. Return to <strong>Refresh permissions</strong> and review your tool rules and automatic checks again. Try “List my Work Gmail labels” and “What’s on my Personal calendar tomorrow?” Each account and service needs its own permission choices.</p>
+      <h2>Work with Google files</h2>
+      <p>Enable the Google Docs, Sheets and Slides APIs in the same project. Under Data Access, use the same scope prefix with <code>documents.readonly</code>, <code>spreadsheets.readonly</code> and <code>presentations.readonly</code>. For editing, add the corresponding scope without <code>.readonly</code>. Connect each service separately. Choose the account and check the file ID before approving.</p>
+      <p>Ask Pip to create minutes from a recap, analyze Budget!B2:C10 or create a presentation from an outline. In Docs and Slides, text replacements affect all exact matches. If the revision changed, review again. In Sheets, check the before and after value of every cell. Avoid simultaneous edits to those cells. A change made between the last check and the write could be lost. Formula cells are protected. If creation stops halfway through, check Drive for a blank file before retrying.</p>
+      <h2>Recognize people across apps</h2>
+      <p>For Google Tasks, enable background reads, automatic checks and <strong>List tasks</strong> on the account you want to include. The default list appears in <strong>Tasks → From connected apps</strong>, alongside recent Linear assignments and GitHub assignment or review notifications. Choose a row to prepare a question in Main Chat. Ask Pip to check a different list by name. Approve creating, completing and reopening tasks individually. Similar titles never close a local promise.</p>
+      <p>Open <strong>Activity → People</strong> for reported discussions, shared issues, open commitments and priority signals. You can label, link or separate sources within a topic. Confirmed links can group Gmail and Slack reports automatically when the necessary background reads are enabled.</p>
+      <p>Connect Google Contacts. Leave Other Contacts and the Workspace directory off unless you need them. Under <strong>Settings → Connectors → Google Contacts</strong>, set <strong>Search contacts</strong> to <strong>Always allow</strong> and save. Open <strong>People and links</strong> from the account menu. Search for a saved contact by name or email.</p>
+      <p>Pip suggests an exact address found in a recent Gmail sender or Calendar attendee lookup. Check the source account and address before choosing <strong>Confirm link</strong>. A name alone never triggers a match. You can also select a saved contact, choose a specific account and enter a Slack member ID, GitHub username, Linear user ID or email address. Choose <strong>Unlink</strong> to undo. Your Google address book stays unchanged.</p>
+      <p>In chat, Pip uses confirmed links to recognize the same person across permitted lookups. Linking never grants access, changes a notification rule or approves a message. The review list uses the last 30 minutes of lookups. Confirmed links persist until removed or the grant changes.</p>
+      <h2>Troubleshoot Google sign-in</h2>
+      <p>For a redirect mismatch compare protocol, host, port and path, register the exact URL and download the JSON again. For access denied, check the test user and Workspace administrator policy. If Google rejects a request, open <strong>Google Cloud setup</strong> and check that the API is enabled in the project that owns the OAuth client. Google <a href="https://developers.google.com/identity/protocols/oauth2#expiration">expires external Testing refresh tokens after seven days</a> for these scopes. Use Sign in again to renew access, then review tools again. Public distribution of sensitive or restricted scopes may require Google verification.</p>
+      <p>If Google is missing, check that the generated file includes Google Workspace or the source installation uses the Google overlay. The export must contain a <code>web</code> client with that exact redirect. Check <code>docker compose logs chat</code> privately. For generated files add <code>-f compose.waddleby.yaml</code> after <code>docker compose</code>. See Google’s <a href="https://developers.google.com/identity/protocols/oauth2/web-server">web server OAuth instructions</a>.</p>
+      <h2 data-key="github">GitHub</h2>
+      <p>Enable <code>compose.github.yaml</code>. Add your account with a narrowly scoped personal access token accepted by the <a href="https://github.com/github/github-mcp-server/blob/main/docs/remote-server.md">official remote server</a>. Start with its read-only endpoint. The tools available depend on token access and organization policy.</p>
+      <h2>Linear</h2>
+      <p>Enable <code>compose.linear.yaml</code>. In Settings, add a separate <a href="https://linear.app/docs/mcp">Linear API key</a> for each workspace. Use the read-only endpoint unless you need changes.</p>
+      <h2>Slack</h2>
+      <p>Waddleby connects as you through Slack’s Web API. You need permission to install an app in the target workspace. Sign-in works without live events. No Slack MCP service, bot or public webhook is required.</p>
+      <h3>1. Create your Slack app</h3>
+      <ol>
+        <li>Choose your <a href="#server/remote">Caddy hostname</a>. Replace <code>pip.example.com</code> in all examples. Include the HTTPS port if it differs from 443.</li>
+        <li>In the <a href="#configure">generator</a>, select <strong>Tools → Slack</strong>. Extract <code>slack-manifest.json</code> from the ZIP or use <strong>Preview files → Slack JSON</strong>. The <a href="../assets/slack-manifest.json" download>example manifest</a> needs your own callback hostname. For an existing source install, generate the same JSON with the command below.</li>
+        <li>Open <a href="https://api.slack.com/apps">Your Apps</a> in Slack. Choose <strong>Create New App → From a manifest</strong>, select the workspace, paste the JSON, review permissions and create the app. Request workspace approval if prompted.</li>
+        <li>Under <strong>OAuth &amp; Permissions</strong> verify <code>https://pip.example.com/oauth/slack/callback</code>. Keep token rotation off. Under <strong>Basic Information → App Credentials</strong> locate the Client ID and Client Secret.</li>
+      </ol>
+      <pre><code>python3 deploy/slack-manifest.py --origin https://pip.example.com &gt; slack-manifest.json</code></pre>
+      <h3>2. Configure your server</h3>
+      <p>Edit the private <code>.env</code> next to your backend Dockerfile. For source overlays, add Slack before Caddy and keep all other existing overlays. For a generated installation, add only the two client credentials and the optional live token. The generated Compose file already includes the HTTPS callback.</p>
+      <pre><code>COMPOSE_FILE=compose.yaml:compose.slack.yaml:compose.caddy.yaml
+WADDLEBY_HOST=pip.example.com
+WADDLEBY_SLACK_REDIRECT_URI=https://pip.example.com/oauth/slack/callback
+WADDLEBY_SLACK_CLIENT_ID=replace-with-client-id
+WADDLEBY_SLACK_CLIENT_SECRET=replace-with-client-secret
+# Optional live events
+# WADDLEBY_SLACK_APP_TOKEN=xapp-replace-with-app-level-token</code></pre>
+      <p>For live events, verify <a href="https://docs.slack.dev/apis/events-api/using-socket-mode/">Socket Mode</a> is on. Under <strong>Basic Information → App-Level Tokens</strong>, generate a token with <code>connections:write</code> and set the last variable. Keep secrets out of the public generator and manifest.</p>
+      <p>Run <code>chmod 600 .env</code>. For a generated setup run <code>sh setup.sh</code>. To enable Slack and Google together in a source install, use <code>COMPOSE_FILE=compose.yaml:compose.google.yaml:compose.slack.yaml:compose.caddy.yaml</code> and configure both callbacks. On an existing source deployment run <code>docker compose config --quiet</code> then <code>docker compose up -d --build --wait</code>. On a fresh host follow <a href="#quickstart">Quickstart</a>.</p>
+      <h3>3. Link and verify your workspace</h3>
+      <p>Open <strong>Settings → Connectors → Slack</strong> at your registered HTTPS address. On Mac or iPhone, <strong>Settings → Connections → Apps → Sign in with Slack</strong> opens the browser. Enter a label such as Work, choose <strong>Continue to sign in → Sign in with Slack</strong>, review access and authorize the intended workspace. Return to your original tab and choose <strong>Refresh connections</strong>.</p>
+      <p>Try “List my joined Slack channels on Work.” Pip can list conversations, read a channel or thread, look up a profile and check reactions immediately. Sending a message or replying as you requires approval every time. Review each tool under <strong>Permissions</strong>.</p>
+      <p>If you enable <strong>Receive DMs, mentions, thread replies and reactions</strong>, Pip can use background reads. Message excerpts and reaction context may reach your configured models. A new DM is a good test. Notification rules can delay an alert.</p>
+      <h3>If Slack is missing or silent</h3>
+      <p>Check the Compose overlay and both credentials. If only the live toggle is missing, check the app-level token and recreate chat. For a failed login, verify the exact redirect, workspace approval and user scopes. For missing updates, check Socket Mode, user event subscriptions, outbound WebSocket access and scheduled permissions for channel and thread reads. To disconnect, use <strong>Manage account → Disconnect</strong> and revoke the authorization in Slack.</p>
+      <h2>Notion</h2>
+      <p>Enable <code>compose.notion.yaml</code>. Add an account and authorize a workspace in the <a href="https://www.notion.com/help/notion-mcp">Notion sign-in window</a>. Use the same Caddy HTTPS origin. Waddleby registers the callback automatically. Connect another workspace separately.</p>
+      <h2>Optional webhooks</h2>
+      <p>In <strong>Settings → Connectors</strong>, open the linked account. Allow scheduled reads and set the tool below to <strong>Always allow</strong>. For GitHub and Linear, enable automatic checks too. Expand <strong>Webhook</strong>, turn it on, then save. Copy the callback path. Ask your server administrator to publish just that path over HTTPS. Your local web client can stay private.</p>
+      <ul>
+        <li><strong>GitHub</strong> uses List notifications. In the repository’s <a href="https://docs.github.com/en/webhooks/using-webhooks/creating-webhooks">webhook settings</a>, choose JSON and select the events you care about, such as issues, pull requests and reviews. Use the public URL and enter the same unique random secret in GitHub and Waddleby.</li>
+        <li><strong>Linear</strong> uses List issues. Have a workspace admin create a <a href="https://linear.app/developers/webhooks">webhook</a> for issues and comments, then copy its signing secret into Waddleby. Signed events bring forward the next check of your assigned issues. They do not import the whole workspace.</li>
+        <li><strong>Notion</strong> uses Notion Fetch. Create a <a href="https://developers.notion.com/reference/webhooks">Notion webhook subscription</a> for the same workspace. This needs a Notion connection you can administer, separate from MCP sign-in. Choose page, database, data source or comment changes. After registering the public URL, choose <strong>Get verification token</strong> in Waddleby. Paste it into Notion, verify it there, then save permissions here within ten minutes. Only signed change notices enter the event system. Content reads still require tool access.</li>
+      </ul>
+      <p>Save permissions after entering the secret. Check for <strong>Enabled</strong> and test delivery from the provider. Turn the webhook off and save to revoke its path. Remove the subscription at the provider too. GitHub and Linear continue normal checks if a webhook is missed.</p>
+      <h2>Manage connectors and skills</h2>
+      <p>In web Settings, open <strong>Connectors</strong>. Search connectors by service or account. Find procedures on the separate Skills page. Select a connected service for permissions. Open its ••• menu to edit the account or link another one. Gmail, Google Calendar and Google Drive each have their own sign-in, tool permissions and polling controls.</p>
+      <p>When learning is on, Pip can use consistent project links and corrections to associate an account with an area. You can also say “My Gmail account Studio is for work” or “Keep Studio Gmail unclassified” in Main Chat. Mention the exact label and service. Ask Pip to return to automatic classification at any time.</p>
+      <p>Open a personal skill to review its instructions and the conversation it belongs to. Edit, enable, pause or delete it here. Ask Pip to suggest a skill when you repeat a workflow. Built-in skills and guides installed by the server operator are read-only here. A skill cannot grant tool access.</p>
+      <h2>Review a change</h2>
+      <p>Slack, Google and Discord have built-in tools. Manage <a href="#connectors/discord-setup">Discord permissions</a> in the profile. For remote MCP servers, open the account and choose <strong>Discover tools</strong>. New or changed remote tools start <strong>Blocked</strong>. Expand a row to see the exact tool name and server description. Use the group menu to change all tools in that group. Mixed means different tools have different rules. Always allow is available only for reads. Always ask puts actions from the same reply into one review. Check each account and destination. You can edit Gmail, Slack and Discord message text before approving. A different recipient requires a new request. Open it in the original conversation, <strong>For You</strong> or web Settings.</p>
+      <p>Check the account, destination and content. For a Calendar RSVP, <strong>Decline invitation</strong> sends a negative response and <strong>Don’t send</strong> leaves the invitation unchanged. Expand Technical details for the exact arguments. With <strong>Notify when I’m needed</strong> enabled, a push opens the review on your paired Apple device. Opening a notification never authorizes an action. Pip reports the results in the original conversation. Pending requests survive a server restart and expire ten minutes after creation. A restart during submission can leave an uncertain result. If a result is uncertain, check the provider before repeating it. Blocking prevents future calls. It cannot undo completed actions or erase prior messages and observations.</p>
+      <h2>Choose an event source</h2>
+      <p><a href="#connectors/discord-setup">Discord</a> and <a href="#connectors/slack">Slack</a> receive live events over outbound connections. The polling intervals below don’t apply to them.</p>
+      <p>Scheduled tasks can use allowed reads only when you turn on scheduled access for that account. A separate checkbox enables periodic checks. Calendar uses the Google Calendar API to check the next 48 hours on your primary calendar, Drive samples the 20 most recently modified files, GitHub checks notifications, Linear checks assigned issues and Home Assistant checks the current context when the server offers that tool. Notion supports optional webhooks. Generic MCP servers can be queried by scheduled tasks.</p>
+      <p>For Gmail, set <strong>Search threads</strong> to <strong>Always allow</strong> and enable scheduled reads. Automatic checks use the Gmail API with the same sign-in. Pip starts with new inbox arrivals and checks the sender and subject, leaving message bodies and attachments out of monitoring. Each reply counts separately. A message archived before the check may be missed. During setup, accounts with automatic checks enabled may also contribute up to ten recent inbox headers from the last 48 hours.</p>
+      <p>Open <strong>Connectors</strong>, select the account and turn on <strong>Check for changes automatically</strong>. The first complete check sets a quiet baseline. Refresh settings to see the last successful check, estimated next check and any retry delay for that service.</p>
+      <p>Active work accounts check every three minutes during work hours. Other sources start at five minutes and calendars at ten. Outside work hours, work accounts slow to fifteen minutes. Three unchanged checks also slow a source to fifteen minutes. During quiet hours the usual interval is thirty minutes.</p>
+      <p>Waiting for a reply? Choose <strong>Check every minute for one hour</strong>. You can cancel early. Notification preferences still apply. Provider limits can delay checks. Waddleby resumes where it left off after a restart and checks additional pages when available. It can still miss transient changes, archived mail or cancellations.</p>
+      <h2>Prepare for a meeting</h2>
+      <p>For recurring Calendar meetings with automatic recaps, Pip checks earlier decisions from the same series and flags possible reversals with a quote. The next agenda can include open questions, outstanding commitments and changes to linked work. Suggested updates to minutes, project plans or follow-up messages stay drafts until you approve them. Standalone transcript uploads remain separate.</p>
+      <p>Enable automatic checks for <strong>Google Calendar</strong>. Under <strong>After meetings</strong>, select a Meet or Drive account with permission to read notes in the background. In Main Chat, ask for a brief before meetings. To change the lead time, say “Prepare me 20 minutes before meetings.”</p>
+      <p>Once Pip delivers a recap, the next occurrence of that Calendar series can show the last decisions, agenda questions, open promises and recent progress. Look in <strong>For You → Suggested next steps</strong> in the day before the meeting or in your meeting brief. Pip uses up to six previous recaps from the past 90 days. A matching title alone never joins meetings. Changing the connected account or access can start a fresh history.</p>
+      <p>For unscheduled Huddles or an imported transcript, share reviewed notes in the relevant topic. Ask Pip to prepare the next agenda there. These notes stay with that conversation. Follow-up messages remain drafts until you approve them.</p>
+      <h2>Add a lookup</h2>
+      <p>Use <strong>Connectors → Add → Add MCP server</strong> for a trusted HTTPS endpoint. Set a unique lowercase name, optional bearer token and exact tool allowlist. Review the tools after discovery. A custom server controls its own behavior. Use restricted credentials and allow unattended reads only on servers you trust.</p>
+    </article>
+    <article id="home">
+      <h1>Home Assistant</h1>
+      <h2>On this device</h2>
+      <p>On Mac and iPhone, open <strong>Settings → Notifications → On this device</strong>. Apple Calendar, Reminders and nearby places are optional. For You can show upcoming events, your travel buffer and nearby arrival reminders while Waddleby is active. Distances are straight-line estimates. You can copy a reviewed reminder title into Tasks or copy a task title to Reminders. Later edits do not sync automatically.</p>
+      <p>A Mac app-name check runs once after a countdown and reads only the frontmost application name. Local details stay on that device until you explicitly copy a title or send a draft. No desktop or browser control is involved.</p>
+      <p>To route routine alerts, enable alerts and <strong>Route alerts by availability</strong> on each participating device. Add Waddleby to a system Focus using <strong>Add Filter</strong>. Choose <strong>Mark this device busy</strong>. The server gets only an active, busy or idle signal. Active and busy hints expire after 150 seconds. Urgent alerts and approvals bypass this routing.</p>
+      <h2>Pick your devices</h2>
+      <p>Enable the <a href="https://www.home-assistant.io/integrations/mcp_server/">official MCP Server integration</a> in Home Assistant. Expose only the entities and AI tools you want this account to access. Enable <code>compose.homeassistant.yaml</code> for Waddleby.</p>
+      <h2 data-key="token">Prepare the token</h2>
+      <p>Create a long-lived token for a dedicated user. Enter the server URL and token in private settings. Use HTTPS whenever possible. The gateway connects to <code>/api/mcp</code>. Never expose the endpoint publicly for this setup.</p>
+      <h2 data-key="patterns">Check current state</h2>
+      <p>Discover tools, allow GetLiveContext if offered and try “Which lights are on?” The optional poll detects changes to the overall context. It cannot reproduce individual sensor transitions, urgent alerts, device history or continuous threshold watches. Keep safety-critical automations in Home Assistant.</p>
+      <h2 data-key="routines">Create a home routine</h2>
+      <p>Enable scheduled access for the reads you need. Ask Pip to check the house at a specific time. Device changes require one-time review in chat, For You or web Settings. Disconnect by removing the account and revoking its token in Home Assistant.</p>
+    </article>
+    <article id="settings-guide">
+      <h1>Configuration files</h1>
+      <p>The <a href="#configure">generator</a> prepares your installation in the browser. Download the setup bundle before reloading the page. Your selections stay in this tab while you read the guides.</p>
+      <h2>Docker Compose</h2>
+      <p><code>compose.waddleby.yaml</code> builds the app services from your backend source. It includes PostgreSQL, migrations, a backup command, the chat API, NATS, the worker and the Codex agent. It shares the default <code>assistant</code> Compose project name. Use a fresh host or review existing volumes before deploying.</p>
+      <h2>Setup commands</h2>
+      <p><code>setup.sh</code> prepares local files, checks the Compose configuration, builds the services, signs in to Codex and checks the connection. Run it from the backend folder. Keep using <code>-f compose.waddleby.yaml</code> for later Compose commands.</p>
+      <h2>How Pip investigates a change</h2>
+      <p>In <strong>Routine → Advanced</strong>, local rules are on by default. You can optionally compare or filter routine changes with <code>WADDLEBY_DECISIONS_API_KEY</code> in your Compose environment or a self-hosted model. Compare first to see how suggestions line up with the agent. Critical events bypass screening.</p>
+      <p>After local filtering, Pip considers your rules, saved preferences, memories and active topics. A quick check can dismiss a change, keep it for comparison for up to 24 hours, pass it to a topic, save it for a brief, or alert you. A new contribution can steer work already underway in that topic.</p>
+      <p>When a second look could change your next step, Pip can search recent local snapshots from connected sources. For example, a merged GitHub pull request might resolve a Linear issue. Open a proposed comment to check the exact wording and the records behind it. Nothing is posted until you approve that action.</p>
+      <p>In <strong>Routine → Advanced</strong>, choose the investigation scope. The default includes eligible Google, GitHub, Linear, Notion and selected Home Assistant summaries. Matching records can be sent to your configured model. Recent Main Chat is opt-in and covers short excerpts from up to 50 of your completed messages after the last memory reset. One check only uses a single assessment with the existing suggestions and saved preferences. Meeting reminders use only the calendar in this mode. Snapshots can be incomplete and Pip can miss a connection.</p>
+      <p>In <strong>Activity → How updates were checked</strong>, compare quick checks with investigations, reported tokens and typical time per call. The optional booking comparison counts only current pairs with a shared reference. A difference between the two checks needs human review.</p>
+      <h2>Time and limits</h2>
+      <p>By default, Pip groups routine changes for two minutes after each connector’s own timing rules. Adjust the window in <strong>Routine → Advanced</strong>. In smart mode, a light that switches on and back off during Home Assistant’s grouping window usually needs no check.</p>
+      <p>Connectors can mark a change as critical. For example, a new critical Home Assistant repair goes straight to Pip for its own check. Your pause and mute choices still apply. Pip separately decides if it warrants an alert during quiet hours. Every external change still needs your approval.</p>
+      <p>Newer readings can replace queued changes from the same device. Open Activity to see grouping, screening and delivery. A connector can be online even when a provider read failed. Check the last successful read and any recorded gaps.</p>
+      <p>Daily proactive updates limit how often Pip interrupts you. The default is three. Extra updates go into your next brief. Reminders, approval requests and qualifying urgent alerts follow their own rules. An event still needs a background check before Pip can judge its urgency.</p>
+      <p>Scheduled checks default to eight per day, resetting at local midnight on the server. Connector wakes have no daily limit. You can pause them separately. Quiet hours defer routine updates to the brief while checks continue. Text reminders keep their own schedule.</p>
+      <h2>Read-only tools</h2>
+      <p>Under <strong>Tools → Advanced → MCP servers</strong>, enter a trusted HTTPS server and the lookup tools you’ve reviewed. Use credentials restricted to reads. Tool descriptions and read-only labels cannot enforce account permissions. If you need a bearer token, run <code>python3 deploy/prepare.py</code> first. Store the token in the indicated file inside the owner-only <code>private/</code> folder before running setup. Keep tokens out of this website.</p>
+      <h2>Connector plan</h2>
+      <p>The integration switches enable API connectors such as <a href="#connectors/slack">Slack</a> and <a href="#connectors/google-setup">Google Workspace</a>, or remote MCP servers. Enter account credentials only on your own server. The <a href="#connectors/discord-setup">Discord switch</a> enables an unofficial connector. Only Steam remains in the preview plan.</p>
+    </article>
+    <article id="operations">
+      <h1>Backups &amp; upgrades</h1>
+      <p>Keep your original backend version, generated files and a tested backup together. Record the project name you used at setup.</p>
+      <h2>Before upgrading</h2>
+      <p>Pause automation, let running work finish and stop writes. Stop the connector if enabled, then stop Chat, worker and agent. Leave PostgreSQL running.</p>
+      <pre><code>umask 077
+docker compose -f compose.waddleby.yaml run --rm -T dump &gt; "private/assistant-$(date -u +%Y%m%dT%H%M%SZ).dump"</code></pre>
+      <p>Verify the dump and test restoring it in an isolated project before relying on it. It contains private conversations, preferences and the original files you shared. Protect the host’s private files separately. The database dump excludes credentials and the Codex sign-in volume. Protect the <code>accounts_discord</code> volume and its backups like a password. It can contain active personal sessions.</p>
+      <h2>Upgrade as a unit</h2>
+      <p>Before upgrading to 081, back up your database and keep your current settings. Upgrade the server components together and update both Apple apps for <a href="#topics">project questions</a>, <a href="#reminders">follow-ups</a> and <a href="#notifications">daily planning</a>. A <a href="#topics/decisions">decision</a> can now finish a linked task in any language. <a href="#topics/records">Project records</a> can keep a deadline without scheduling a reminder. Check your repository filters and enabled connector actions after the upgrade.</p>
+      <p>When upgrading from schema 033, check outstanding sends and let connectors record their receipts before you stop them. Keep the Home Assistant journal volume. Update your Apple apps with the backend. Older approvals expire during the upgrade. Ask for a fresh preview if you still want an action carried out.</p>
+      <p>Use a matching backend source and generator. Review the new files alongside the old ones, keeping the same project name, host directory, port and integrations. Run <code>sh setup.sh</code> to update services together. Verify readiness, send a message and check Activity before resuming automation.</p>
+      <p>If migration fails, keep the volumes intact and inspect the migration logs. An older binary may reject a newer database. To roll back, use your tested pre-upgrade backup and matching backend version.</p>
+    </article>
+    <article id="privacy">
+      <h1>Data &amp; privacy</h1>
+      <p>The server stores your history. OpenAI processes the context needed for replies.</p>
+      <h2>Conversation history</h2>
+      <p>Messages are saved in PostgreSQL on your host. Earlier messages that were never submitted for inference stay out of future prompts.</p>
+      <h2>Shared files</h2>
+      <p>The server stores the original when you send a file. Incomplete uploads expire after 24 hours. Apple devices recognize text in photos and scanned PDF pages locally. The model receives the filename, a smaller preview and up to 8 KiB of recognized text for photos, or text up to 32 KiB from a document. PDF extraction covers up to 64 pages. If no text is found, only the first page is previewed. Recognition can miss a line or misread a number. Check the original if the details matter.</p>
+      <h2>What reaches the model</h2>
+      <p>New requests can include recent conversation turns, notes retrieved on demand and a summary of relevant work. OpenAI processes that context. Research requests can also use web search. Connector decisions can include selected device changes, saved notes, local time, initiative and active topic names. Apple Push alerts carry generic text and opaque identifiers.</p>
+      <h2>Owner access</h2>
+      <p>Keep your password, setup codes and files under <code>private/</code> out of logs and messages. Use <strong>Settings → Devices → Remove</strong> to revoke a paired device. Disconnecting in the app clears its local key.</p>
+      <h2>Drafts and approvals</h2>
+      <p>The <a href="#connectors">approval card</a> controls external changes such as switching on a light. A saved draft stays in Waddleby. To send a message through Gmail, enable sending in the Google connector and review a separate request showing the exact recipient, subject and body. Waddleby cannot make purchases or book trips.</p>
+    </article>
+    <article id="help">
+      <h1>Troubleshooting</h1>
+      <p>Start with the server, then check the connection and the agent separately.</p>
+      <h2>The server won’t connect</h2>
+      <pre><code>docker compose -f compose.waddleby.yaml ps
+curl -i https://pip.example.com/readyz</code></pre>
+      <p>Look for HTTP 204 on the host. If you changed the port, update the command. On a phone, check the <a href="#server/remote">HTTPS address</a> and certificate. For a private CA, verify that the phone trusts the server’s public root.</p>
+      <h2>A reply fails or stays queued</h2>
+      <p>Complete <a href="#codex">Codex setup</a> and send a new question. If a reply fails, inspect the service logs locally.</p>
+      <pre><code>docker compose -f compose.waddleby.yaml logs --tail 30 worker agent chat</code></pre>
+      <h2>Replies appear only after reopening</h2>
+      <p>Check that your proxy forwards WebSocket upgrades to <code>/v1/chat/socket</code>. HTTP fallback may still deliver messages when the live connection is interrupted.</p>
+    </article>
+    <nav id="pagination" aria-label="Adjacent chapters"></nav>
+  </main>
+  <nav id="outline" aria-label="On this page"></nav>
+</div>
+<main id="configure" tabindex="-1" class="wrap builder" hidden>
+  <div class="builder-head">
+    <div>
+      <h1>Set up Waddleby</h1>
+      <p>Create your Docker Compose files in five steps.</p>
+    </div>
+    <div class="workshop" aria-hidden="true">
+      <svg viewBox="0 0 300 150" fill="none">
+        <path d="M2 64Q56 35 93 65C118 89 60 103 77 61Q93 24 174 36" stroke="#75a3ec" stroke-width="1.4" stroke-dasharray="4 5"/>
+        <path d="m161 28 40 2-23 17-1-10Z" fill="#ff8b21"/><path d="m177 37 24-7-29 12Z" fill="#d86512"/>
+        <ellipse cx="165" cy="135" rx="115" ry="6" fill="#e2efff"/>
+        <g transform="translate(84 80) rotate(-4)">
+          <rect y="30" width="92" height="26" rx="7" fill="#1048c6"/><rect width="92" height="27" rx="7" fill="#5c9dfb"/>
+          <path d="M12 14h34m-34 29h34" stroke="#e3f8ff" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="78" cy="13" r="4" fill="white"/><circle cx="78" cy="43" r="4" fill="#ffb02d"/>
+        </g>
+        <path d="M274 40l9-8m-5 19 14-3m-26-15 3-13" stroke="#ff890f" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <img src="../assets/pip.svg" width="125" height="125" alt="">
+    </div>
+  </div>
+  <nav id="steps" aria-label="Setup steps">
+    <button type="button" aria-current="step"><span>1</span>Server</button>
+    <button type="button"><span>2</span>Routine</button>
+    <button type="button"><span>3</span>Models</button>
+    <button type="button"><span>4</span>Tools</button>
+    <button type="button"><span>5</span>Review</button>
+  </nav>
+  <form id="settings" autocomplete="off" novalidate>
+    <section class="step" aria-labelledby="server-title">
+      <h2 id="server-title" tabindex="-1">Where will Waddleby run?</h2>
+      <p>Caddy provides HTTPS for web and Apple clients. <a href="#server/remote">Set up DNS and certificates</a>.</p>
+      <label>HTTPS hostname<input id="host" required maxlength="253" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="pip.example.com"></label>
+      <div class="setting-line"><label for="internalTLS">Use Caddy’s private CA <small>For LANs and testing. Trust the public root on each device.</small></label><input type="checkbox" id="internalTLS" role="switch"></div>
+      <label for="zone">Time zone</label>
+      <div class="zone-line">
+        <i data-icon="clock"></i>
+        <select aria-label="Time zone" id="zone"></select>
+      </div>
+      <details class="extra advanced" id="port-options">
+        <summary><i data-icon="tune"></i> Advanced <small>HTTPS port <span id="port-label"></span></small><i data-icon="drop"></i></summary>
+        <label>HTTPS port<input type="number" id="port" required min="1" max="65535" value="443" inputmode="numeric"></label>
+        <p>Use 443 for automatic public certificates. For a second private installation choose a different port.</p>
+      </details>
+      <div class="tip"><i data-icon="server"></i><p>Your server address is <code id="address"></code>. <a href="#testing">Local testing guide</a></p></div>
+    </section>
+    <section class="step" aria-labelledby="routine-title" hidden>
+      <h2 id="routine-title" tabindex="-1">Set your daily routine</h2>
+      <p>Choose when to hear from Pip and how much work runs in the background.</p>
+      <div id="quiet-options">
+        <div class="setting-line"><label for="quiet">Quiet hours <small id="quiet-label"></small></label><input type="checkbox" role="switch" id="quiet" checked></div>
+        <div class="fields" id="hours">
+          <label>From<input id="start" type="time" value="22:00" required></label>
+          <label>Until<input id="end" type="time" value="07:00" required></label>
+        </div>
+        <div id="brief-time"><i data-icon="moon"></i><span></span></div>
+      </div>
+      <details class="extra advanced" id="routine-advanced">
+        <summary><i data-icon="tune"></i> Advanced <small id="advanced-counts"></small><i data-icon="drop"></i></summary>
+      <div class="routine-group">
+        <div class="setting-line">
+          <label for="updates">Proactive updates per day<small>Additional updates wait for your brief. Urgent alerts and reminders are exempt.</small></label>
+          <input type="number" id="updates" required min="0" max="1000" value="3" inputmode="numeric">
+        </div>
+        <div class="setting-line">
+          <label for="daily">Scheduled AI checks per day<small>Follow-ups, recurring tasks and topic research. Set to 0 to pause them.</small></label>
+          <input type="number" id="daily" required min="0" max="1000" value="8" inputmode="numeric">
+        </div>
+      </div>
+      <div class="routine-group">
+        <div class="setting-line">
+          <label for="connectorDaily">Automatic connector checks<small>Group related changes without a daily cap. Direct chat remains available.</small></label>
+          <input type="checkbox" id="connectorDaily" role="switch" checked>
+        </div>
+        <div id="wake-controls">
+          <div class="fields">
+            <label>Group updates for<select id="batch">
+              <option value="30">30 seconds</option><option value="60">1 minute</option>
+              <option value="120" selected>2 minutes</option><option value="300">5 minutes</option>
+              <option value="600">10 minutes</option><option value="900">15 minutes</option>
+            </select></label>
+            <label>Investigation scope<select id="investigations" aria-describedby="investigation-hint">
+              <option value="sources">Connected sources</option>
+              <option value="history">Sources and recent Main Chat</option>
+              <option value="off">One check only</option>
+            </select></label>
+          </div>
+          <p id="investigation-hint" class="field-text"></p>
+          <div class="screen-settings" id="screen-settings"></div>
+        </div>
+      </div>
+      </details>
+    </section>
+    <section class="step" aria-labelledby="models-title" hidden>
+      <h2 id="models-title" tabindex="-1">Choose your models</h2>
+      <p>Start with the recommended settings or choose a preset for all six roles.</p>
+      <div class="model-setup" id="model-settings"></div>
+      <details class="extra advanced" id="capacity">
+        <summary><i data-icon="tune"></i> Advanced <small id="slots"></small><i data-icon="drop"></i></summary>
+        <div class="model-setup" id="role-controls"></div>
+      <p class="field-text">Available models and speeds depend on your ChatGPT account. <a href="#codex/choose-a-model">How selection works</a></p>
+        <h3>Work capacity</h3>
+        <div class="fields">
+          <label>Concurrent turns<input type="number" id="total" required min="1" max="32" value="4"></label>
+          <label>Reserved for chat<input type="number" id="reserved" required min="0" max="31" value="1"></label>
+        </div>
+        <p id="capacity-note"></p>
+      </details>
+    </section>
+    <section class="step" aria-labelledby="tools-title" hidden>
+      <div class="section-line"><h2 id="tools-title" tabindex="-1">Connect your apps</h2><span id="connection-count"></span></div>
+      <p class="tools-description">Start read-only. You can add connections later, and every external change needs your approval.</p>
+      <div class="integrations">
+        <div class="setting-line"><label for="ha">Home Assistant <small>Exposed devices over MCP.</small></label><input id="ha" type="checkbox" role="switch"></div>
+        <div id="ha-options" class="integration-options" hidden>Enable the official MCP Server integration and connect a home in Settings.</div>
+        <div class="setting-line"><label for="google">Google Workspace <small>Gmail, Calendar, Contacts, Meet and Drive APIs.</small></label><input id="google" type="checkbox" role="switch"></div>
+        <div id="google-options" class="integration-options" hidden>Follow <a href="#connectors/google-setup">Google setup</a>. Register this callback and save the Web client JSON on the host.<code class="callback" id="google-callback"></code></div>
+        <div class="setting-line"><label for="slack">Slack <small>Channels, threads and optional live events.</small></label><input id="slack" type="checkbox" role="switch"></div>
+        <div id="slack-options" class="integration-options" hidden>Follow <a href="#connectors/slack">Slack setup</a>. Import the manifest from your ZIP and set the app credentials on your server.<code class="callback" id="slack-callback"></code></div>
+        <div class="setting-line"><label for="discord">Discord <small>Unofficial · Personal account at risk.</small></label><input id="discord" type="checkbox" role="switch" aria-describedby="discord-options"></div>
+        <div id="discord-options" class="integration-options" hidden>Discord may terminate accounts for automation. Linking grants your server a full session. Read <a href="#connectors/discord-setup">Discord setup</a> before signing in.</div>
+        <div class="setting-line"><label for="github">GitHub <small>Official GitHub MCP server.</small></label><input id="github" type="checkbox" role="switch"></div>
+        <div id="github-options" class="integration-options" hidden>Enter your personal access token in private settings.</div>
+        <div class="setting-line"><label for="linear">Linear <small>Official Linear MCP server.</small></label><input id="linear" type="checkbox" role="switch"></div>
+        <div id="linear-options" class="integration-options" hidden>Enter your API key in private settings.</div>
+        <div class="setting-line"><label for="notion">Notion <small>Official Notion MCP server.</small></label><input id="notion" type="checkbox" role="switch"></div>
+        <div id="notion-options" class="integration-options" hidden>Sign in to each workspace from private settings.</div>
+        <div class="setting-line"><label for="live-voice">Live voice calls <small>Talk with Pip while work continues. OpenAI processes audio and uses API credits. Set <code>WADDLEBY_LIVE_VOICE_API_KEY</code> in the server’s Compose environment. On-device dictation is always available separately.</small></label><input id="live-voice" type="checkbox" role="switch"></div>
+        <div class="setting-line"><label for="push">Apple notifications <small>Requires Apple Push capabilities and a signing key.</small></label><input id="push" type="checkbox" role="switch"></div>
+        <div id="push-options" class="integration-options" hidden>
+          <div class="fields"><label>Apple team ID<input id="push-team" maxlength="10" placeholder="A1B2C3D4E5"></label><label>APNs key ID<input id="push-key" maxlength="10" placeholder="F6G7H8I9J0"></label></div>
+          <details class="advanced nested"><summary>Advanced <small>Bundle ID and environment</small><i data-icon="drop"></i></summary>
+          <label>Bundle identifier<input id="push-topic" value="app.waddleby" spellcheck="false"></label>
+          <label class="use-token"><input id="push-sandbox" type="checkbox" checked>Use the development sandbox</label>
+          </details>
+          <p>Keep the private key on the host. <a href="#notifications/apple">Apple Push setup</a></p>
+        </div>
+      </div>
+      <details class="extra advanced" id="tools-advanced">
+        <summary><i data-icon="tune"></i> Advanced <small>MCP and previews</small><i data-icon="drop"></i></summary>
+        <h3>MCP servers <span id="mcp-count"></span></h3>
+        <p>Let Pip search a trusted service using read-only tools. You’ll need its MCP address and tool names. Keep tokens on your host.</p>
+        <div id="servers"></div>
+        <button id="add" type="button"><i data-icon="plus"></i>Add server</button>
+        <h3>Preview connectors</h3>
+        <p>Save a separate plan for future integrations. Setup won’t connect these accounts.</p>
+        <div id="catalog"></div>
+      </details>
+    </section>
+    <section class="step" aria-labelledby="review-title" hidden>
+      <h2 id="review-title" tabindex="-1">Review your setup</h2>
+      <p id="bundle-contents"></p>
+      <div id="review">
+        <button type="button"><i data-icon="server"></i><span><strong>Server</strong><span></span></span><b>Edit</b></button>
+        <button type="button"><i data-icon="moon"></i><span><strong>Routine</strong><span></span></span><b>Edit</b></button>
+        <button type="button"><i data-icon="tune"></i><span><strong>Models</strong><span></span></span><b>Edit</b></button>
+        <button type="button"><i data-icon="plug"></i><span><strong>Tools</strong><span></span></span><b>Edit</b></button>
+      </div>
+      <div id="host-files" hidden>
+        <strong>Prepare on your server</strong>
+        <p>These files stay out of your download. Save them in the backend folder before running setup.</p>
+        <ul></ul>
+      </div>
+      <div class="tip"><i data-icon="file"></i><p>Extract the ZIP next to the backend’s Dockerfile. Review the files, then run <code>sh setup.sh</code>. <a href="#quickstart/start-the-server">Installation guide</a></p></div>
+    </section>
+    <div id="error" role="alert" hidden></div>
+    <div class="wizard-actions">
+      <button type="button" id="previous" hidden><i data-icon="prev"></i>Back</button>
+      <button type="button" id="use-defaults">Use defaults</button>
+      <button type="submit" class="btn primary" id="advance"><span>Continue</span><i data-icon="arrow"></i></button>
+      <button type="button" id="download" class="btn primary" hidden><i data-icon="down"></i>Download setup bundle</button>
+    </div>
+    <p id="downloaded" role="status" hidden>Download requested. Look for <strong>waddleby-setup.zip</strong> in your downloads.</p>
+  </form>
+  <div class="wizard-tools">
+    <button type="button" id="reset-config"><i data-icon="refresh"></i>Start over</button>
+    <button type="button" id="show-files" aria-expanded="false" aria-controls="files"><i data-icon="terminal"></i><span>Preview files</span><i data-icon="drop"></i></button>
+  </div>
+  <section id="files" tabindex="-1" aria-label="Generated files" hidden>
+      <div class="section-line"><h2>Your files</h2><span id="status" role="status"></span></div>
+      <div class="editor">
+        <div class="filebar">
+          <div class="file-list" aria-label="File to preview" role="group">
+            <button data-output="compose" aria-pressed="true"><i data-icon="file"></i>Compose</button>
+            <button data-output="setup" aria-pressed="false"><i data-icon="terminal"></i>Setup</button>
+            <button data-output="slack" aria-pressed="false" hidden>Slack JSON</button>
+            <button data-output="plan" aria-pressed="false" hidden>Plan</button>
+          </div>
+          <button id="save-file" aria-label="Download current file" title="Download current file"><i data-icon="down"></i></button>
+          <button id="copy-file" aria-label="Copy file" title="Copy file"><i data-icon="copy"></i></button>
+        </div>
+        <pre tabindex="0" id="preview" aria-label="File preview"></pre>
+      </div>
+      <p id="note"></p>
+  </section>
+  <dialog id="reset-dialog" aria-labelledby="reset-title">
+    <h2 id="reset-title">Start over?</h2>
+    <p>This clears your choices and restores the recommended settings.</p>
+    <form method="dialog" class="wizard-actions">
+      <button value="cancel" autofocus>Cancel</button>
+      <button value="reset" class="btn small primary">Start over</button>
+    </form>
+  </dialog>
+</main>
+<template id="server-row">
+  <fieldset>
+    <div class="section-line"><strong>Read tools</strong><button type="button">Remove</button></div>
+    <label>Server name<input data-field="name" placeholder="library" maxlength="24" required></label>
+    <label>HTTPS endpoint<input data-field="url" type="url" placeholder="https://example.org/mcp" maxlength="300" required></label>
+    <label>Allowed tools<input data-field="tools" placeholder="search, get_document" required></label>
+    <label class="use-token"><input type="checkbox" data-field="bearer">Use a local token file</label>
+    <p hidden></p>
+  </fieldset>
+</template>
+
+<dialog id="search" aria-label="Search documentation">
+  <div class="query"><i data-icon="search"></i><input type="search" placeholder="Search documentation" aria-label="Search documentation" autofocus autocomplete="off"><button class="icon-only" data-close aria-label="Close search"><i data-icon="close"></i></button></div>
+  <div id="matches"></div>
+</dialog>
+</body>
+</html>
