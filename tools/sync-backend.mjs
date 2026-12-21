@@ -1,4 +1,4 @@
-// Export only reviewed inputs from one commit. Never read host overrides or credentials.
+// Keep setup and API exports on one revision even when the diagram is updated separately.
 import assert from 'node:assert/strict'
 import {execFileSync} from 'node:child_process'
 import {mkdtempSync,writeFileSync,rmSync} from 'node:fs'
@@ -6,6 +6,7 @@ import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {createHash} from 'node:crypto'
 import {parse} from 'yaml'
+import lock from '../backend.lock.json' with {type:'json'}
 
 const [, , checkout, rev = 'HEAD'] = process.argv
 if (!checkout) throw new Error('Usage: npm run sync -- /path/to/backend [revision]')
@@ -14,6 +15,8 @@ const commit = git('rev-parse','--verify','--end-of-options', rev+'^{commit}').t
 assert.match(commit, /^[a-f0-9]{40}$/)
 const source = file => git('show', commit+':'+file)
 const tag = rev.startsWith('refs/tags/') ? rev.slice('refs/tags/'.length) : null
+const architectureCommit = !tag && commit === lock.commit ? lock.architectureCommit : undefined
+if (architectureCommit !== undefined) assert.match(architectureCommit, /^[a-f0-9]{40}$/)
 const install = source('deploy/releases.md')
 const example = install.match(/^tag=(v[0-9a-z.-]+)$/m)?.[1]
 assert(example, 'Missing verified download example in deploy/releases.md')
@@ -78,7 +81,7 @@ function generate() {
   }
   profiles.feeds={}
   profiles.caddyfile = source('deploy/Caddyfile')
-  files.set('public/assets/architecture.svg',source('docs/images/architecture.svg'))
+  files.set('public/assets/architecture.svg',git('show', (architectureCommit ?? commit)+':docs/images/architecture.svg'))
   const manifest = source('gateway/slack-manifest.json')
   profiles.slackManifest = JSON.parse(manifest)
   files.set('public/assets/slack-manifest.json', manifest)
@@ -113,7 +116,7 @@ try {
     writeFileSync(new URL('../'+file,import.meta.url),content)
     hashes[file] = createHash('sha256').update(content).digest('hex')
   }
-  writeFileSync(new URL('../backend.lock.json',import.meta.url),JSON.stringify({commit, tag, download, hashes},null,2)+'\n')
+  writeFileSync(new URL('../backend.lock.json',import.meta.url),JSON.stringify({commit, architectureCommit, tag, download, hashes},null,2)+'\n')
   console.log('Updated', files.size, 'public files from',commit)
 } finally {
   rmSync(directory,{recursive:true,force:true})

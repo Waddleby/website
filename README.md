@@ -39,6 +39,8 @@ npm run build
 
 Review and commit the changed exports with `backend.lock.json`. The sync command reads specified files from that commit, including the release example, OpenAPI paths and Compose profiles. Review upstream deployment changes against the site guides when refreshing. The Helm overrides in `public/assets/values.yaml` track the latest Waddleby images. The packaged chart supplies all other defaults. Compose runs in an isolated directory with interpolation disabled. It never imports local overrides, secrets or the whole backend tree. To reproduce the current snapshot pass `$(node -p "require('./backend.lock.json').commit")` instead of HEAD. Update the source files in the backend, then regenerate. Keep all generator code in this repository.
 
+To refresh only the diagram, set `architectureCommit` in `backend.lock.json` to the full backend commit ID and sync the current snapshot. This leaves the installer on its existing revision. If your checkout lacks the [diagram commit](https://github.com/Waddleby/backend/pull/17), fetch it with `git -C ../backend fetch origin refs/pull/17/head`. Syncing a different backend commit or a release tag clears the override.
+
 ## Publish to waddleby.app
 
 Only the Pages deploy job can publish. Keep `WADDLEBY_PAGES_ENABLED` unset until launch.
