@@ -109,6 +109,10 @@ console.log('PASS Home Assistant, APNs, combined profiles and invalid integratio
 
 const docs=readFileSync(new URL('../src/pages/configure.astro',import.meta.url),'utf8')
 const landing=readFileSync(new URL('../src/pages/index.astro',import.meta.url),'utf8')
+const releaseGuide=readFileSync(new URL('../src/content/docs/docs/releases.md',import.meta.url),'utf8')
+const tag=releaseGuide.match(/^tag=(v[0-9a-z.-]+)$/m)?.[1]
+assert(tag && landing.includes('https://github.com/Waddleby/backend/releases/tag/'+tag+'"'), 'Match the homepage release to the verified install instructions')
+assert.match(landing, /class="btn primary" href="\/docs\/releases\/"/)
 assert.doesNotMatch(landing+docs,/without signing in|AI replies enabled|name="mode"|follow the four steps/i)
 assert.equal((docs.match(/<section class="step"/g)||[]).length,5)
 const wizard=readFileSync(new URL('../public/assets/configure.js',import.meta.url),'utf8')
