@@ -18,6 +18,7 @@ const directory = mkdtempSync(join(tmpdir(),'waddleby-docs-'))
 const files = new Map()
 const guides = {
   'deploy/releases.md': 'releases',
+  'deploy/readiness.md': 'readiness',
   'deploy/helm/waddleby/README.md': 'helm',
   'deploy/metrics.md': 'metrics',
   'deploy/content.md': 'content',

@@ -29,14 +29,10 @@ Stop if verification fails. The signed checksum file covers both archives and al
 For a fresh installation on a single host, run these commands in the extracted directory. Keep this directory private. The default port binds to loopback. For HTTPS, configure the [Caddy overlay](/docs/server/#https-with-caddy) in your private `.env` before starting. Use the bundled Compose files for this install. The website generator targets source builds.
 
 ```sh
-python3 deploy/prepare.py
-docker compose config --quiet
-docker compose pull
-docker compose up -d --no-build --wait nats agent
-docker compose exec agent codex login --device-auth
-docker compose up -d --no-build --wait
-docker compose ps
+python3 deploy/install.py
 ```
+
+The installer pulls the pinned images without a local build and prompts for Codex device sign-in. Use `python3 deploy/install.py --status` to check readiness afterward. Existing database volumes require the upgrade path below.
 
 Open http://127.0.0.1:8080 on the server, or your configured HTTPS address. Retrieve the temporary password privately with `docker compose logs chat`. Check that `/readyz` returns HTTP 204. Keep the original credentials, project name and overlays for upgrades.
 
@@ -54,7 +50,7 @@ Alternatively, fetch that chart with `helm pull oci://ghcr.io/waddleby/charts/wa
 
 ## Upgrade and rollback
 
-1. Read the release notes and [migration requirements](https://github.com/Waddleby/backend/blob/6d04924e8ad76b9e81e9d0d426b941e1f5dc4725/deploy/README.md). Download and verify the next version in a separate directory. Keep the previous archives, configuration and image digests. Schedule downtime.
+1. Read the release notes and [migration requirements](https://github.com/Waddleby/backend/blob/f51c5a85fd83bae10ac5ad174d0d9704882c546d/deploy/README.md). Download and verify the next version in a separate directory. Keep the previous archives, configuration and image digests. Schedule downtime.
 2. Stop writers. For Compose, use the [paired backup procedure](/docs/content/#paired-backup) and leave writers stopped by omitting its final restart. Preserve PostgreSQL, content, broker state, credentials, custom skills, provider registration and settings volumes together. Rehearse restoration in isolation.
 3. For Compose, keep the same project name and storage. Transfer your protected `private/`, `.env`, local skills and any required overrides into the new directory with their original permissions. Review relative paths and make sure overrides do not replace the pinned images. Run `python3 deploy/prepare.py`, `docker compose config --images`, `docker compose pull` and `docker compose up -d --no-build --wait`. Do not run two versions against the same workspace.
 4. For Kubernetes, use [maintenance mode](/docs/helm/#maintenance-and-recovery) on the installed chart before backup. Upgrade using the verified new archive, the same release name and namespace, reviewed values and `--wait --wait-for-jobs`.
