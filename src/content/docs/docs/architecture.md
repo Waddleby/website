@@ -5,6 +5,8 @@ description: Follow a request from your browser through the worker, model and pe
 
 Your server holds the workspace for one owner. The web client comes with the API. Paired devices use the same conversations, tasks and approval records.
 
+The `v0.1.0-beta.1` release combines the API and connector gateway in `chat`. The diagram shows the [source build](/docs/source/), which runs them separately. [Check your layout](/docs/readiness/#identify-your-installation) before following service-specific instructions.
+
 [![Waddleby deployment with the API, worker, MCP gateway, agent, NATS, PostgreSQL and connected services](/assets/architecture.svg)](/assets/architecture.svg)
 
 ## From a reminder to a reply
@@ -19,16 +21,16 @@ Suppose you ask Pip to watch for a ferry operator’s reply and draft an answer.
 
 ## What stays on the host
 
-PostgreSQL tracks conversations, jobs, decisions and revisions. A separate private volume holds file contents, memory and attachments. The API and worker use both stores. The agent and gateway have no database credentials or access to the content volume. The gateway holds the connector credentials and asks the worker to save approval records. Back up [the database and files together](/docs/content/#paired-backup).
+PostgreSQL tracks conversations, jobs, decisions and revisions. A separate private volume holds file contents, memory and attachments. The API and worker use both stores. The agent and the standalone gateway have no database credentials or access to the content volume. The gateway holds the connector credentials and asks the worker to save approval records. Back up [the database and files together](/docs/content/#paired-backup).
 
-Self-hosting still involves external services. Relevant context can go to the model provider, and approved operations go to connected apps. Read [what gets shared](/docs/privacy/) and [how to review an action](/docs/connectors/#review-a-change) before connecting accounts.
+Self-hosting still involves external services. Relevant context can go to the model provider, and approved operations go to connected apps. Read [what gets shared](/docs/privacy/) and [how to review an action](/docs/approvals/) before connecting accounts.
 
 ## If a service restarts
 
-You can still open chat history while the gateway is offline. The gateway restores pending approvals before it accepts requests. If a provider may have received an action but the result is unknown, Waddleby marks it unconfirmed. Check the connected app before trying again.
+With a separate gateway, you can still open chat history while the gateway is offline. The gateway restores pending approvals before it accepts requests. If a provider may have received an action but the result is unknown, Waddleby marks it unconfirmed. Check the connected app before trying again.
 
 ## Choose a deployment
 
-Use [Docker Compose](/docs/) on a single host or the [Helm chart](/docs/helm/) in a dedicated namespace. For the new four-service layout, follow the [upgrade instructions](/docs/readiness/#upgrading-from-a-combined-api-and-gateway). The v0.1.0-beta.1 release still combines the API and gateway. The optional scoring service and HTTPS proxy depend on your installation choices.
+Use [Docker Compose](/docs/) on a single host or the [Helm chart](/docs/helm/) in a dedicated namespace. For the new four-service layout, follow the [upgrade instructions](/docs/readiness/#upgrading-from-a-combined-api-and-gateway). The optional scoring service and HTTPS proxy depend on your installation choices.
 
 For implementation details, see the [backend package map](https://github.com/Waddleby/backend#backend-layout) and [owner API](/docs/api/).

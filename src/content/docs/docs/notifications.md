@@ -4,6 +4,22 @@ title: "Activity & alerts"
 
 Pip can keep checking while you sleep. Quiet hours decide when you hear about the results.
 
+## When updates arrive
+
+Choose your initiative level separately from quiet hours. Quiet mode limits automatic work throughout the day. Quiet hours change delivery during a time window.
+
+| Setting | What runs | What you receive |
+| --- | --- | --- |
+| Quiet mode | Suspends automatic project reviews and learning. Your own schedules remain configured. | You can still ask questions directly. |
+| Balanced | Checks active projects every six hours. New findings may use scheduled AI runs. | Relevant updates follow your delivery rules. |
+| Proactive | Checks projects hourly and can revisit decisions using scheduled runs. | Additional follow-ups within your limits. |
+| Pause All | Pauses new automatic checks. | Existing conversations remain available. |
+| Quiet hours | Checks can continue. Plain reminders use no AI runs. | Routine alerts and reminders wait for the brief. Urgent exceptions are described [below](#read-your-morning-brief). |
+| Work hours | Work accounts check more frequently. | Routine work updates wait for work hours. You can batch personal updates for after work. |
+| Daily limits | Scheduled AI and connector checks have [separate controls](/docs/usage/). | Extra routine updates go into a brief. |
+
+Set [work hours and recurring briefs](/docs/routines/) or review [account polling intervals](/docs/connectors/#choose-an-event-source). All server schedules use the configured time zone.
+
 ## For You
 
 Pip assesses possible next steps in the background, separately for each topic. You can open For You without starting a model run. Until the assessment is ready, you may see factual reminders and verified comparisons. A suggestion alone never books time or sends a message.
@@ -34,7 +50,7 @@ Exact Linear issue links can bring reports together within a conversation. For a
 
 ## Review a suggested routine
 
-With learning on, Dreamer can recognize work you requested on separate occasions. In **Activity → Suggested routines**, open **Why this routine?** to review the examples. Edit the task, choose daily or weekly and check the first run. Only **Schedule** starts the routine. Results go to the original conversation using existing permissions. Dismiss unwanted ideas or cancel a scheduled task under **Scheduled**.
+With learning on, [Dreamer](/docs/memory/#review-suggestions-from-dreamer) can recognize work you requested on separate occasions. In **Activity → Suggested routines**, open **Why this routine?** to review the examples. Edit the task, choose daily or weekly and check the first run. Only **Schedule** starts the routine. Results go to the original conversation using existing permissions. Dismiss unwanted ideas or cancel a scheduled task under **Scheduled**.
 
 ## Choose what matters
 
@@ -44,7 +60,7 @@ Open **Memory** in Pip’s profile to save a notification rule in your own words
 
 > Keep ordinary desk light changes out of Chat. If the light is still on late at night, mention it in my morning brief.
 
-Each eligible connector event gets a separate AI decision. Pip considers saved preferences and rules, initiative, local time, quiet hours and relevant topic names. Pip can stay silent, save an update for the brief, or tell you now in Chat or a topic. With quiet hours disabled, background updates can appear in chat without a push.
+Related events can be grouped into one check. Local filtering can dismiss routine changes before a model runs. Pip considers saved preferences and rules, initiative, local time, quiet hours and relevant topic names. Pip can stay silent, save an update for the brief, or tell you now in Chat or a topic. With quiet hours disabled, background updates can appear in chat without a push.
 
 > Save routine Home Assistant changes for my Sunday brief.
 
@@ -106,17 +122,17 @@ In **Activity → Decision Lab**, pick 24 hours, 7 days or 30 days. Compare how 
 
 A potential miss is a useful or flagged change a filter would have skipped. Unverified means there was no reliable verdict. Expand a change to see why Pip stayed silent. Choose **Pip missed this** to give similar changes extra attention for 30 days. Undo removes your mark. This never replays the old alert.
 
-Open **Proactive checks** to compare expected and actual outcomes for 18 fixed examples. See how the server handles quiet hours, changed prices, stale recommendations, private filters and approvals. These checks use synthetic inputs and make no model calls.
+Open **Proactive checks** to see how your server handles example situations such as a price drop during quiet hours. These examples use no personal data or model calls.
 
-## Usage and cost
+## Recover a background check
 
-Open **Activity → Usage & Cost** and choose today, seven days or 30 days. Compare reply speed, model calls and tokens by role. The connector section shows how many updates reached the server and which needed agent checks. One check can cover several updates.
+Open a failed research run to see the recorded reason and progress. Choose **Retry research** on an eligible one-time check to run it again within your daily budget. Recent completed parts can be reused for one hour. A new run may use model quota. Cancel an active schedule to stop future work.
 
-See the agent, actual model, speed, effort and estimated cost in **Usage & Cost → Agents & models**. Supported models start with [OpenAI API prices](https://developers.openai.com/api/docs/pricing) for short-context text as of December 15, 2026. Estimates include reported input, cached input and output. **Customize model rates** replaces the automatic tier prices for that model on this device. Unreported or unpriced usage stays outside the estimate. These are estimates, separate from subscription billing.
+[Review usage and costs](/docs/usage/) before increasing your limits.
 
 ## Set up Apple Push
 
-Chat works without push. For alerts outside the app, sign the native build with the Push Notifications capability and the matching platform entitlements. Local ad-hoc builds can still review requests in chat.
+Apple Push requires the [private Apple app](/docs/apps/). Chat works without push. For alerts outside the app, sign the native build with the Push Notifications capability and the matching platform entitlements. Local ad-hoc builds can still review requests in chat.
 
 Under **Tools → Apple notifications**, enter your team ID and APNs key ID. Open **Advanced** to match the signed bundle ID and sandbox setting to the build. Run `python3 deploy/prepare.py` and put your Apple .p8 signing key at `private/apns_key` on the host before setup.
 

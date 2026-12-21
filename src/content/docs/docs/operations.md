@@ -14,14 +14,21 @@ Run `python3 deploy/install.py --status` from the backend directory. If you used
 The database records which files belong to each revision. The separate `content` volume holds the actual bytes, including uploaded files, memory, personal skills and documents. A database dump alone cannot restore a workspace.
 :::
 
-Follow the [paired backup procedure](/docs/content/#paired-backup). Stop writers while taking both snapshots. If you installed with the generator, run `export COMPOSE_FILE=compose.waddleby.yaml` from the backend directory before using the guide's Compose commands. Keep the project name unchanged. For Kubernetes, see [maintenance and recovery](/docs/helm/#maintenance-and-recovery).
+For Compose, follow the [paired backup procedure](/docs/content/#paired-backup). Skip its final restart when upgrading. If you installed with the generator, run `export COMPOSE_FILE=compose.waddleby.yaml` from the backend directory before using the guide's Compose commands. Keep the project name unchanged. For Kubernetes, see [maintenance and recovery](/docs/helm/#maintenance-and-recovery).
 
 Protect the configuration, credentials, device pairings and account volumes separately. Encrypt the backups and [rehearse restoring them](/docs/content/#restore-rehearsal) in an isolated installation before proceeding.
 
 ## Upgrade as a unit
 
-Use the [upgrade notes for your installed revision](https://github.com/Waddleby/backend/blob/main/deploy/README.md). Preserve your original Compose project, overlays, and data volumes. Update the services together. Review pending approvals before stopping an integration and check its receipts before retrying an action.
+If moving from a combined API to a separate gateway, use the [Compose migration steps](/docs/readiness/#upgrading-from-a-combined-api-and-gateway) or [Helm migration steps](/docs/helm/#moving-an-existing-release-to-a-separate-gateway) before starting the new services.
 
-Use a matching backend source and generator. Review the new files alongside the old ones, keeping the same project name, host directory, port and integrations. Run `sh setup.sh` to update services together. Verify readiness, send a message and check Activity before resuming automation.
+Read `deploy/README.md` in both the installed and target directories. Resolve pending approvals and check delivery receipts before stopping writers. Keep them stopped from the backup through migration.
+
+- **Prebuilt Compose** — follow [release upgrade and rollback](/docs/releases/#upgrade-and-rollback). Keep the project name, private files, overlays and volumes. Use the new archive’s images.
+- **Manual source** — use a clean checkout of the target revision with your original configuration and project name. Run `python3 deploy/prepare.py`, `docker compose config --quiet` and `docker compose up -d --build --wait`.
+- **Generated source** — download the new bundle, [check out its matching revision](/docs/source/) and compare the files before replacing them. Preserve your port, app selection, project name and private files. Run `sh setup.sh` from that checkout. It checks one live reply.
+- **Kubernetes** — follow [maintenance and recovery](/docs/helm/#maintenance-and-recovery).
+
+Confirm readiness, sign in, open an existing attachment and send a message before resuming automation.
 
 If migration fails, keep the volumes intact and inspect the migration logs. An older binary may reject a newer database. To roll back, use your tested pre-upgrade backup and matching backend version.

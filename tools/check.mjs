@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict'
 import backend from '../backend.lock.json' with {type:'json'}
 import {execFileSync} from 'node:child_process'
-import {mkdirSync,mkdtempSync,readFileSync,rmSync} from 'node:fs'
+import {mkdirSync,mkdtempSync,readdirSync,readFileSync,rmSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
+import {parse} from 'yaml'
 import {runInNewContext} from 'node:vm'
 
 const script = ['compose-profile','models','connections','compiler','bundle'].map(path =>
@@ -13,11 +14,10 @@ const {composeProfile,makeSetup,setupBundle} = runInNewContext(
 assert.equal(composeProfile.commit,backend.commit)
 assert.equal(composeProfile.tag,backend.tag)
 const defaults = {host:'pip.example.com',port:443,zone:'Europe/Zurich',quiet:'22:00-07:00',daily:8,total:4,reserved:1,
-  fast:'',deep:'',servers:[],connectors:[]}
+  fast:'',deep:'',servers:[]}
 const server = {name:'library',url:'https://example.org/mcp',tools:['search','read_item'],bearer:true}
 const sample = {host:'pip.test',internalTLS:true,port:18387,zone:'America/New_York',quiet:'00:00-00:00',daily:0,connectorDaily:0,updates:0,total:8,reserved:3,
-  investigations:'history',fast:'model-fast',deep:'model-deep',servers:[server,{...server,name:'help',bearer:false}],
-  connectors:[{name:'Steam',publicID:'123',wake:'Game invite'}]}
+  investigations:'history',fast:'model-fast',deep:'model-deep',servers:[server,{...server,name:'help',bearer:false}]}
 assert.throws(()=>makeSetup(composeProfile,{...defaults,investigations:'all'}),/related records/)
 // Exercise only the version guard. Never run setup or contact a model.
 const checkout=mkdtempSync(join(tmpdir(),'waddleby-guard-'))
@@ -86,10 +86,10 @@ for (const options of [defaults,sample,{...defaults,investigations:'off'}]) {
   assert(!gateway.secrets.some(s=>s.source==='mcp_help'))
   assert(!nats.ports && !postgres.ports)
   assert.doesNotMatch(output.compose+output.setup,/discord/i)
-  assert.deepEqual(JSON.parse(output.plan).connectors,options.connectors)
+  assert(!('plan' in output))
   assert(output.setup.includes(origin+'/readyz'))
   execFileSync('sh',['-n'],{input:output.setup})
-  const entries=[['compose.waddleby.yaml',output.compose],['setup.sh',output.setup],['connectors.preview.json',output.plan]]
+  const entries=[['compose.waddleby.yaml',output.compose],['setup.sh',output.setup],['deploy/Caddyfile',output.caddyfile]]
   const zip=await setupBundle(entries)
   const unpacked=execFileSync('python3',['-c','import sys, io, json, zipfile\nwith zipfile.ZipFile(io.BytesIO(sys.stdin.buffer.read())) as z: print(json.dumps([[n,z.read(n).decode()] for n in z.namelist()]))'],{input:Buffer.from(await zip.arrayBuffer())})
   assert.deepEqual(JSON.parse(unpacked),entries)
@@ -131,13 +131,29 @@ for(const changes of [{push:{...push,key:'not an ID'}}]){
 }
 console.log('PASS Home Assistant, APNs, combined profiles and invalid integrations')
 
+const guides = new URL('../src/content/docs/docs/', import.meta.url)
+const overrides = parse(readFileSync(new URL('../public/assets/values.yaml',import.meta.url),'utf8'))
+assert.deepEqual(overrides.images,{
+  chat:'ghcr.io/waddleby/backend:latest',agent:'ghcr.io/waddleby/agent:latest',pullPolicy:'Always'
+})
+for (const guide of ['helm','helm-values']) {
+  const body = readFileSync(new URL(guide+'.md',guides),'utf8')
+  const block = body.match(/^images:\n(?:  .+\n)+/m)
+  assert(block, 'Missing image defaults in '+guide)
+  assert.deepEqual(parse(block[0]),overrides)
+}
+for (const file of readdirSync(guides).filter(file => file.endsWith('.md'))) {
+  const body = readFileSync(new URL(file,guides),'utf8')
+  for (const [,snippet] of body.matchAll(/^```sh\n([\s\S]*?)^```$/gm)) {
+    execFileSync('sh',['-n'],{input:snippet})
+  }
+}
+console.log('PASS image defaults and guide shell syntax')
+
 const docs=readFileSync(new URL('../src/pages/configure.astro',import.meta.url),'utf8')
 const landing=readFileSync(new URL('../src/pages/index.astro',import.meta.url),'utf8')
-const releaseGuide=readFileSync(new URL('../src/content/docs/docs/releases.md',import.meta.url),'utf8')
-const tag=releaseGuide.match(/^tag=(v[0-9a-z.-]+)$/m)?.[1]
-assert.equal(tag, backend.download)
-if(backend.tag) assert.equal(tag, backend.tag)
-assert(releaseGuide.includes('https://github.com/Waddleby/backend/releases/tag/'+tag+')'))
+assert.doesNotMatch(docs,/data-output="plan"|Preview connectors/)
+assert.match(docs,/git checkout --detach \$\{backend.commit\}/)
 assert.match(landing, /class="btn primary" href="\/docs\/releases\/"/)
 assert.doesNotMatch(landing+docs,/without signing in|AI replies enabled|name="mode"|follow the four steps/i)
 assert.equal((docs.match(/<section class="step"/g)||[]).length,5)
@@ -173,7 +189,6 @@ assert(discordConfig.volumes.accounts_discord)
 assert(!discordConfig.services.discord && !discord.slack)
 assert.doesNotMatch(discord.compose+discord.setup,/ignored-credential|WADDLEBY_DISCORD_|oauth\/discord/)
 assert.match(discord.setup,/Discord.*account termination/)
-assert.deepEqual(JSON.parse(discord.plan).connectors,[])
 assert.throws(()=>makeSetup(composeProfile,{...defaults,feeds:[{id:'discord'},{id:'discord'}]}),/Invalid connector/)
 console.log('PASS Discord opt-in, private volume, isolated profile and no credentials')
 

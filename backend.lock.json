@@ -6,15 +6,7 @@
     "public/assets/architecture.svg": "f3b9057cdbfa85902e8b55a6ad299f02e1e328605d4f09d4dc8dec39b4a623d1",
     "public/assets/slack-manifest.json": "0c3e9af8bb3d1fea7301ae0cba8d8c37641b010cec16d24eda0187b8b23b1c0b",
     "public/assets/compose-profile.js": "8ba468bff25a35b4f79ad3de14d07d9c4871b9525f122aaa362eebe6c01f26ec",
-    "src/content/docs/docs/releases.md": "bcfe5fc570cf25287a872941b40970ffc9951a6395421f7943d27c4ca072c63f",
-    "src/content/docs/docs/readiness.md": "099b9b4e2c0dc0dcf1df8f5e998d8939ddd21648853a19f52e740c10e3ca6249",
-    "src/content/docs/docs/helm.md": "6d0492e29510d3d0eb585fa6736bd131730e6753e9ec63531c150af86ded9b6e",
-    "src/content/docs/docs/metrics.md": "c7c887e4d3f6e1353d75aa61b7d2d24c4277def90482928150afca353c7e616d",
-    "src/content/docs/docs/content.md": "5f88f66dde36f203163a358e53e795a1dc1c2c0488fb91efbd7a3391430c87f0",
-    "src/content/docs/docs/meet-events.md": "9a76e5fca443e83ca4e428a2ea3a00cb0f4744a283022f63359db7810533f6db",
-    "public/assets/values.yaml": "b89c51e7fbd1c5747ababf101bc003581986f0adba392414790b076036337d2e",
-    "src/content/docs/docs/helm-values.md": "bc7c6668d838c3f1eb67eb09762f7a86b6a0d9bf7cc19423261896bf6e3138ff",
-    "src/content/docs/docs/environment.md": "081f80854fdc4e70ede804cb1b8e9b49646aed015c51b5a7631566fbf42aa778",
-    "src/content/docs/docs/api.md": "43cd66a35a45ed8d26fc78077c5c576d1c866a251c7c6057cbfc16fee7407fd2"
+    "src/content/docs/docs/environment.md": "0761ba252cde3392e73638a98fe3fd04395ba9f964588772848804e6cab95794",
+    "src/content/docs/docs/api.md": "a557db5174e5b84fa0ca690aa5cce3b467f5fd0a3247c50a1d3f217a9a052828"
   }
 }

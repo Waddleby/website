@@ -145,12 +145,12 @@ import backend from '../../backend.lock.json'
       <div class="integrations">
         <div class="setting-line"><label for="ha">Home Assistant <small>Exposed devices over MCP.</small></label><input id="ha" type="checkbox" role="switch"></div>
         <div id="ha-options" class="integration-options" hidden>Enable the official MCP Server integration and connect a home in Settings.</div>
-        <div class="setting-line"><label for="google">Google Workspace <small>Gmail, Calendar, Contacts, Meet and Drive APIs.</small></label><input id="google" type="checkbox" role="switch"></div>
-        <div id="google-options" class="integration-options" hidden>Follow <a href="/docs/connectors/#google-workspace" target="_blank" rel="noopener">Google setup</a>. Register this callback and save the Web client JSON on the host.<code class="callback" id="google-callback"></code></div>
+        <div class="setting-line"><label for="google">Google Workspace <small>Gmail, Calendar, Contacts, Meet, Tasks, Drive, Docs, Sheets and Slides.</small></label><input id="google" type="checkbox" role="switch"></div>
+        <div id="google-options" class="integration-options" hidden>Follow <a href="/docs/google/" target="_blank" rel="noopener">Google setup</a>. Register this callback and save the Web client JSON on the host.<code class="callback" id="google-callback"></code></div>
         <div class="setting-line"><label for="slack">Slack <small>Channels, threads and optional live events.</small></label><input id="slack" type="checkbox" role="switch"></div>
-        <div id="slack-options" class="integration-options" hidden>Follow <a href="/docs/connectors/#slack" target="_blank" rel="noopener">Slack setup</a>. Import the manifest from your ZIP and set the app credentials on your server.<code class="callback" id="slack-callback"></code></div>
+        <div id="slack-options" class="integration-options" hidden>Follow <a href="/docs/slack/" target="_blank" rel="noopener">Slack setup</a>. Import the manifest from your ZIP and set the app credentials on your server.<code class="callback" id="slack-callback"></code></div>
         <div class="setting-line"><label for="discord">Discord <small>Unofficial · Personal account at risk.</small></label><input id="discord" type="checkbox" role="switch" aria-describedby="discord-options"></div>
-        <div id="discord-options" class="integration-options" hidden>Discord may terminate accounts for automation. Linking grants your server a full session. Read <a href="/docs/connectors/#discord" target="_blank" rel="noopener">Discord setup</a> before signing in.</div>
+        <div id="discord-options" class="integration-options" hidden>Discord may terminate accounts for automation. Linking grants your server a full session. Read <a href="/docs/discord/" target="_blank" rel="noopener">Discord setup</a> before signing in.</div>
         <div class="setting-line"><label for="github">GitHub <small>Official GitHub MCP server.</small></label><input id="github" type="checkbox" role="switch"></div>
         <div id="github-options" class="integration-options" hidden>Enter your personal access token in private settings.</div>
         <div class="setting-line"><label for="linear">Linear <small>Official Linear MCP server.</small></label><input id="linear" type="checkbox" role="switch"></div>
@@ -158,7 +158,7 @@ import backend from '../../backend.lock.json'
         <div class="setting-line"><label for="notion">Notion <small>Official Notion MCP server.</small></label><input id="notion" type="checkbox" role="switch"></div>
         <div id="notion-options" class="integration-options" hidden>Sign in to each workspace from private settings.</div>
         <div class="setting-line"><label for="live-voice">Live voice calls <small>Talk with Pip while work continues. OpenAI processes audio and uses API credits. Set <code>WADDLEBY_LIVE_VOICE_API_KEY</code> in the server’s Compose environment. On-device dictation is always available separately.</small></label><input id="live-voice" type="checkbox" role="switch"></div>
-        <div class="setting-line"><label for="push">Apple notifications <small>Requires Apple Push capabilities and a signing key.</small></label><input id="push" type="checkbox" role="switch"></div>
+        <div class="setting-line"><label for="push">Apple notifications <small>Requires the private Apple app, Push Notifications capability and a signing key.</small></label><input id="push" type="checkbox" role="switch"></div>
         <div id="push-options" class="integration-options" hidden>
           <div class="fields"><label>Apple team ID<input id="push-team" maxlength="10" placeholder="A1B2C3D4E5"></label><label>APNs key ID<input id="push-key" maxlength="10" placeholder="F6G7H8I9J0"></label></div>
           <details class="advanced nested"><summary>Advanced <small>Bundle ID and environment</small><i data-icon="drop"></i></summary>
@@ -169,14 +169,11 @@ import backend from '../../backend.lock.json'
         </div>
       </div>
       <details class="extra advanced" id="tools-advanced">
-        <summary><i data-icon="tune"></i> Advanced <small>MCP and previews</small><i data-icon="drop"></i></summary>
+        <summary><i data-icon="tune"></i> Advanced <small>MCP servers</small><i data-icon="drop"></i></summary>
         <h3>MCP servers <span id="mcp-count"></span></h3>
         <p>Let Pip search a trusted service using read-only tools. You’ll need its MCP address and tool names. Keep tokens on your host.</p>
         <div id="servers"></div>
         <button id="add" type="button"><i data-icon="plus"></i>Add server</button>
-        <h3>Preview connectors</h3>
-        <p>Save a separate plan for future integrations. Setup won’t connect these accounts.</p>
-        <div id="catalog"></div>
       </details>
     </section>
     <section class="step" aria-labelledby="review-title" hidden>
@@ -193,12 +190,19 @@ import backend from '../../backend.lock.json'
         <p>These files stay out of your download. Save them in the backend folder before running setup.</p>
         <ul></ul>
       </div>
-      <div class="tip"><i data-icon="file"></i><p>Extract the ZIP next to the backend’s Dockerfile. Review the files, then run <code>sh setup.sh</code>. <a href="/docs/#start-the-server" target="_blank" rel="noopener">Installation guide</a></p></div>
+      <div class="checkout">
+        <h3>Prepare the matching source</h3>
+        <p>Run these commands in a new directory on your server. The setup script checks this revision.</p>
+        <pre><code>{`git clone https://github.com/Waddleby/backend.git
+cd backend
+git checkout --detach ${backend.commit}`}</code></pre>
+        <p>Extract the ZIP here, beside the Dockerfile. Review the files and prepare any credentials before running <code>sh setup.sh</code>. Setup checks one live reply using your account. <a href="/docs/source/#start-the-server" target="_blank" rel="noopener">Installation guide</a></p>
+      </div>
     </section>
     <div id="error" role="alert" hidden></div>
     <div class="wizard-actions">
       <button type="button" id="previous" hidden><i data-icon="prev"></i>Back</button>
-      <button type="button" id="use-defaults">Use defaults</button>
+      <button type="button" id="use-defaults">Skip to review</button>
       <button type="submit" class="btn primary" id="advance"><span>Continue</span><i data-icon="arrow"></i></button>
       <button type="button" id="download" class="btn primary" hidden><i data-icon="down"></i>Download setup bundle</button>
     </div>
@@ -216,7 +220,6 @@ import backend from '../../backend.lock.json'
             <button data-output="compose" aria-pressed="true"><i data-icon="file"></i>Compose</button>
             <button data-output="setup" aria-pressed="false"><i data-icon="terminal"></i>Setup</button>
             <button data-output="slack" aria-pressed="false" hidden>Slack JSON</button>
-            <button data-output="plan" aria-pressed="false" hidden>Plan</button>
           </div>
           <button id="save-file" aria-label="Download current file" title="Download current file"><i data-icon="down"></i></button>
           <button id="copy-file" aria-label="Copy file" title="Copy file"><i data-icon="copy"></i></button>

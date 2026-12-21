@@ -2,7 +2,9 @@
 title: "Owner files and recovery"
 ---
 
-Each installation pairs one PostgreSQL database with one private Compose volume named `content`. Migration 101 exports existing content, verifies every referenced file and commits the new index in the same database transaction. Stop writers before upgrading and keep the old database backup until verified. Use the matching Compose template, migrator, chat and worker. The agent and connectors have no direct access to this volume.
+Back up the PostgreSQL database and `content` volume at the same point in time. The database links each version to its files. Losing either half prevents a full restore. Start with [paired backup](#paired-backup) and test the result in [an isolated installation](#restore-rehearsal).
+
+The examples use `shasum` to verify the files. For generated installations run `export COMPOSE_FILE=compose.waddleby.yaml` in each shell. Keep the project name and file selection consistent within each installation. For Kubernetes, follow [maintenance and recovery](/docs/helm/#maintenance-and-recovery).
 
 ## Layout
 
@@ -10,8 +12,8 @@ Files live under `/var/lib/waddleby/content` inside the chat and worker containe
 
 | Directory | Authoritative bytes | How to edit |
 | --- | --- | --- |
-| identity | Assistant name and color in Markdown | Edit Assistant or [IDENTITY.md](https://github.com/Waddleby/backend/blob/d81b2c9fddca2cfd247fd99fc48b3b5032b50eaa/deploy/profiles.md) |
-| memory | One Markdown file per distinct note, including voice, background, standing preferences, examples and suggestions | Memory or [a named Markdown checkout](https://github.com/Waddleby/backend/blob/d81b2c9fddca2cfd247fd99fc48b3b5032b50eaa/deploy/profiles.md) |
+| identity | Assistant name and color in Markdown | Edit Assistant or [IDENTITY.md](https://github.com/Waddleby/backend/blob/WADDLEBY_SOURCE_REV/deploy/profiles.md) |
+| memory | One Markdown file per distinct note, including voice, background, standing preferences, examples and suggestions | Memory or [a named Markdown checkout](https://github.com/Waddleby/backend/blob/WADDLEBY_SOURCE_REV/deploy/profiles.md) |
 | skills | Personal guides with their titles in Markdown | Review, edit or pause in Memory |
 | documents | Current and earlier Markdown editions with titles | Open the document, edit or restore a version |
 | attachments | Exact original uploaded bytes | Attach a new version in chat |
@@ -39,25 +41,38 @@ Keep the same project name and Compose files throughout. Stop all writers, inclu
 ```sh
 set -eu
 umask 077
-snapshot=private/backup-$(date -u +%Y%m%dT%H%M%SZ)
+snapshot="$PWD"/private/backup-$(date -u +%Y%m%dT%H%M%SZ)
 mkdir "$snapshot"
+printf 'Backup directory: %s\n' "$snapshot"
 docker compose ps --services --filter status=running > "$snapshot/services"
 docker compose stop
 docker compose up -d --no-deps --wait postgres
 docker compose run --rm -T --no-deps dump > "$snapshot/workspace.dump"
 docker compose run --rm -T --no-deps archive > "$snapshot/content.tar"
 (cd "$snapshot" && shasum -a 256 workspace.dump content.tar > SHA256SUMS)
-docker compose up -d --no-build --wait $(cat "$snapshot/services")
+```
+
+For a routine backup, restart only the services previously running. **Skip this step during an upgrade.** If no services were running, leave the stack stopped.
+
+```sh
+if [ -s "$snapshot/services" ]; then
+  docker compose up -d --no-build --wait $(cat "$snapshot/services")
+fi
 ```
 
 Protect both private archives together. Back up pairing secrets, credentials and operator configuration separately. A snapshot contains plaintext and may include retired files still awaiting cleanup. Use encrypted storage and apply your retention policy.
 
 ## Restore rehearsal
 
-Use a separate empty installation with the matching version, fresh volumes and the required local secrets. Keep external connectors and inference stopped. Verify the backup checksums. Bootstrap PostgreSQL and its logins with the migrator. Restore the dump into a new database, switch the databases and restore the matching files before starting writers. Use only your trusted archive.
+Use a separate empty installation with the matching version, fresh volumes and the required local secrets. Keep external connectors and inference stopped. Verify the backup checksums. Bootstrap PostgreSQL and its logins with the migrator. Restore the dump into a new database, switch the databases and restore the matching files before starting writers. Use only your trusted archive. Run this from the isolated installation directory. Choose an unused project name with fresh volumes and replace the example path with the absolute path to your backup.
 
 ```sh
 set -eu
+export COMPOSE_PROJECT_NAME=waddleby-restore-test
+snapshot=/absolute/path/to/backup-directory
+for file in workspace.dump content.tar SHA256SUMS; do
+  test -s "$snapshot/$file" || { echo "Missing $snapshot/$file" >&2; exit 1; }
+done
 (cd "$snapshot" && shasum -a 256 -c SHA256SUMS)
 docker compose up -d --wait postgres
 docker compose run --rm -T --no-deps migrate
@@ -71,4 +86,4 @@ docker compose run --rm -T --no-deps archive -xf - < "$snapshot/content.tar"
 docker compose run --rm -T --no-deps migrate
 ```
 
-The final migration rechecks every referenced file, even at the current schema version. Stop on error. Confirm owner identity, a scoped note, historical editions and a downloaded file before returning the installation to service. Run `sh deploy/smoke.sh` in an isolated checkout for a synthetic rehearsal including a missing archive.
+The final migration rechecks every referenced file, even at the current schema version. Stop on error. Confirm owner identity, a scoped note, historical editions and a downloaded file before returning the installation to service.

@@ -2,25 +2,25 @@
 title: "Troubleshooting"
 ---
 
-Start with `python3 deploy/install.py --check` for a prepared installation and `python3 deploy/install.py --status` for the running stack. For the generator ZIP, run `export COMPOSE_FILE=compose.waddleby.yaml` first. For a manual installation, omit `-f compose.waddleby.yaml` in the examples below.
+Start with `python3 deploy/install.py --check` for a prepared installation and `python3 deploy/install.py --status` for the running stack. For the generator ZIP, run `export COMPOSE_FILE=compose.waddleby.yaml` first. Keep your existing Compose project name.
 
 See [installation diagnostics](/docs/readiness/#diagnostics) for certificate, migration and connector checks. Keep logs private, especially the temporary password.
 
 ## The server won’t connect
 
 ```sh
-docker compose -f compose.waddleby.yaml ps
-curl -i https://pip.example.com/readyz
+docker compose ps
+curl -i http://127.0.0.1:8080/readyz
 ```
 
-Look for HTTP 204 on the host. If you changed the port, update the command. On a phone, check the [HTTPS address](/docs/server/#https-with-caddy) and certificate. For a private CA, verify that the phone trusts the server’s public root.
+Look for HTTP 204 on the host. For HTTPS, replace the URL with your server address followed by `/readyz`. Include your chosen port and add `--cacert ./Waddleby-root.crt` for a private CA. On a phone, check the [HTTPS address](/docs/server/#https-with-caddy) and certificate. For a private CA, verify that the phone trusts the server’s public root.
 
 ## A reply fails or stays queued
 
 Complete [Codex setup](/docs/codex/) and send a new question. If a reply fails, inspect the service logs locally.
 
 ```sh
-docker compose -f compose.waddleby.yaml logs --tail 30 worker agent chat
+docker compose logs --tail 30 worker agent chat
 ```
 
 ## Replies appear only after reopening

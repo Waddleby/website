@@ -6,7 +6,14 @@ Try the whole setup on your Mac with Docker Desktop, or on a Linux host. Sign in
 
 ## Keep your existing server separate
 
-Use a clean backend copy with no existing `private/` or `.env`. Map `pip.test` to your test host in local DNS or your hosts file. In the [generator](/configure/), enter `pip.test`, enable **Use Caddy’s private CA** and choose an unused HTTPS port such as 8443 under **Server → Advanced**. Extract the ZIP into that copy. For Google sign-in use a domain you own with a public suffix instead of `.test`.
+Use a fresh backend copy with no existing `private/` or `.env`. Match the generator’s revision before extracting its ZIP.
+
+```sh
+git clone https://github.com/Waddleby/backend.git waddleby-test
+cd waddleby-test
+git checkout --detach WADDLEBY_SOURCE_REV
+```
+ Map `pip.test` to your test host in local DNS or your hosts file. In the [generator](/configure/), enter `pip.test`, enable **Use Caddy’s private CA** and choose an unused HTTPS port such as 8443 under **Server → Advanced**. Extract the ZIP into that copy. For Google sign-in use a domain you own with a public suffix instead of `.test`.
 
 Run these commands in that folder. The project name keeps test containers and volumes separate. Set it again if you open a new shell.
 
@@ -20,7 +27,7 @@ curl --cacert ./Waddleby-root.crt -i https://pip.test:8443/readyz
 
 ## Check sync
 
-Look for HTTP 204. Trust the [public root](/docs/server/#https-with-caddy). Open `https://pip.test:8443/`, finish web setup and select **Pair device** to connect the [Mac app](/docs/apps/).
+Look for HTTP 204. Trust the [public root](/docs/server/#https-with-caddy). Open `https://pip.test:8443/`, finish web setup and send a message. Reopen the conversation in another signed-in browser to confirm it syncs. If you have private preview access, you can also [pair a Mac](/docs/apps/).
 
 ## Check AI and delivery
 
