@@ -54,7 +54,7 @@ Alternatively, fetch that chart with `helm pull oci://ghcr.io/waddleby/charts/wa
 
 ## Upgrade and rollback
 
-1. Read the release notes and [migration requirements](https://github.com/Waddleby/backend/blob/8d749feb64c42df78585ec724716897be9f3d8c9/deploy/README.md). Download and verify the next version in a separate directory. Keep the previous archives, configuration and image digests. Schedule downtime.
+1. Read the release notes and [migration requirements](https://github.com/Waddleby/backend/blob/dadc9ad8958e8eb9aa4a645385a7d011c2b130cf/deploy/README.md). Download and verify the next version in a separate directory. Keep the previous archives, configuration and image digests. Schedule downtime.
 2. Stop writers. For Compose, use the [paired backup procedure](/docs/content/#paired-backup) and leave writers stopped by omitting its final restart. Preserve PostgreSQL, content, broker state, credentials, custom skills, provider registration and settings volumes together. Rehearse restoration in isolation.
 3. For Compose, keep the same project name and storage. Transfer your protected `private/`, `.env`, local skills and any required overrides into the new directory with their original permissions. Review relative paths and make sure overrides do not replace the pinned images. Run `python3 deploy/prepare.py`, `docker compose config --images`, `docker compose pull` and `docker compose up -d --no-build --wait`. Do not run two versions against the same workspace.
 4. For Kubernetes, use [maintenance mode](/docs/helm/#maintenance-and-recovery) on the installed chart before backup. Upgrade using the verified new archive, the same release name and namespace, reviewed values and `--wait --wait-for-jobs`.
