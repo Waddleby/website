@@ -102,8 +102,6 @@
 .builder fieldset label{margin-top:12px}
 .builder .use-token{display:flex;align-items:center;gap:8px}
 .use-token input{width:17px;height:17px;margin:0;accent-color:var(--blue)}
-.connector .fields{margin-top:9px}
-.connector .setting-line{display:flex;cursor:pointer}
 #status{font-size:13px;gap:6px;color:#1b7858;font-weight:570}
 #status:before{content:"";background:#24b684;width:7px;height:7px;border-radius:50%}
 #status.invalid{color:#aa331e}
@@ -267,7 +265,6 @@
 #settings #port-options #port-label{margin:0}
 #settings #port-options[open] summary{margin-bottom:4px}
 #settings .role-editor .role-reset{padding-block:9px;min-height:40px}
-#settings #tools-advanced .connector:first-of-type{margin-top:12px}
 @media(max-width:520px){
  #settings #hours{gap:10px}
  #settings .advanced>summary{gap:7px}
@@ -289,3 +286,7 @@
 .builder code.callback, .builder #address {white-space:normal;overflow-wrap:anywhere}
 .builder code.callback {display:block;margin-top:6px}
 .file-list {flex-wrap:wrap}
+
+#settings .checkout {padding:1rem;background:#f0f5ff;border-radius:12px}
+#settings .checkout pre {white-space:pre-wrap;overflow-wrap:anywhere;font-size:.875rem;line-height:1.6;user-select:all}
+#settings .checkout p {margin:0;font-size:.95rem}

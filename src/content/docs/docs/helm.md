@@ -2,27 +2,28 @@
 title: "Waddleby on Kubernetes"
 ---
 
-This chart runs one owner's backend in a dedicated namespace. It installs single instances of the API, gateway, worker, agent, PostgreSQL 19 and NATS JetStream, a migration Job and optional hosted triage. It creates no public endpoint or cloud resources. It is a single-instance deployment with downtime during upgrades.
+Install one workspace per namespace. The chart runs the API, worker, agent, PostgreSQL, NATS and a migration Job. It creates no public endpoint. Plan for downtime during upgrades.
+
+[Download and verify the latest release](/docs/releases/#verify-the-downloads). Run the steps below in the extracted directory with the same shell. The chart archive is one directory above it. The `v0.1.0-beta.1` chart runs connector work in the API. Charts with a separate gateway use different network settings.
 
 ## Before installation
 
 - Use Helm 3, Kubernetes 1.30 or newer, and an IPv4 cluster with a CNI enforcing both directions of [NetworkPolicy](https://kubernetes.io/docs/concepts/services-networking/network-policies/). Use dedicated, trusted nodes or encrypted pod networking. The PostgreSQL and NATS connections inside this deployment use authentication without TLS. Policies alone do not encrypt traffic.
 - Use encrypted persistent storage with POSIX permissions, atomic rename, file locking, fsync and fsGroup support. Content is shared by the API, worker and migration Job and defaults to ReadWriteMany. Select a compatible class in `storage.content.className`. ReadWriteOnce for content works only if all three workloads can mount on the same node. Use a single-node cluster for that setting. The other four claims default to ReadWriteOnce.
 - Restrict namespace administration, pod creation and labeling, port forwarding, exec, log access and Secret reads to trusted operators. Enable [Secret encryption at rest](https://kubernetes.io/docs/concepts/security/secrets-good-practices/). The API logs a temporary enrollment password on a fresh installation. Keep bootstrap logs out of shared collectors.
-- For a [packaged release](/docs/releases/), use the bundled image digests and skip the two Docker builds. For a source installation, build both Linux targets from the same source revision. Preload the local tags on every eligible node for testing. For a registry, push both images privately, set `images.chat` and `images.agent` to immutable digest references and change `images.pullPolicy` to `IfNotPresent`. Configure `images.pullSecrets` as a list of objects with a `name` key if needed.
 
-Check your kubectl context. Run from the backend checkout or the extracted release directory.
+Check your kubectl context before creating the namespace. If you opened a new shell, restore the `tag` variable from the release you downloaded.
 
 ```sh
-docker build --target chat -t waddleby-chat:local .
-docker build --target agent -t waddleby-agent:local .
+chart="../waddleby-${tag#v}.tgz"
+helm show chart "$chart"
 kubectl create namespace waddleby
 kubectl label namespace waddleby pod-security.kubernetes.io/enforce=restricted
 ```
 
 ## Fresh credentials and installation
 
-Create a fresh credential set once. Use a protected staging directory outside the checkout. The existing generator produces independent service passwords and the NATS permissions that match them. Store an encrypted copy of the generated directory in your secret manager, then remove the staging copy. Never import an entire installation's private directory into a Secret.
+Create a fresh credential set once. Use a protected staging directory outside the checkout. The credential script produces independent service passwords and the NATS permissions that match them. Store an encrypted copy of the generated directory in your secret manager, then remove the staging copy. Never import an entire installation's private directory into a Secret.
 
 ```sh
 set -eu
@@ -34,11 +35,36 @@ python3 "$work/deploy/prepare.py"
 kubectl -n waddleby create secret generic waddleby-credentials --from-file="$work/private"
 ```
 
-Review [values.yaml](/docs/helm-values/). Save overrides outside the chart, for example in `my-values.yaml`. Use `{}` if all defaults fit. Keep credential values out of Helm history. Only the existing Secret name and individual key references appear in the manifests.
+### Choose the images
+
+For a fresh install, create `my-values.yaml` with the following commands. They prefer the **latest** backend and agent when both tags point to the release you verified. If either tag is unavailable, differs from the chart or cannot be checked with Docker Buildx, Helm uses the chart’s matching image digests. The public beta uses this fallback. The commands leave an existing values file untouched.
 
 ```sh
-# For a packaged release set chart to the verified .tgz archive instead.
-chart=deploy/helm/waddleby
+waddleby_image_matches_chart() {
+  digest=$(docker buildx imagetools inspect "${1}:latest" --format '{{.Manifest.Digest}}' 2>/dev/null) || return 1
+  [ -n "$digest" ] || return 1
+  helm show values "$chart" | grep -Fq "$1@$digest"
+}
+(
+  set -C
+  if waddleby_image_matches_chart ghcr.io/waddleby/backend && waddleby_image_matches_chart ghcr.io/waddleby/agent; then
+    cat > my-values.yaml <<'YAML'
+images:
+  chat: ghcr.io/waddleby/backend:latest
+  agent: ghcr.io/waddleby/agent:latest
+  pullPolicy: Always
+YAML
+  else
+    echo '{}' > my-values.yaml
+  fi
+)
+```
+
+Review [the settings](/docs/helm-values/) and add your storage and network overrides before installing. A moving tag can change when a pod restarts. To stay on the verified digests, omit the `images` block. Keep credentials in the Secret and save the values file for maintenance.
+
+### Install the chart
+
+```sh
 helm lint --strict "$chart" -f my-values.yaml
 helm install pip "$chart" -n waddleby -f my-values.yaml --wait --wait-for-jobs --timeout 20m
 kubectl -n waddleby get pods,jobs,pvc,networkpolicies
@@ -52,12 +78,14 @@ The migration Job uses the backend's advisory lock, validates file references an
 
 ## Network boundaries
 
+Check `helm show values "$chart"` for `network.gatewayHTTPS`. When that key is absent, the API handles connector traffic and there is no gateway pod.
+
 Every release starts with ingress and egress denied. Matching policies grant only these paths.
 
 | Source | Destinations |
 | --- | --- |
 | API | PostgreSQL, NATS and DNS. Optional public HTTPS |
-| Gateway | NATS and DNS. Optional public HTTPS for connectors |
+| Separate gateway, when present | NATS and DNS. Optional public HTTPS for connectors |
 | Worker | PostgreSQL, NATS and DNS |
 | Migrator | PostgreSQL and DNS |
 | Agent | NATS, DNS and optional public HTTPS, enabled by default |
@@ -79,11 +107,14 @@ metrics:
   podLabels: {app: vmagent}
 ```
 
-Metrics require private IPv4 pod addresses. Use the metrics ports of `wb-pip-api`, `wb-pip-gateway`, `wb-pip-worker`, `wb-pip-agent` and, if enabled, `wb-pip-triage`. Each uses port 9090 and path `/metrics`. Map them to the job names in the repository's [monitoring guide](/docs/metrics/). Before opening access, check from authorized and unrelated pods that the selected peers can reach only their intended ports. Verify that a pod without matching labels cannot connect to PostgreSQL, NATS, the API or metrics. Repeat after changes to the CNI or namespace policies.
+Metrics require private IPv4 pod addresses. Use the metrics ports of `wb-pip-api`, `wb-pip-worker`, `wb-pip-agent` and, when present, `wb-pip-gateway` and `wb-pip-triage`. Each uses port 9090 and path `/metrics`. Map them to the job names in the repository's [monitoring guide](/docs/metrics/). Before opening access, check from authorized and unrelated pods that the selected peers can reach only their intended ports. Verify that a pod without matching labels cannot connect to PostgreSQL, NATS, the API or metrics. Repeat after changes to the CNI or namespace policies.
 
 ## Optional integrations
 
-Enable `network.gatewayHTTPS` for cloud connectors or public HTTPS MCP endpoints. Enable `network.apiHTTPS` for voice or push. Configure these features before installation or via an upgrade. Additional keys belong in the same pre-existing Secret. Connector keys are projected into the gateway. Voice and push keys are projected into the API.
+- **Combined chart** — enable `network.apiHTTPS` for cloud connectors, public MCP endpoints, voice or push. The API receives the corresponding Secret keys.
+- **Separate gateway chart** — enable `network.gatewayHTTPS` for cloud connectors or public MCP endpoints and `network.apiHTTPS` for voice or push. Connector keys go to the gateway.
+
+Add the keys below to the existing Secret before installation or upgrade.
 
 | Feature | Values | Additional Secret keys |
 | --- | --- | --- |
@@ -99,7 +130,7 @@ Newlines in API key environment variables are significant. Use the exact values.
 
 ### Moving an existing release to a separate gateway
 
-During maintenance, stop the previous API and worker and verify your backup. Run the preparation command above on a protected copy of the original credentials. Update the existing Secret with the new `bus_gateway` and matching `nats.conf`, retaining every other key. Increase `secretRevision` and update the HTTPS settings above. Keep the settings PVC. The API mounts its access directory and the gateway mounts the connector directories. With ReadWriteOnce storage both pods must fit on the same node. Check that NATS restarted and the worker and gateway are ready before resuming use.
+During maintenance, stop the previous API and worker and verify your backup. Copy the original credential files into the protected staging directory under `private/` and run the new `deploy/prepare.py` there. Skip the fresh Secret creation command. Update the existing Secret with the new `bus_gateway` and matching `nats.conf`, retaining every other key. Increase `secretRevision` and update the HTTPS settings above. Keep the settings PVC. The API mounts its access directory and the gateway mounts the connector directories. With ReadWriteOnce storage both pods must fit on the same node. Check that NATS restarted and the worker and gateway are ready before resuming use.
 
 ## Usage settings
 
@@ -120,7 +151,3 @@ These settings do not cap foreground chat, all model usage or provider charges. 
 2. Back up the database and content at the same point. Include settings, agent registration, broker state and the original credentials in encrypted backups. Verify restoration in an isolated namespace before changing the installation.
 3. Upgrade to the new chart with the new image digests and `--set maintenance=false --wait --wait-for-jobs --timeout 20m`. Check migration completion, readiness, sign-in and access to an existing file. If migration fails, stop application writers and investigate before retrying. Helm rollback does not reverse database migrations.
 4. Helm-created claims carry a keep annotation. After uninstall, reuse the retained claims via each `storage.<name>.existingClaim` and the matching Secret. Deleting the namespace may delete storage. Never point two live releases at the same data.
-
-## Validate changes
-
-Run `python3 deploy/helm/test.py` with Helm and PyYAML installed. For Kubernetes schema checks, pipe `helm template pip deploy/helm/waddleby -f my-values.yaml` to `kubeconform -strict -summary -kubernetes-version 1.33.0`. These checks do not exercise the cluster's storage driver or network plugin.

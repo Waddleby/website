@@ -24,7 +24,7 @@ If you see an unsent draft instead, check your connection and retry the send. Yo
 
 ## What runs in the background?
 
-You talk to Pip. Robin coordinates each topic. Wren sorts connector updates and can send a change straight to the worker investigating it. Kite checks evidence, Owl reviews preferences and Lark prepares briefs. These roles share one installation.
+Pip handles Main Chat. Other [agent roles](/docs/roles/) help with topics, incoming updates, research, memory and briefs.
 
 For example, a travel update can change a route comparison while you continue chatting. Open **Activity → Background** to see what ran. A private result can stay with its parent until it matters. A worker can ask you a question on a card in the topic. Answer there to continue the investigation.
 
@@ -46,13 +46,13 @@ Use **Pause** to suspend the goal while keeping its plan. Resume when ready, or 
 
 Try “Plan a workflow for the spring exhibit. Prepare a Google Doc with an agenda, then create an event that includes its link.” Pip checks the available apps and proposes an ordered plan in the project. Ask for changes in the topic, then open **Tasks → Review plan**. Check the accounts, reorder or edit the steps and choose **Start workflow**. Until then, the draft stays idle.
 
-Pause withdraws a pending review. Resume prepares a fresh one. If Pip needs more details before requesting approval, revise the current step without repeating the earlier ones. A write that was already submitted can still finish after you stop. Check its receipt.
+Pause withdraws a pending review. Resume prepares a fresh one. If the current step is marked **Needs input** or **Interrupted**, choose **Revise step…**, edit the details and select **Prepare again**. Review the revised request. Completed steps stay complete. A write that was already submitted can still finish after you stop. Check its receipt.
 
 In a project topic, open **Tasks → New workflow**. Start with an existing task list or ask Pip to outline the project first. Choose an account and action for each of two to six steps. Review any prefilled tasks. For a step that makes a change, optionally select the checkbox to mark the task complete when the app confirms success. A read or a denied request never completes the task. Include details like dates, recipients and the output to use from the previous step.
 
 For example, create a Google Doc with the workshop agenda, prepare a Calendar event with its link, then draft an announcement in Slack. Review each request in the conversation or For You. Even an allowed read needs approval as part of a workflow. A later step can use confirmed results from earlier steps in this workflow.
 
-A skipped, expired or uncertain action stops the remaining steps. A step that uses a previous result expires when that result becomes unavailable, including after a server restart. Stop an active workflow before archiving its topic. If more information is needed, stop the workflow and create a new one with just the remaining steps. Check the original app before retrying an uncertain action. **Stop workflow** blocks further approvals. It cannot recall an action already submitted. Workflows and scheduled project reviews have separate controls.
+A skipped, expired or uncertain action stops the remaining steps. A step that uses a previous result expires when that result becomes unavailable, including after a server restart. Stop an active workflow before archiving its topic. If the workflow has stopped, check the receipts and start a new workflow with only the unfinished steps. Check the original app before retrying an uncertain action. **Stop workflow** blocks further approvals. It cannot recall an action already submitted. Workflows and scheduled project reviews have separate controls.
 
 See [Artifacts and personal apps](/docs/artifacts/).
 
@@ -96,6 +96,8 @@ Choose **Undo** beside the latest decision to restore the previous plan. Once an
 
 ## Review an active project
 
+Give a topic a goal and a next step. When a manual task is ready, Pip can prepare a checklist or draft in **Project Review** without sending anything. A time-sensitive decision can get a later check before its deadline. Dismiss a draft to hide it until the work changes.
+
 In **Tasks**, open a group of private reviews to correct a part, prioritize a queued check or cancel it. Prioritizing keeps the original return time. **For You** summarizes progress and upcoming work in your server’s time zone. Open today’s plan to change the order.
 
 Ask about an earlier choice inside its topic to compare messages, research and document versions. Main Chat can check a named project’s recent decision and document titles. To bring a call back into the conversation, open the call recap and choose **Continue in a Draft**. Review the text before sending it.
@@ -105,6 +107,12 @@ Open **Project Review** in the overview, or follow a review in **For You**. Chec
 Balanced checks every six hours. Proactive checks hourly. When project facts change, a scheduled review can decide whether anything needs your attention. Ordinary updates during quiet hours wait until morning. Quiet mode and Pause All suspend automatic reviews.
 
 When two plans overlap, an event moves past a related date or a selected flight starts a day before check-in, Pip can check whether it matters. A linked review shows the dates and the other project. An overnight flight may already explain the gap. Both Balanced and Proactive can use a scheduled AI check for a new conflict.
+
+## Request independent reviews
+
+Ask “Stress-test the itinerary, budget and risks before I commit.” Pip can run independent private reviews and combine them as soon as they finish. For a later return, specify a time. Open the progress line beneath the reply to read individual findings. While a group is collecting, send a correction to one reviewer or cancel its contribution.
+
+Open a private review’s progress to inspect individual findings. Choose **Review details** to correct all active reviewers, exclude one, retry a failed part or cancel the group. In a topic’s Decisions section, **Review impact** prepares a message you can edit before sending.
 
 ## Update a plan
 
@@ -123,6 +131,12 @@ For separate reports, try “Research rail passes and hotel locations independen
 > Compare direct trains and flights, find a hotel near the station and put the options in one itinerary.
 
 Pip can split a public research question into two to four smaller searches and combine their findings in the topic. Each search gets its own public brief and no private chat history or write tools. Check progress in **Schedules** and cancel there to stop the group. The server reserves one scheduled check per part plus one for the summary. When only a smaller budget remains, Pip can run one combined check instead.
+
+## Read a research report
+
+Open the research heading to see reported sites and cited pages. Choose **Open report** to read the document. On Mac, choose **Open in Window** to work alongside chat. Choose **Edit** to change Markdown, review the differences and save a version. Select saved text in the editor and choose **Ask Pip about selection** to prepare a draft in the original conversation. Review it before sending. The version picker lets you compare and restore earlier text.
+
+Open **Research** in the topic overview to compare report versions. The source list identifies new and removed links. A listing that becomes available again on the same dates can appear in For You. Always check availability before choosing.
 
 ## Turn a confirmation into a project update
 

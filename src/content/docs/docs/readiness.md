@@ -4,11 +4,15 @@ title: "Installation and operating checks"
 
 Use a dedicated directory and a unique Compose project per workspace. The default HTTP port binds to loopback. Use a private network and the [HTTPS setup](/docs/server/#https-with-caddy) for another device. Run the commands below on the Docker host.
 
+## Identify your installation
+
+For the generator, run `export COMPOSE_FILE=compose.waddleby.yaml` in each shell. For manual installations, keep the Compose files from your original `.env`. Run `docker compose config --services`. If the list includes `gateway`, follow the separate gateway instructions. Otherwise `chat` handles connectors, including on `v0.1.0-beta.1`.
+
 ## Upgrading from a combined API and gateway
 
-Use matching binaries and deployment files. The separate gateway requires a newer build than v0.1.0-beta.1. For Kubernetes follow the [chart upgrade guide](/docs/helm/). For Compose, keep the same project, private directory, volumes and app selection.
+Use this procedure only when moving to a version with a separate gateway. For a routine upgrade, follow [Backups & upgrades](/docs/operations/). The separate gateway requires a newer build than v0.1.0-beta.1. For Kubernetes follow the [chart upgrade guide](/docs/helm/). For Compose, keep the same project, private directory, volumes and app selection.
 
-1. Let in-flight actions finish. Stop application writers using the old Compose files and verify a [paired backup](/docs/content/#paired-backup). Preserve `web_access`, `web_mcp` and all account volumes.
+1. Let in-flight actions finish. Stop application writers using the old Compose files during the [paired backup](/docs/content/#paired-backup). Skip its final restart. Preserve `web_access`, `web_mcp` and all account volumes.
 2. Install the matching source or release files. Regenerate any downloaded Compose configuration. Run `python3 deploy/prepare.py` without `--apps` to retain selections, add `bus_gateway` and refresh the broker permissions. In custom overlays move connector variables, secrets and account mounts to `gateway`. Keep push, voice and device credentials on `chat`.
 3. Run `docker compose config --quiet`, then `docker compose up -d --wait --force-recreate nats` and `docker compose up -d --wait` (add `--build` for source). Keep the old combined service stopped throughout.
 4. Check `docker compose ps` and open Settings → Connectors. The API health check alone cannot tell you whether the gateway restored its journal. Verify any unconfirmed actions with the provider before retrying. Callback addresses and paired devices stay the same.
@@ -34,10 +38,10 @@ Run `python3 deploy/install.py --check` after preparation to validate the Compos
 | Symptom | What to do |
 | --- | --- |
 | Docker or Compose unavailable | Check `docker info`, `docker compose version` and the selected Linux context. |
-| Existing database | Keep the project name and original secrets. Use the [upgrade and rollback procedure](/docs/releases/#upgrade-and-rollback). Never use `down -v` to retry. |
+| Existing database | Keep the project name and original secrets. Use [Backups & upgrades](/docs/operations/). Never use `down -v` to retry. |
 | Setup interrupted before sign-in | Run the device login command above. Resume a prepared fresh install with `docker compose up -d --no-build --wait`. |
 | Port occupied | Set a free `WADDLEBY_PORT` in the private `.env` for loopback access. Update local callback URLs as needed. |
-| Connector settings return 503 | Check gateway, worker and NATS health. Verify the gateway credential and broker permissions came from the same preparation run. |
+| Connector settings return 503 | Check chat, worker and NATS. For a separate gateway, check its health and verify its credentials match the broker permissions. |
 | Migration, worker or API unhealthy | Check `docker compose ps -a` and inspect logs for the failed service privately. Verify the database and content volume belong to the same backup. |
 | Browser cannot connect | Request `/readyz` at your configured origin. Expect HTTP 204. Check the proxy and certificate if the container is healthy. |
 | One-time password expired | Restart chat only on an unclaimed installation, then read `docker compose logs --since 2m chat` privately. A restart invalidates existing web sessions. |
@@ -60,9 +64,3 @@ Treat chat logs, traces, exported files and backups as private. A running worker
 Back up the [database and content together](/docs/content/#paired-backup). Keep a separate encrypted copy of credentials, settings, broker state and provider registration. Verify restoration away from the active stack before any upgrade.
 
 Check `docker compose stats --no-stream` and `docker compose ps -a` under normal load. Watch for rising memory, restarts, queue growth and failed migrations. Keep metrics listeners on the private metrics network. For Kubernetes use the [chart guide](/docs/helm/#usage-settings).
-
-## Rehearse from source
-
-In a clean backend checkout, `python3 deploy/install-test.py` exports the Git index into a temporary directory, boots an isolated project, exercises fictional Google configuration, enrolls a synthetic owner and verifies sign-in after restart. It deletes only its own test project. No model, OAuth or account calls are needed. Docker can download images and build dependencies.
-
-Use `python3 deploy/install-test.py --soak-minutes 1440` for a 24-hour idle test outside CI. Each sample prints time, container name, CPU, memory usage and limit, and process count, then checks readiness ten times. This tests low-load health, not throughput or model quality. Run `sh deploy/smoke.sh` from a separate disposable checkout for the upgrade and paired restore checks.

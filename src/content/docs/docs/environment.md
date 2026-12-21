@@ -2,7 +2,7 @@
 title: "Compose environment"
 ---
 
-These are the base Compose and Caddy settings before the [generator](/configure/) applies your choices. Optional overlays add their own settings. Expressions of the form `${NAME:-value}` use the fallback when the variable is empty or unset.
+This reference covers the [source installation](/docs/source/) with a separate gateway. For the combined beta, connector settings belong to chat. See [booking comparison and screening modes](/docs/settings-guide/#how-pip-investigates-a-change). These are the base Compose and Caddy settings before the [generator](/configure/) applies your choices. Optional overlays add their own settings. Expressions of the form `${NAME:-value}` use the fallback when the variable is empty or unset.
 
 ## chat
 

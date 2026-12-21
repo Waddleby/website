@@ -4,45 +4,27 @@ function initConfigurator() {
   const servers = get('servers')
   const tabs = [...document.querySelectorAll('[data-output]')]
   const feeds=connectionOptions.ids
-  const connectors = [
-    ['Steam','Steam ID',['Game invite','Friend online']]
-  ]
-  const names = {compose:'compose.waddleby.yaml',setup:'setup.sh',plan:'connectors.preview.json',slack:'slack-manifest.json'}
+  const names = {compose:'compose.waddleby.yaml',setup:'setup.sh',slack:'slack-manifest.json'}
   const help = {
     compose:'Extract the ZIP in your backend folder. Review deploy/Caddyfile before replacing an existing proxy configuration.',
     slack:'Import this file when creating your Slack app. Keep the client ID and secret in your server’s private .env file.',
     setup:'Review the script and run sh setup.sh from the backend folder. Setup checks one live Codex reply.',
-    plan:'Preview only. This plan is separate from Compose and does not activate any connectors.'
   }
   let selected = 'compose', files, copyTimer
   const panels = [...form.querySelectorAll('.step')]
   const steps = [...get('steps').querySelectorAll('button')]
   const review = panels.length - 1
-  let current = 0, editing = false, changed = false
+  let current = 0, editing = false
   let touched = new WeakSet()
   const toolsStep=panels.indexOf(get("tools-title").closest(".step"))
   const readScreening=agentModels.screeningForm(get('screen-settings'))
-  const readModels=agentModels.attach(get('model-settings'),()=>{changed=true;refresh()},get('role-controls'))
+  const readModels=agentModels.attach(get('model-settings'),()=>refresh(),get('role-controls'))
   const localZone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Europe/Zurich'
   for (const zone of new Set([localZone,'Europe/Zurich','UTC',...(Intl.supportedValuesOf?.('timeZone')||[])])) {
     get('zone').add(new Option(zone.replaceAll('_',' '),zone,zone===localZone,zone===localZone))
   }
-  for (const [name,field,events] of connectors) {
-    const row=document.createElement('div')
-    row.className='connector'
-    row.innerHTML='<label class="setting-line">'+name+'<input type="checkbox" role="switch"></label>'+
-      '<div class="fields" hidden><label>'+field+'<input placeholder="Optional public ID" maxlength="100"></label>'+
-      '<label>Wake on<select>'+events.map(event=>'<option>'+event+'</option>').join('')+'</select></label></div>'
-    get('catalog').append(row)
-  }
 
   function readConfig() {
-    const enabled = []
-    Array.from(get('catalog').children).forEach((row,i)=>{
-      const [toggle,id] = row.querySelectorAll('input')
-      row.querySelector('.fields').hidden=!toggle.checked
-      if (toggle.checked) enabled.push({name:connectors[i][0],publicID:id.value.trim(),wake:row.querySelector('select').value})
-    })
     const active=[]
     for(const id of feeds){
       const enabled=get(id).checked
@@ -81,7 +63,7 @@ function initConfigurator() {
       patterns:get('patterns').value,screening:readScreening(get('connectorDaily').checked),batchSeconds:Number(value('batch')),models:selection.raw,selection,
       quiet:!get('hours').hidden ? value('start')+'-'+value('end') : '00:00-00:00',
       ha,push,voice:get('live-voice').checked,feeds:active,
-      investigations:value('investigations'),servers:mcp,connectors:enabled
+      investigations:value('investigations'),servers:mcp
     }
   }
 
@@ -106,7 +88,7 @@ function initConfigurator() {
   }
 
   function describe(config) {
-    const {port,zone,daily,quiet,total,reserved,servers,connectors,selection}=config
+    const {port,zone,daily,quiet,total,reserved,servers,selection}=config
     const rows = get('review').querySelectorAll('button > span > span')
     let address = 'Enter an HTTPS hostname'
     try { address = connectionOptions.origin(config) } catch {}
@@ -151,7 +133,6 @@ function initConfigurator() {
       tools.push('MCP · '+server.name+' · '+server.tools.length+(server.tools.length===1?' read-only tool':' read-only tools'))
       if(server.bearer) required.push('mcp_'+server.name)
     }
-    if(connectors.length)tools.push('Preview only · '+connectors.map(c=>c.name).join(', '))
     rows[3].textContent=tools.join('\n')||'Built-in tools only'
     get('host-files').hidden=!required.length
     get('host-files').querySelector('ul').replaceChildren(...required.map(file=>{
@@ -166,21 +147,18 @@ function initConfigurator() {
     get('reserved').max=String(Math.max(0,total-1))
     get('capacity-note').textContent=total>reserved?('Up to '+(total-reserved)+' background turns at once. Each conversation has one active turn.'):'Leave at least one turn available for background work.'
     get('brief-time').querySelector('span').textContent='Morning brief around '+(get('quiet').checked?get('end').value||'…':'08:00')+' · '+zone.replaceAll('_',' ')
-    get('bundle-contents').textContent='Your ZIP includes Docker Compose, deploy/Caddyfile and a setup script'+
-      (config.feeds.some(f=>f.id==='slack')?', plus slack-manifest.json':'')+
-      (connectors.length?', plus a separate connector plan. The plan won’t activate any integrations.':'.')
+    get('bundle-contents').textContent='Your ZIP includes compose.waddleby.yaml, deploy/Caddyfile and setup.sh'+
+      (config.feeds.some(f=>f.id==='slack')?', plus slack-manifest.json.':'.')
     get('port-label').textContent=port||'Check port'
     get('quiet-label').textContent=get('quiet').checked?'Routine updates wait until morning.':'Pip can send updates at any time.'
     get('advance').querySelector('span').textContent=editing?'Return to review':
-      current===toolsStep ? (servers.length||connectors.length||config.feeds.length||config.ha||config.push||config.voice?'Review setup':'Skip to review'):'Continue'
-    get('use-defaults').textContent=changed?'Skip to review':'Use defaults'
+      current===toolsStep ? (servers.length||config.feeds.length||config.ha||config.push||config.voice?'Review setup':'Skip to review'):'Continue'
   }
 
   function refresh(through=0) {
     const config=readConfig()
     describe(config)
     for (const tab of tabs) {
-      if (tab.dataset.output==='plan') tab.hidden=!config.connectors.length
       if (tab.dataset.output==='slack') tab.hidden=!config.feeds.some(f=>f.id==='slack')
       if (tab.hidden && selected===tab.dataset.output) selected='compose'
     }
@@ -219,8 +197,7 @@ function initConfigurator() {
     get('copy-file').innerHTML=icon('copy')
     get('save-file').title='Download '+names[selected]
     get('save-file').setAttribute('aria-label',get('save-file').title)
-    const packageNote=selected==='compose' && config.connectors.length ? ' A separate plan lists preview connectors.' : ''
-    get('note').textContent=help[selected]+packageNote+(config.servers.some(server=>server.bearer)?' Prepare the local token files before running setup.':'')
+    get('note').textContent=help[selected]+(config.servers.some(server=>server.bearer)?' Prepare the local token files before running setup.':'')
     if(!get('files').hidden) paint(files?.[selected]||'# Complete the settings to preview this file.')
     return config
   }
@@ -274,7 +251,6 @@ function initConfigurator() {
     }
   }
   get('add').onclick=()=>{
-    changed=true
     const row=get('server-row').content.firstElementChild.cloneNode(true)
     row.querySelector('button').onclick=()=>{
       row.remove()
@@ -298,7 +274,6 @@ function initConfigurator() {
   resetDialog.onclose=()=>{
     if(resetDialog.returnValue!=='reset') return
     form.reset()
-    changed=false
     touched=new WeakSet()
     form.querySelectorAll('details').forEach(panel=>panel.open=false)
     if(!get('files').hidden) get('show-files').click()
@@ -347,7 +322,7 @@ function initConfigurator() {
       get('note').textContent='Text selected. Use Copy on your device or download the file.'
     }
   }
-  form.oninput=()=>{changed=true;refresh()}
+  form.oninput=()=>refresh()
   form.onchange=event=>{
     touched.add(event.target)
     refresh()

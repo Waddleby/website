@@ -2,105 +2,34 @@
 title: "Helm values"
 ---
 
-[Download the defaults](/assets/values.yaml) or follow the [Kubernetes guide](/docs/helm/).
+Start with the [latest release chart](/docs/helm/). To see all defaults for the chart you downloaded, run this in the extracted release directory after [verification](/docs/releases/#verify-the-downloads).
+
+```sh
+helm show values "../waddleby-${tag#v}.tgz"
+```
+
+## Image defaults
+
+[Download the latest image overrides](/assets/values.yaml) for a registry that publishes both aliases. Save your own changes separately in `my-values.yaml`. Helm merges your overrides with the chart, so you can omit settings you want to inherit.
 
 ```yaml
-# Build the chat and agent Dockerfile targets. Local images must be preloaded.
 images:
-  chat: waddleby-chat:local
-  agent: waddleby-agent:local
-  pullPolicy: Never
-  pullSecrets: []
-  postgres: docker.io/library/postgres:19.0-trixie@sha256:4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bba275cc00e
-  nats: docker.io/library/nats:alpine@sha256:558394a23dd3c36f2d3a64b51865fd09908010e80a542cea5e75c2af543ed62a
-
-# Never put credentials in Helm values. See README for projected keys.
-existingSecret: waddleby-credentials
-# Increment when replacing mounted credentials.
-secretRevision: "1"
-# Stop application writers before a backup or schema upgrade.
-maintenance: false
-timezone: Europe/Zurich
-provider: plan
-planBackground: false
-triage: local
-# Scheduled work and notifications use the server's local day.
-usage:
-  dailyAIRuns: 8
-  dailyUpdates: 3
-  connectorChecks: true
-  triageMonthlyTokens: 50000000
-connectors:
-  github: false
-  linear: false
-  notion: false
-  googleRedirectURI: ""
-  meetTopic: ""
-  meetSubscription: ""
-  slackRedirectURI: ""
-voice: false
-push:
-  topic: ""
-  team: ""
-  keyID: ""
-  sandbox: false
-
-storage:
-  # Empty selects the cluster default. Set existingClaim to reuse a provisioned claim.
-  postgres: {size: 16Gi, className: "", existingClaim: ""}
-  nats: {size: 2Gi, className: "", existingClaim: ""}
-  settings: {size: 1Gi, className: "", existingClaim: ""}
-  agent: {size: 1Gi, className: "", existingClaim: ""}
-  content: {size: 10Gi, className: "", existingClaim: "", accessMode: ReadWriteMany}
-
-# The web service is ClusterIP only. Use an existing private TLS proxy or port forwarding.
-web:
-  origin: ""
-  proxyNamespace: ""
-  proxyLabels: {}
-
-metrics:
-  enabled: false
-  namespace: ""
-  podLabels: {}
-
-network:
-  dnsNamespace: kube-system
-  dnsLabels: {k8s-app: kube-dns}
-  # For NodeLocal DNSCache, specify the cluster DNS IP as a /32 instead.
-  dnsCIDR: ""
-  # Public IPv4 TCP 443 only. Required for the selected remote model provider.
-  agentHTTPS: true
-  # Connector traffic and API traffic are independently opt-in.
-  gatewayHTTPS: false
-  # Enable for voice or push.
-  apiHTTPS: false
-  # Add any publicly numbered cluster, service, node or internal ranges here.
-  excludeCIDRs: []
-
-resources:
-  api:
-    requests: {cpu: 100m, memory: 128Mi, ephemeral-storage: 64Mi}
-    limits: {cpu: "1", memory: 512Mi, ephemeral-storage: 256Mi}
-  gateway:
-    requests: {cpu: 100m, memory: 96Mi, ephemeral-storage: 64Mi}
-    limits: {cpu: "1", memory: 384Mi, ephemeral-storage: 256Mi}
-  worker:
-    requests: {cpu: 100m, memory: 128Mi, ephemeral-storage: 64Mi}
-    limits: {cpu: "1", memory: 512Mi, ephemeral-storage: 256Mi}
-  agent:
-    requests: {cpu: 250m, memory: 256Mi, ephemeral-storage: 128Mi}
-    limits: {cpu: "2", memory: 2Gi, ephemeral-storage: 512Mi}
-  triage:
-    requests: {cpu: 25m, memory: 32Mi, ephemeral-storage: 32Mi}
-    limits: {cpu: 500m, memory: 192Mi, ephemeral-storage: 128Mi}
-  migrate:
-    requests: {cpu: 100m, memory: 128Mi, ephemeral-storage: 64Mi}
-    limits: {cpu: "1", memory: 512Mi, ephemeral-storage: 256Mi}
-  postgres:
-    requests: {cpu: 250m, memory: 512Mi, ephemeral-storage: 128Mi}
-    limits: {cpu: "2", memory: 2Gi, ephemeral-storage: 512Mi}
-  nats:
-    requests: {cpu: 50m, memory: 64Mi, ephemeral-storage: 64Mi}
-    limits: {cpu: "1", memory: 512Mi, ephemeral-storage: 256Mi}
+  chat: ghcr.io/waddleby/backend:latest
+  agent: ghcr.io/waddleby/agent:latest
+  pullPolicy: Always
 ```
+
+Use the [image selection commands](/docs/helm/#choose-the-images) to check both tags against the verified chart. The public beta only has versioned tags, so it uses the chart’s matching images. A moving tag can change on pod restart. Use the verified archive and its image digests to reproduce an installation.
+
+## Common overrides
+
+| Goal | Setting |
+| --- | --- |
+| Use your existing Kubernetes Secret | `existingSecret` |
+| Set the clock for briefs and daily limits | `timezone` (default `Europe/Zurich`) |
+| Select shared storage | `storage.content.className` and `storage.content.accessMode` |
+| Use a private proxy | `web.origin`, `web.proxyNamespace` and `web.proxyLabels` together |
+| Limit background work | [Usage settings](/docs/helm/#usage-settings) |
+| Enable a connected app | [Network and Secret requirements](/docs/helm/#optional-integrations) |
+
+Keep credentials in the Secret. Review the rendered manifests before installing or upgrading.

@@ -10,6 +10,8 @@ A standing preference you state in a project, such as your usual flight preferen
 
 ## Review suggestions from Dreamer
 
+Dreamer is a background process that uses [Owl’s model settings](/docs/roles/). It reviews eligible messages for lasting preferences and repeated routines.
+
 Open **Activity → Decision Lab → Outcomes over time** on Apple devices or **Settings → Activity → Outcomes** on the web. Compare recent corrections, suggestions, routines, skill feedback and workflow results with the previous period. A count can prompt a review. Pip still needs supporting examples before recommending a change. Forget a memory, pause or delete a skill, or cancel a routine to reverse an accepted change.
 
 Open **Main Chat → Memory** to see your two most recent memories and learning history entries. Choose **Show more** in either section to browse the rest. In a topic, the same tab shows only its own memories. Select a memory to review, correct or forget it.
@@ -17,10 +19,6 @@ Open **Main Chat → Memory** to see your two most recent memories and learning 
 With **Learn my routine** on, Dreamer reviews Main Chat and eligible active topics about every two days when you’re idle. Suggestions learned in an active topic stay there. It can consider turns flagged by a topic agent and topics you recently consulted. Archiving a topic queues a separate review of the entire eligible conversation, including earlier messages. Private turns are excluded. Reopening the topic cancels its outstanding review.
 
 Dreamer can suggest a past experience from one clear report. One complete statement of a lasting preference can also become a suggestion for review. A pattern, correction, opportunity or procedure needs two different supporting messages. Confirm memories in Main Chat and review proposed procedures in Skills. A suggestion never starts a task or grants access. Pip can recall relevant confirmed experiences in Main Chat. Forgetting a note removes its learning entries.
-
-### Recover a background check
-
-Open a failed research run to see the recorded reason and progress. Choose **Retry research** on an eligible one-time check to run it again within your daily budget. Recent completed parts can be reused for one hour. A new run may use model quota. Cancel an active schedule to stop future work.
 
 For a longer saved memory, a background review may suggest shorter wording. Open the suggestion to compare it with the original. Pip keeps using the original until you accept or edit the change.
 
@@ -48,6 +46,8 @@ When a reply cites conversation or project evidence, open **Sources checked** be
 
 ## Save a preference
 
+Open **Memory** from the assistant profile to search a conversation’s notes and procedures. Choose **Needs review** for assumptions, conflicts and suggested skills. Where available, expand supporting messages before confirming, changing the category or forgetting a note. Skills never authorize external actions.
+
 In Chat, ask Pip to remember a specific preference you use frequently.
 
 > Remember that I like at least 20 minutes to change trains, especially when I have camera gear.
@@ -70,6 +70,10 @@ Try “How warm is the study?” Review, edit or forget links in the same view. 
 
 ## Keep details local to a trip
 
-In a trip topic, try `/remember We need space for two bikes.` Use `/remember --global` for a preference that applies on every trip. Direct commands save immediately in General. Choose a more specific category in the memory editor. In ordinary chat, Pip chooses a category based on what you’re deciding. For example, a flight preference can stay under Travel even if the cost of a hotel affects your choice. Workers can be given selected notes or permission to search a specific category. Later additions stay outside that grant.
+In a trip topic, try `/remember We need space for two bikes.` Use `/remember --global` for a preference that applies on every trip. Direct commands save immediately in the **General** category. **Global** controls where Pip can use a note. Choose a more specific category in the memory editor. In ordinary chat, Pip chooses a category based on what you’re deciding. For example, a flight preference can stay under Travel even if the cost of a hotel affects your choice. Workers can be given selected notes or permission to search a specific category. Later additions stay outside that grant.
 
 Start a message with `/private` to ask about just that text. This skips history, saved memory and tools. The message still goes to OpenAI and remains in chat. Keep secrets out of messages and notes.
+
+## Personal skills
+
+When you repeat a workflow in one conversation, Pip can suggest a procedure in **For You → Personal skills**. Try summarizing two sets of workshop notes in the same format. Edit the proposed steps before enabling them. A saved procedure cannot authorize an action. You can pause or delete it at any time.

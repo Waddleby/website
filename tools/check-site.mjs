@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 import {existsSync, readFileSync, readdirSync} from 'node:fs'
 import {parse} from 'parse5'
+import moved from '../src/moved.json' with {type:'json'}
 import legacy from '../src/legacy.json' with {type:'json'}
 import lock from '../backend.lock.json' with {type:'json'}
 
@@ -26,9 +27,15 @@ for (const file of readdirSync('dist',{recursive:true})) {
   if (!file.endsWith('.html')) continue
   const path = '/' + file.replaceAll('\\','/').replace(/index\.html$/, '')
   const page = {path, ids:new Set()}
-  inspect(parse(readFileSync('dist/'+file,'utf8')),page)
+  const html = readFileSync('dist/'+file,'utf8')
+  assert.doesNotMatch(html, /WADDLEBY_(RELEASE_TAG|SOURCE_REV)/, 'Unresolved backend version in '+path)
+  inspect(parse(html),page)
   if (path !== '/404.html') assert.equal(page.canonical,origin+path,'canonical for '+path)
   pages.set(path,page)
+}
+for (const [from,target] of Object.entries(moved)) {
+  assert(pages.has(from.split('#')[0]),'Missing redirect page '+from)
+  links.push([from,new URL(target,origin)])
 }
 for (const [key,target] of Object.entries(legacy)) links.push(['old #'+key,new URL(target,origin)])
 for (const [from,url] of links) {
@@ -49,8 +56,16 @@ assert(readFileSync('dist/index.html','utf8').includes('https://github.com/Waddl
 const generator = readFileSync('dist/configure/index.html','utf8')
 assert(generator.includes('/backend/tree/'+lock.commit+'"'))
 assert(generator.includes('backend '+(lock.tag ?? lock.commit.slice(0,7))))
+if (lock.tag) assert.equal(lock.download,lock.tag)
+const releaseGuide = readFileSync('dist/docs/releases/index.html','utf8')
+assert(releaseGuide.includes('https://github.com/Waddleby/backend/releases/tag/'+lock.download+'"'))
+assert(releaseGuide.includes('tag='+lock.download))
+for (const page of ['configure','docs/source','docs/testing']) {
+  const html = readFileSync('dist/'+page+'/index.html','utf8')
+  assert(html.includes('git checkout --detach '+lock.commit),'Checkout revision in '+page)
+}
 assert.match(lock.commit,/^[a-f0-9]{40}$/)
 for(const [file,hash] of Object.entries(lock.hashes)) {
   assert.equal(createHash('sha256').update(readFileSync(file)).digest('hex'),hash,'Regenerate '+file+' via npm run sync')
 }
-console.log(`PASS ${pages.size} pages, canonical URLs, search, ${Object.keys(legacy).length} bookmarks and pinned backend exports`)
+console.log(`PASS ${pages.size} pages, canonical URLs, search, ${Object.keys(legacy).length + Object.keys(moved).length} bookmarks and pinned backend exports`)

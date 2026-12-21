@@ -1,6 +1,6 @@
 // Browser and test entry point. No form data leaves this page.
 function makeSetup(profiles, config) {
-  const {ha,push,port, zone, quiet, daily, total, reserved, fast="", deep="", servers, connectors} = config
+  const {ha,push,port, zone, quiet, daily, total, reserved, fast="", deep="", servers} = config
   const fail = (field, message) => { throw Object.assign(new Error(message), {field}) }
   function integer(key, n, min, max, label) {
     if (!Number.isInteger(n) || n < min || n > max) fail(key, label+' must be a whole number from '+min+' to '+max+'.')
@@ -122,7 +122,6 @@ function makeSetup(profiles, config) {
     slack,
     caddyfile:profiles.caddyfile,
     compose:'# Waddleby · Docker Compose\n'+compose,
-    setup:setup.join('\n')+'\n',
-    plan:JSON.stringify({version:1,previewOnly:true,connectors},null,2)+'\n'
+    setup:setup.join('\n')+'\n'
   }
 }

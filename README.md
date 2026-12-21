@@ -14,7 +14,7 @@ npm run build
 
 Use `npm run dev` for local authoring. To check the static output, run `docker compose up -d --wait`, visit [the local site](http://127.0.0.1:8090/) and finish with `docker compose down`. Use a production build to test the search index. Only `dist/` is served.
 
-- Write guides in `src/content/docs/docs/` and add new pages to the sidebar in `astro.config.mjs`. Preserve old bookmarks in `src/legacy.json` when moving sections.
+- Write guides in `src/content/docs/docs/` and add new pages to the sidebar in `astro.config.mjs`. Record section moves in `src/moved.json` and update historic single-page bookmarks in `src/legacy.json`.
 - Edit the landing page and wizard in `src/pages/`. Scripts and local assets live in `public/assets/`.
 - `npm run check` exercises setup combinations, credentials isolation, Compose parsing, shell syntax and ZIP contents. It never starts the assistant. The downloaded setup script signs in to Codex and checks a live reply when the owner runs it.
 - The build checks generated HTML, local links, headings, canonical URLs, bookmarks, search output and the exported file hashes.
@@ -23,7 +23,7 @@ Use `npm run dev` for local authoring. To check the static output, run `docker c
 
 The Pages workflow checks [backend releases](https://github.com/Waddleby/backend/releases) on main pushes, manual main builds and every six hours. It uses GitHub’s latest stable release. Until the first stable version it follows the newest published preview. The first beta shipped before the gateway split, so the generator uses the checked-in source revision while that beta is the only release.
 
-A scheduled run compares the website revision and immutable tag with [the deployed versions](https://waddleby.app/versions.json). Unchanged runs skip installation and publishing. A new release refreshes the source profiles, install guide, download links and architecture assets in the build workspace. The generator stamps each bundle with its exact source commit. Lookup, export or validation failures stop publication and leave the previous deployment in place. Re-run the Website workflow on main to retry.
+A scheduled run compares the website revision and immutable tag with [the deployed versions](https://waddleby.app/versions.json). Unchanged runs skip installation and publishing. A new release refreshes source profiles, API and environment references, download links and architecture assets. The website owns the installation and operating guides. Markdown links and code blocks resolve `WADDLEBY_RELEASE_TAG` to the latest download and `WADDLEBY_SOURCE_REV` to the generator commit at build time. The generator stamps each bundle with its exact source commit. Lookup, export or validation failures stop publication and leave the previous deployment in place. Re-run the Website workflow on main to retry.
 
 Pull requests and merge groups test the checked-in snapshot without a release lookup. To reproduce a release build, fetch the published tag in a trusted backend checkout, run `npm run sync -- ../backend "refs/tags/$tag"` and run the checks above.
 
@@ -37,7 +37,7 @@ npm run check
 npm run build
 ```
 
-Review and commit the changed exports with `backend.lock.json`. The sync command reads specified files from that commit, including deployment runbooks, Helm defaults, OpenAPI paths and Compose profiles. Compose runs in an isolated directory with interpolation disabled. It never imports local overrides, secrets or the whole backend tree. To reproduce the current snapshot pass `$(node -p "require('./backend.lock.json').commit")` instead of HEAD. Update the source files in the backend, then regenerate. Keep all generator code in this repository.
+Review and commit the changed exports with `backend.lock.json`. The sync command reads specified files from that commit, including the release example, OpenAPI paths and Compose profiles. Review upstream deployment changes against the site guides when refreshing. The Helm overrides in `public/assets/values.yaml` track the latest Waddleby images. The packaged chart supplies all other defaults. Compose runs in an isolated directory with interpolation disabled. It never imports local overrides, secrets or the whole backend tree. To reproduce the current snapshot pass `$(node -p "require('./backend.lock.json').commit")` instead of HEAD. Update the source files in the backend, then regenerate. Keep all generator code in this repository.
 
 ## Publish to waddleby.app
 

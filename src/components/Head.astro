@@ -1,9 +1,16 @@
 ---
 import Head from '@astrojs/starlight/components/Head.astro'
-import links from '../legacy.json'
+import legacy from '../legacy.json'
+import moved from '../moved.json'
+
+const prefix = Astro.url.pathname + '#'
+const links = Object.fromEntries(Object.entries(moved)
+  .filter(([from]) => from.startsWith(prefix))
+  .map(([from, to]) => [from.slice(prefix.length), to]))
+if (Astro.url.pathname === '/docs/') Object.assign(links, legacy)
 ---
 <Head />
-{Astro.url.pathname === '/docs/' && (
+{Object.keys(links).length > 0 && (
   <script is:inline define:vars={{links}}>
     const key = location.hash.slice(1)
     if (Object.hasOwn(links, key)) location.replace(links[key])

@@ -6,11 +6,28 @@ One private host runs the services that keep your conversation available across 
 
 ## HTTPS with Caddy
 
-Use a DNS hostname such as `pip.example.com`. Enter only the hostname in the generator. The same HTTPS address drives web settings, passkeys, Apple pairing and OAuth callbacks. The generator includes Caddy and mounts `deploy/Caddyfile` from the backend. Only Caddy publishes a port. It proxies HTTP and WebSocket traffic to `chat:8080` inside Docker.
+For a manual installation, create a private `.env` beside `compose.yaml` with the following settings. Replace `pip.example.com` with your own hostname. Keep Caddy last if you [add connectors](/docs/connectors/#manual-installations). Generated bundles already include the proxy.
+
+```dotenv
+COMPOSE_FILE=compose.yaml:deploy/compose/caddy.yaml
+WADDLEBY_HOST=pip.example.com
+```
+
+In the generator, enter only the hostname. The same HTTPS address drives web settings, passkeys, Apple pairing and OAuth callbacks. The generator includes Caddy and mounts `deploy/Caddyfile` from the backend. Only Caddy publishes a port. It proxies HTTP and WebSocket traffic to `chat:8080` inside Docker.
 
 **Automatic public certificate.** Point your domain’s DNS records to the correct address. Allow Caddy to reach its issuer and allow inbound TCP 443 for [certificate validation and renewal](https://caddyserver.com/docs/automatic-https). Use private DNS so your devices reach the host over the LAN or VPN. If public validation is unavailable, use the private CA option.
 
-**Private CA.** Choose this in the generator or add `WADDLEBY_CADDY_TLS="tls internal"` to the source installation’s private environment. Resolve the hostname on every device. The generated setup script exports `Waddleby-root.crt`. For source installs run the command below after starting the stack.
+**Private CA.** Choose this in the generator or add `WADDLEBY_CADDY_TLS="tls internal"` to the manual installation’s private `.env`. Resolve the hostname on every device. The generated setup script exports `Waddleby-root.crt`.
+
+### Start a fresh manual installation
+
+```sh
+chmod 600 .env
+python3 deploy/install.py
+docker compose logs chat
+```
+
+Keep the temporary password private. For a private CA, copy the public root after startup and check its fingerprint.
 
 ```sh
 docker compose cp caddy:/data/caddy/pki/authorities/local/root.crt ./Waddleby-root.crt
@@ -25,14 +42,14 @@ The default proxy allows private client addresses. Keep a firewall in front of t
 
 ## Check your installation
 
-For a generated installation run the following. For source overlays omit `-f compose.waddleby.yaml`. Use `--cacert ./Waddleby-root.crt` with curl when using a private CA. A 403 can mean Caddy received the request from outside a private address range.
+For a generated installation, first run `export COMPOSE_FILE=compose.waddleby.yaml`. Use `--cacert ./Waddleby-root.crt` with curl when using a private CA. A 403 can mean Caddy received the request from outside a private address range.
 
 ```sh
-docker compose -f compose.waddleby.yaml ps
+docker compose ps
 curl -i https://pip.example.com/readyz
 ```
 
-Expect HTTP 204. If the certificate is pending, check Caddy’s logs, DNS and TCP 443. The migration job should exit successfully.
+Expect HTTP 204. Then [finish enrollment](/docs/#first-sign-in). If the certificate is pending, check Caddy’s logs, DNS and TCP 443. The migration job should exit successfully.
 
 ## Choose a port
 
