@@ -2,15 +2,17 @@
 title: "Quickstart"
 ---
 
-Run Pip on your server and open your first chat in a browser. Pair a Mac or iPhone if you have the app.
+Run Pip on your own server and open your first chat in a browser. The web client is included. You can add [private Apple clients](/docs/apps/) later if you have access.
 
-For a published version, [install a verified release](/docs/releases/) without Git or a compiler. The instructions below build from source and also work before the first release.
+Start with the source installation below. You can use the [setup generator](#use-the-configuration-generator-instead) to choose your settings or edit a short Compose configuration by hand. Once a version is [published on GitHub](https://github.com/Waddleby/backend/releases), you can also [install verified downloads](/docs/releases/).
+
+[See how the server works](/docs/architecture/) · [Try it locally](/docs/testing/) · [Deploy on Kubernetes](/docs/helm/)
 
 ## Before you start
 
-Use the matching backend source, Docker Compose v2.24.4 or newer, Python 3 and a DNS hostname you control. Replace `pip.example.com` throughout. Choose [how Caddy will get its certificate](/docs/server/#https-with-caddy) before you start. For a separate test, follow [Local testing](/docs/testing/).
+You’ll need Git, Docker with Compose v2.24.4 or newer, Python 3, a compatible ChatGPT account and a DNS hostname you control. Replace `pip.example.com` throughout. Choose [how Caddy will get its certificate](/docs/server/#https-with-caddy) before you start. For a separate test, follow [Local testing](/docs/testing/).
 
-Clone the [backend](https://github.com/Waddleby/backend). For a single server, choose either the manual Compose instructions below or the [setup generator](#use-the-configuration-generator-instead). For a cluster, follow the [Helm installation](/docs/helm/) instead.
+Clone the [backend](https://github.com/Waddleby/backend) in a fresh directory on the host.
 
 ```sh
 git clone https://github.com/Waddleby/backend.git
@@ -41,7 +43,7 @@ docker compose up -d --wait
 docker compose logs chat
 ```
 
-Go to [First sign-in](#first-sign-in) once the services are ready.
+Check that `curl -i https://pip.example.com/readyz` returns HTTP 204, then go to [First sign-in](#first-sign-in). For a private CA, use [the local certificate instructions](/docs/server/#https-with-caddy). Keep the logs private. They contain the temporary password.
 
 ## Use the configuration generator instead
 
@@ -65,7 +67,13 @@ New requests can share relevant context with OpenAI. [Review your data settings]
 
 ## First sign-in
 
-Trust the [Caddy root](/docs/server/#https-with-caddy) first if you chose a private CA. Open `https://pip.example.com`. Find the one-time password in the chat logs from your installation step. Choose a different password within 30 minutes. Name the egg, then enter your own name. Each step adds a crack to the shell. Confirm your host login. If you use the separate ChatGPT plan provider, complete its login on the host before setup. Its local callback is separate from the HTTPS connector callbacks. Choose how you want replies, briefs and notifications to work, then link apps. Select a reply bubble to edit it. The conversation runs in this tab until you finish. While the egg wiggles, Dreamer turns your answers into reusable preferences. A second assistant configures your writing preferences, supported notification rules and bird color. Your explicit choices take priority. The egg hatches after preparation. Main Chat opens while your assistant prepares its introduction and checks any eligible apps. Setup answers stay out of your message history. Sign-in and account permissions save separately. Return to this page to edit personality, link accounts and manage tools. Keep models and project keys in your private Compose environment.
+1. If you chose a private CA, trust the [Caddy root](/docs/server/#https-with-caddy). Open your own server address, such as `https://pip.example.com`.
+2. Enter the one-time password from the chat service logs. Choose your own password within 30 minutes.
+3. Give the egg a name, then tell your assistant what to call you. Confirm the host login. If you use the separate ChatGPT plan provider, complete its login on the host first.
+4. Choose how replies, briefs and notifications should work. Select an earlier reply to edit it. Link only the apps you want Pip to use.
+5. While the egg hatches, Waddleby turns your answers into preferences and memories. Main Chat opens with an introduction. Setup answers stay out of chat history.
+
+Try a first message like “Remind me tomorrow at 9 to check the ferry times.” Confirm the time in the task details before adding more automation.
 
 Open **Settings → Connectors → Add → Connect account** for each account. See [Slack setup](/docs/connectors/#slack), [Google setup](/docs/connectors/#google-workspace) or the [Discord account warning](/docs/connectors/#discord) before linking. Review permissions separately for each account.
 

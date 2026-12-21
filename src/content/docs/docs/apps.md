@@ -6,7 +6,7 @@ The web client ships with the backend and works on its own. The native apps requ
 
 ## Build the apps
 
-In the Apple source folder, open `Waddleby.xcodeproj` in Xcode 27.2. Select the Waddleby scheme and run on your Mac or iPhone simulator.
+In the Apple source folder, open `Waddleby.xcodeproj` in Xcode 27.3. Select the Waddleby scheme and run on your Mac or iPhone simulator.
 
 To build and verify both local bundles from the Apple folder, run
 

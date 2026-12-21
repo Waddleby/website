@@ -3,7 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Meet Pip, your self-hosted AI assistant for the web, Mac and iPhone. Keep plans, reminders and follow-ups together with Waddleby.">
+<meta name="description" content="Run Pip on your own server. Track plans, watch for replies and review proposed actions in your browser.">
+<meta property="og:title" content="Waddleby — A little bird looking out for you">
+<meta property="og:description" content="Plan in chat, keep track of commitments and review what Pip does next.">
+<meta property="og:url" content="https://waddleby.app/">
+<meta property="og:image" content="https://waddleby.app/assets/bern.jpg">
+<meta property="og:image:alt" content="An illustrated view of Bern and the Alps">
+<meta property="og:type" content="website">
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <title>Waddleby — A little bird looking out for you</title>
@@ -18,7 +24,8 @@
   <div class="wrap nav">
     <a class="brand" href="/"><img src="/assets/pip-face.svg" alt="" width="40" height="40">Waddleby</a>
     <nav aria-label="Main" id="navigation">
-      <a href="#tour">How it works</a>
+      <a href="#tour">Demo</a>
+      <a href="#apps">Apps</a>
       <a href="/docs/">Documentation</a>
       <a href="#faq">FAQ</a>
     </nav>
@@ -91,7 +98,7 @@
         <span id="hello" role="status">Grüessech!</span>
       </div>
       <h1 id="headline">A little bird<br>looking out <span>for you.<svg aria-hidden="true" viewBox="0 0 276 22" preserveAspectRatio="none"><path d="M4 18Q109-5 271 10Q143 6 28 21Q5 23 4 18Z" fill="currentColor"/></svg></span></h1>
-      <p>Pip remembers your plans and follows up when things change. Run your own assistant on the web, Mac and iPhone.</p>
+      <p>Pip remembers your plans and follows up when things change. Host Waddleby on your own server and chat in your browser.</p>
       <div class="actions">
         <a class="btn primary" href="/docs/">Get started <i data-icon="arrow"></i></a>
         <a class="btn glass" href="#tour"><i data-icon="play"></i>Try the demo</a>
@@ -136,14 +143,37 @@
       </div>
     </div>
   </section>
+  <section class="showcase wrap" id="apps" aria-labelledby="apps-title">
+    <div class="showcase-copy">
+      <div>
+        <p class="platform">Mac &amp; iPhone preview</p>
+        <h2 id="apps-title">Six seats on the<br />9:10 ferry.</h2>
+      </div>
+      <div>
+        <p class="lead">The boat company replied while you were looking for lunch. Pip has a draft ready. Check the time, edit the message, then decide whether to send it.</p>
+        <a class="text-link" href="/docs/connectors/#review-a-change">How approvals work<i data-icon="arrow"></i></a>
+      </div>
+    </div>
+    <figure>
+      <div class="devices">
+        <a class="mac-shot" href="/assets/lucerne-mac.png" aria-label="Open the full Mac screenshot">
+          <img src="/assets/lucerne-mac.png" width="1040" height="790" loading="lazy" alt="Pip tracks lunch options and a ferry reply in the Lucerne day trip conversation." />
+        </a>
+        <a class="phone-shot" href="/assets/ferry-iphone.png" aria-label="Open the full iPhone screenshot">
+          <img src="/assets/ferry-iphone.png" width="402" height="874" loading="lazy" alt="An email draft to hold six seats, with controls to edit, decline or send it once." />
+        </a>
+      </div>
+      <figcaption>Sample conversation in the <a href="/docs/apps/">private Apple previews</a>. The web client comes with the open-source server.</figcaption>
+    </figure>
+  </section>
   <section class="faq" id="faq" aria-labelledby="questions">
     <div class="wrap columns">
       <div><h2 id="questions">Good to know.</h2>
         <a class="text-link" href="/docs/">Read the documentation<i data-icon="arrow"></i></a>
       </div>
       <div class="answers">
-        <details open><summary>Where does Waddleby run?</summary><p>You run the server on your own machine with Docker Compose. The native apps on your Mac and iPhone share one conversation through that server.</p></details>
-        <details><summary>Do I need a ChatGPT account?</summary><p>Yes. Sign in to a compatible ChatGPT account during <a href="/docs/codex/">Codex setup</a>. Waddleby checks one live reply before you start chatting.</p></details>
+        <details open><summary>Where does Waddleby run?</summary><p>Run the server with <a href="/docs/">Docker Compose</a> or <a href="/docs/helm/">Helm</a>. Open it in a browser to chat with Pip. <a href="/docs/architecture/">See how the pieces fit together</a>.</p></details>
+        <details><summary>Do I need a ChatGPT account?</summary><p>Yes. Sign in to a compatible ChatGPT account during <a href="/docs/codex/">Codex setup</a>. The generated setup script checks one live reply using your account.</p></details>
         <details><summary>What stays on my server?</summary><p>Your server stores conversations and tasks in PostgreSQL. Memory and attachments use the private content volume. Pip sends relevant context to OpenAI when processing a request. <a href="/docs/privacy/">See what’s shared</a>.</p></details>
         <details><summary>What happens when I send a booking confirmation?</summary><p>Pip can match it to a project, check the dates and update the budget. You can <a href="/docs/topics/#turn-a-confirmation-into-a-project-update">review the original and undo an update</a>. Nothing gets booked or paid automatically.</p></details>
         <details><summary>Can Pip check on my home?</summary><p>Connect <a href="/docs/home/">Home Assistant</a> to sync all visible devices or select just a few. Pip learns familiar readings, groups changes and can flag updates or repairs. Try a <a href="/docs/home/#create-a-home-routine">routine</a> that checks for open windows when the last person leaves. Every device change requires <a href="/docs/connectors/">your approval in chat</a>.</p></details>

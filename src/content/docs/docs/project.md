@@ -14,4 +14,4 @@ Read the [contributing guide](https://github.com/Waddleby/backend/blob/main/CONT
 
 ## Architecture
 
-The API handles chat, device pairing and permissions. PostgreSQL tracks jobs and revisions. The worker claims work and sends model requests to the agent through NATS. The API and worker share the private content volume. The agent cannot open it directly. See the [backend layout](https://github.com/Waddleby/backend#backend-layout) and [design decisions](https://github.com/Waddleby/backend/tree/main/docs/decisions).
+[Follow a request from chat to an approved action](/docs/architecture/) to see where work runs and what leaves your server.

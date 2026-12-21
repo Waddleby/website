@@ -15,7 +15,7 @@ export default defineConfig({
       SiteTitle: './src/components/SiteTitle.astro',
     },
     sidebar: [
-      {label: 'Getting started', items: ['docs', 'docs/releases', {label:'Setup generator', link:'/configure/'}, 'docs/testing', 'docs/server', 'docs/helm', 'docs/apps', 'docs/codex']},
+      {label: 'Getting started', items: ['docs', 'docs/architecture', 'docs/releases', {label:'Setup generator', link:'/configure/'}, 'docs/testing', 'docs/server', 'docs/helm', 'docs/apps', 'docs/codex']},
       {label: 'Using Waddleby', items: ['docs/topics', 'docs/reminders', 'docs/meetings', 'docs/voice', 'docs/artifacts', 'docs/memory', 'docs/notifications']},
       {label: 'Connections', items: ['docs/connectors', 'docs/home', 'docs/meet-events']},
       {label: 'Operations', items: ['docs/settings-guide', 'docs/operations', 'docs/content', 'docs/metrics', 'docs/privacy', 'docs/help']},
