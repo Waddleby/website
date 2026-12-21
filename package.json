@@ -1,0 +1,23 @@
+{
+  "name": "@waddleby/website",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node tools/check-site.mjs",
+    "check": "node tools/check.mjs",
+    "sync": "node tools/sync-backend.mjs"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "0.43.3",
+    "astro": "7.5.2",
+    "parse5": "8.1.1",
+    "yaml": "2.9.1"
+  },
+  "overrides": {
+    "css-what": "8.1.0"
+  }
+}

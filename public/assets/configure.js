@@ -357,5 +357,6 @@ function initConfigurator() {
     if(current<review) navigate(editing?review:current+1)
   }
   refresh()
+  if (location.hash === '#files' && get('files').hidden) get('show-files').click()
 }
 initConfigurator()

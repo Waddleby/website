@@ -34,17 +34,19 @@ function icons(root=document) {
 }
 icons()
 const menuButton = document.querySelector('.hamburger')
-const menu = document.getElementById('navigation')
-function toggleMenu(show) {
-  menu.classList.toggle('open',show)
-  menuButton.setAttribute('aria-expanded',String(show))
-  menuButton.innerHTML=icon(show?'close':'menu')
+if (menuButton) {
+  const menu = document.getElementById('navigation')
+  function toggleMenu(show) {
+    menu.classList.toggle('open',show)
+    menuButton.setAttribute('aria-expanded',String(show))
+    menuButton.innerHTML=icon(show?'close':'menu')
+  }
+  menuButton.addEventListener('click',()=>toggleMenu(!menu.classList.contains('open')))
+  document.addEventListener('click',e=>{if (!e.composedPath().includes(menuButton)) toggleMenu(false)})
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape' && menu.classList.contains('open')) {toggleMenu(false);menuButton.focus()}
+  })
 }
-menuButton.addEventListener('click',()=>toggleMenu(!menu.classList.contains('open')))
-document.addEventListener('click',e=>{if (!e.composedPath().includes(menuButton)) toggleMenu(false)})
-document.addEventListener('keydown',e=>{
-  if(e.key==='Escape' && menu.classList.contains('open')) {toggleMenu(false);menuButton.focus()}
-})
 document.querySelectorAll('dialog').forEach(dialog=>dialog.addEventListener('click',event=>{
   if(event.target.closest('[data-close]')) dialog.close()
 }))

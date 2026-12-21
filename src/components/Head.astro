@@ -1,0 +1,11 @@
+---
+import Head from '@astrojs/starlight/components/Head.astro'
+import links from '../legacy.json'
+---
+<Head />
+{Astro.url.pathname === '/docs/' && (
+  <script is:inline define:vars={{links}}>
+    const key = location.hash.slice(1)
+    if (Object.hasOwn(links, key)) location.replace(links[key])
+  </script>
+)}

@@ -1,41 +1,42 @@
-# Waddleby site
+# Waddleby website
 
-Open index.html or docs/index.html directly. To publish, serve index.html, assets/ and docs/ under the same base path. No build, cookies, network calls or server dependencies. Copy buttons use the Clipboard API when available and select the text if copying is blocked.
+[Waddleby](https://waddleby.app/) is a static Astro site. The landing page, [Starlight guides](https://waddleby.app/docs/) and [configuration generator](https://waddleby.app/configure/) build together. Search, artwork, fonts, templates and ZIP generation run locally in the browser. The setup form needs no account credentials.
 
-## Run locally
+## Develop and check
 
-The following loopback URLs preview the static documentation only. For the assistant follow [Caddy setup](docs/index.html#server/remote). To preview the site from this directory run `docker compose up -d --wait`. Open [the landing page](http://127.0.0.1:8090/), [local testing](http://127.0.0.1:8090/docs/#testing) or [the generator](http://127.0.0.1:8090/docs/#configure). Use `WADDLEBY_SITE_PORT` to choose another port. The site has its own Compose project and mounts only static files. Stop it with `docker compose down`.
-
-## Configuration generator
-
-Open docs/index.html#configure, or choose Configure in the guides. The five-step wizard asks for a DNS hostname for Caddy and starts with the browser’s time zone. After entering the hostname, Use defaults opens Review. Edit any section from Review or choose Preview files to inspect the generated output along the way. The static website builds the ZIP in the browser. No hosting API, local server or backend checkout is required to use the form. The files target the current source-based Docker Compose installation and the existing assistant project name. Every setup includes the API, NATS, worker and Codex agent.
-
-- The Recommended preset follows the server’s existing role defaults. Models → Advanced lets you tune each role, escalation for conflicting records and concurrency. Routine → Advanced contains the independent scheduled allowance, automatic checks, the grouping window and optional screening. Local rules are the default.
-- Extract the ZIP alongside the Dockerfile in a matching backend checkout on a Linux host. Review compose.waddleby.yaml, deploy/Caddyfile and setup.sh before running sh setup.sh. This builds services and invokes the official device login and a live reply check.
-- The generator includes Caddy and derives the web origin, OAuth callbacks and readiness check from the same HTTPS address. For [Slack](docs/index.html#connectors/slack), import the generated manifest and set the client credentials in the private host environment. For [Google](docs/index.html#connectors/google-setup), register the Web client and save the downloaded export on the server. Both use built-in API tools. [Discord](docs/index.html#connectors/discord-setup) is an unofficial opt-in with account risk. It adds a chat-only settings volume and needs no app credentials in the generator. Discover tools for remote MCP servers only.
-- Keep owner credentials and optional MCP tokens on the deployment host. Only configure trusted read-only tools. The optional connectors.preview.json records selections for future integrations and has no runtime effect.
-- Download the files before refreshing. The form keeps edits in the page while navigating between guides and the generator.
-
-## Refresh the deployment template
-
-The website owns a generated snapshot of the merged Compose configuration. To refresh it against a new backend checkout, run these commands in the website directory with Node, Docker Compose, Python 3 and sh available.
+Use Node 26, npm, Python 3, Docker Compose and a POSIX shell. A backend checkout is only needed when refreshing source material.
 
 ```sh
-node tools/sync-compose.mjs /path/to/backend
-node tools/check.mjs
+npm ci --ignore-scripts
+npm run check
+npm run build
 ```
 
-The sync command reads the base assistant, both optional screening services, Home Assistant, Caddy and Apple Push Compose definitions with interpolation disabled. It also copies the connector compiler and Caddyfile and public Slack app manifest from the backend. Review changed paths and environment keys in assets/compose-profile.js before publication. The checks parse all profile combinations with Docker Compose, syntax-check setup.sh, unpack the ZIP and exercise invalid settings. They never start the containers.
+Use `npm run dev` for local authoring. To check the static output, run `docker compose up -d --wait`, visit [the local site](http://127.0.0.1:8090/) and finish with `docker compose down`. Use a production build to test the search index. Only `dist/` is served.
 
-## Design notes
+- Write guides in `src/content/docs/docs/` and add new pages to the sidebar in `astro.config.mjs`. Preserve old bookmarks in `src/legacy.json` when moving sections.
+- Edit the landing page and wizard in `src/pages/`. Scripts and local assets live in `public/assets/`.
+- `npm run check` exercises setup combinations, credentials isolation, Compose parsing, shell syntax and ZIP contents. It never starts the assistant. The downloaded setup script signs in to Codex and checks a live reply when the owner runs it.
+- The build checks generated HTML, local links, headings, canonical URLs, bookmarks, search output and the exported file hashes.
 
-Software, illustrated travel poster. One day in Bern connects the artwork, the conversation and the first task in the guide. A second dashboard or a grid of feature cards would distract from the conversation.
+## Update the backend reference
 
-- Opening screen — a responsive Pip mascot and tram and bike links, an introduction and two routes over a full-width panorama.
-- Product tour — choose the tram or bike and explore three moments from the shoot. The checklist, editable draft and reminder time are independent for each route. These changes only last until a reload.
-- Questions — short answers about hosting, data and what Pip can do.
-- Documentation — chapter list, reading column, section anchors. Search all chapters with Command-K or Control-K. Mobile navigation uses the same links.
+Use a trusted checkout of [Waddleby/backend](https://github.com/Waddleby/backend). Select a reviewed revision and keep that revision accessible to readers.
 
-Bricolage Grotesque for titles, DM Sans for reading. Midnight, penguin blue, paper, lake blue and an orange accent from Pip’s beak. Shared buttons, spacing, type and reduced-motion support. The illustrated Bern panorama is original generated artwork. The marks come from branding/. Both fonts ship with their OFL licenses in assets/.
+```sh
+npm run sync -- ../backend "$(git -C ../backend rev-parse HEAD)"
+npm run check
+npm run build
+```
 
-Copy is provisional. The current source files still use the working name Waddleby. Before a public release, add the real repository and download links, and retest the instructions against the release. The demo has no live connection to email, AI or a calendar.
+Review and commit the changed exports with `backend.lock.json`. The sync command reads specified files from that commit, including deployment runbooks, Helm defaults, OpenAPI paths and Compose profiles. Compose runs in an isolated directory with interpolation disabled. It never imports local overrides, secrets or the whole backend tree. To reproduce the current snapshot pass `$(node -p "require('./backend.lock.json').commit")` instead of HEAD. Update the source files in the backend, then regenerate. Keep all generator code in this repository.
+
+## Publish to waddleby.app
+
+The Pages workflow builds pull requests and main. Only the deploy job can publish. Keep `WADDLEBY_PAGES_ENABLED` unset until launch.
+
+1. Verify ownership of `waddleby.app` for the Waddleby organization. Enable GitHub Actions as the Pages source for this repository and restrict the `github-pages` environment to `main`.
+2. Set the custom domain to `waddleby.app` in Pages settings before pointing DNS at GitHub. Follow the [apex domain instructions](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site). The site is built for the domain root. A project path such as `/website/` is unsupported.
+3. Once the repository is public and ready to launch, set the repository variable `WADDLEBY_PAGES_ENABLED=true` and dispatch the workflow on `main`. Enable HTTPS enforcement when GitHub issues the certificate. Verify the homepage, search, guides, old bookmarks and the setup ZIP on the public origin.
+
+The illustrated Bern scene is original generated artwork. DM Sans and Bricolage Grotesque ship with their OFL licenses in `public/assets/`.

@@ -3,26 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Meet Pip, your self-hosted AI assistant for Mac and iPhone. Keep plans, reminders and follow-ups together with Waddleby.">
+<meta name="description" content="Meet Pip, your self-hosted AI assistant for the web, Mac and iPhone. Keep plans, reminders and follow-ups together with Waddleby.">
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <title>Waddleby — A little bird looking out for you</title>
 <link rel="canonical" href="https://waddleby.app/">
-<link rel="icon" href="assets/pip-face.svg">
-<link rel="stylesheet" href="assets/site.css">
-<script src="assets/site.js" defer></script>
+<link rel="icon" href="/assets/pip-face.svg">
+<link is:inline rel="stylesheet" href="/assets/site.css">
+<script is:inline src="/assets/site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="mast">
   <div class="wrap nav">
-    <a class="brand" href="index.html"><img src="assets/pip-face.svg" alt="" width="40" height="40">Waddleby</a>
+    <a class="brand" href="/"><img src="/assets/pip-face.svg" alt="" width="40" height="40">Waddleby</a>
     <nav aria-label="Main" id="navigation">
       <a href="#tour">How it works</a>
-      <a href="docs/index.html">Documentation</a>
+      <a href="/docs/">Documentation</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a class="btn small" href="docs/index.html#configure">Configure <i data-icon="diagonal"></i></a>
+    <a class="btn small" href="/configure/">Configure <i data-icon="diagonal"></i></a>
     <button class="icon-only hamburger" aria-label="Menu" aria-controls="navigation" aria-expanded="false"><i data-icon="menu"></i></button>
   </div>
 </header>
@@ -30,7 +30,7 @@
   <section class="hero" data-enter aria-labelledby="headline">
     <div class="scenery">
       <div class="panorama">
-        <img fetchpriority="high" alt="" src="assets/bern.jpg" width="1984" height="793">
+        <img fetchpriority="high" alt="" src="/assets/bern.jpg" width="1984" height="793">
         <div class="glints" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></div>
       </div>
     </div>
@@ -91,9 +91,9 @@
         <span id="hello" role="status">Grüessech!</span>
       </div>
       <h1 id="headline">A little bird<br>looking out <span>for you.<svg aria-hidden="true" viewBox="0 0 276 22" preserveAspectRatio="none"><path d="M4 18Q109-5 271 10Q143 6 28 21Q5 23 4 18Z" fill="currentColor"/></svg></span></h1>
-      <p>Pip is a self-hosted AI assistant for Mac and iPhone that remembers your plans and follows up when things change.</p>
+      <p>Pip remembers your plans and follows up when things change. Run your own assistant on the web, Mac and iPhone.</p>
       <div class="actions">
-        <a class="btn primary" href="docs/index.html#quickstart">Get started <i data-icon="arrow"></i></a>
+        <a class="btn primary" href="/docs/">Get started <i data-icon="arrow"></i></a>
         <a class="btn glass" href="#tour"><i data-icon="play"></i>Try the demo</a>
       </div>
     </div>
@@ -121,7 +121,7 @@
         <div class="window">
           <div class="window-head">
             <span class="lights" aria-hidden="true"></span>
-            <img src="assets/pip-face.svg" width="34" height="34" alt="">Pip
+            <img src="/assets/pip-face.svg" width="34" height="34" alt="">Pip
           </div>
           <div id="example" aria-live="polite" aria-atomic="true">
             <div class="chat">
@@ -139,23 +139,23 @@
   <section class="faq" id="faq" aria-labelledby="questions">
     <div class="wrap columns">
       <div><h2 id="questions">Good to know.</h2>
-        <a class="text-link" href="docs/index.html">Read the documentation<i data-icon="arrow"></i></a>
+        <a class="text-link" href="/docs/">Read the documentation<i data-icon="arrow"></i></a>
       </div>
       <div class="answers">
         <details open><summary>Where does Waddleby run?</summary><p>You run the server on your own machine with Docker Compose. The native apps on your Mac and iPhone share one conversation through that server.</p></details>
-        <details><summary>Do I need a ChatGPT account?</summary><p>Yes. Sign in to a compatible ChatGPT account during <a href="docs/index.html#codex">Codex setup</a>. Waddleby checks one live reply before you start chatting.</p></details>
-        <details><summary>What stays on my server?</summary><p>Your database holds your chats, topics, tasks and memories. Pip sends relevant context to OpenAI when processing a request. <a href="docs/index.html#privacy">See what’s shared</a>.</p></details>
-        <details><summary>What happens when I send a booking confirmation?</summary><p>Pip can match it to a project, check the dates and update the budget. You can <a href="docs/index.html#topics/records">review the original and undo an update</a>. Nothing gets booked or paid automatically.</p></details>
-        <details><summary>Can Pip check on my home?</summary><p>Connect <a href="docs/index.html#home">Home Assistant</a> to sync all visible devices or select just a few. Pip learns familiar readings, groups changes and can flag updates or repairs. Try a <a href="docs/index.html#home/routines">routine</a> that checks for open windows when the last person leaves. Every device change requires <a href="docs/index.html#connectors">your approval in chat</a>.</p></details>
-        <details><summary>Can Pip send email for me?</summary><p>With <a href="docs/index.html#connectors/google-setup">Google Workspace</a> connected, Pip can compare a booking confirmation with your calendar and draft a reply. Sending is off by default. If enabled, every email still needs your approval in Chat or For You.</p></details>
-        <details><summary>Does Pip work when I close the app?</summary><p>Yes, while your server is running. Pip can <a href="docs/index.html#reminders/events">start work when a price drops</a>, <a href="docs/index.html#topics/scenarios">compare the full cost of two plans</a> and <a href="docs/index.html#topics/reviews">flag a project blocker</a>. Routine updates during quiet hours wait for your morning brief. You can <a href="docs/index.html#notifications">review Activity and set up Apple Push</a>.</p></details>
+        <details><summary>Do I need a ChatGPT account?</summary><p>Yes. Sign in to a compatible ChatGPT account during <a href="/docs/codex/">Codex setup</a>. Waddleby checks one live reply before you start chatting.</p></details>
+        <details><summary>What stays on my server?</summary><p>Your server stores conversations and tasks in PostgreSQL. Memory and attachments use the private content volume. Pip sends relevant context to OpenAI when processing a request. <a href="/docs/privacy/">See what’s shared</a>.</p></details>
+        <details><summary>What happens when I send a booking confirmation?</summary><p>Pip can match it to a project, check the dates and update the budget. You can <a href="/docs/topics/#turn-a-confirmation-into-a-project-update">review the original and undo an update</a>. Nothing gets booked or paid automatically.</p></details>
+        <details><summary>Can Pip check on my home?</summary><p>Connect <a href="/docs/home/">Home Assistant</a> to sync all visible devices or select just a few. Pip learns familiar readings, groups changes and can flag updates or repairs. Try a <a href="/docs/home/#create-a-home-routine">routine</a> that checks for open windows when the last person leaves. Every device change requires <a href="/docs/connectors/">your approval in chat</a>.</p></details>
+        <details><summary>Can Pip send email for me?</summary><p>With <a href="/docs/connectors/#google-workspace">Google Workspace</a> connected, Pip can compare a booking confirmation with your calendar and draft a reply. Sending is off by default. If enabled, every email still needs your approval in Chat or For You.</p></details>
+        <details><summary>Does Pip work when I close the app?</summary><p>Yes, while your server is running. Pip can <a href="/docs/reminders/#start-a-task-when-something-changes">start work when a price drops</a>, <a href="/docs/topics/#compare-a-plan-before-switching">compare the full cost of two plans</a> and <a href="/docs/topics/#review-an-active-project">flag a project blocker</a>. Routine updates during quiet hours wait for your morning brief. You can <a href="/docs/notifications/">review Activity and set up Apple Push</a>.</p></details>
       </div>
     </div>
   </section>
 </main>
 <footer><div class="wrap">
-  <a class="brand" href="index.html"><img src="assets/pip-face.svg" width="40" height="40" alt="">Waddleby</a>
-  <a href="docs/index.html">Documentation</a><a href="docs/index.html#configure">Configuration generator</a><a href="#content">Back to top <i data-icon="up"></i></a>
+  <a class="brand" href="/"><img src="/assets/pip-face.svg" width="40" height="40" alt="">Waddleby</a>
+  <a href="/docs/">Documentation</a><a href="/configure/">Configuration generator</a><a href="https://github.com/Waddleby/backend">GitHub</a><a href="#content">Back to top <i data-icon="up"></i></a>
 </div></footer>
 <dialog id="demo" aria-labelledby="demo-title">
   <div class="dialog-top"><h3 id="demo-title"></h3><button class="icon-only" data-close aria-label="Close"><i data-icon="close"></i></button></div>

@@ -5,9 +5,7 @@ services:
     command: ["busybox", "httpd", "-f", "-p", "8080", "-h", "/site"]
     ports: ["127.0.0.1:${WADDLEBY_SITE_PORT:-8090}:8080"]
     volumes:
-      - ./index.html:/site/index.html:ro
-      - ./docs:/site/docs:ro
-      - ./assets:/site/assets:ro
+      - ./dist:/site:ro
     read_only: true
     user: "10001:10001"
     cap_drop: [ALL]

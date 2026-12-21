@@ -1,0 +1,249 @@
+---
+import backend from '../../backend.lock.json'
+---
+<!doctype html>
+<html lang="en" data-type="software" data-radius="round" data-buttons="pill" data-motion="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Set up Waddleby, connect the Mac and iPhone apps, and explore topics, memory and reminders.">
+<title>Configure Waddleby</title>
+<link rel="canonical" href="https://waddleby.app/configure/">
+<link rel="icon" href="/assets/pip-face.svg">
+<link is:inline rel="stylesheet" href="/assets/site.css">
+<script is:inline src="/assets/site.js" defer></script>
+<link is:inline rel="stylesheet" href="/assets/configure.css">
+<link is:inline rel="stylesheet" href="/assets/models.css">
+<link is:inline rel="stylesheet" href="/assets/connections.css">
+<script is:inline src="/assets/models.js" defer></script>
+<script is:inline src="/assets/compose-profile.js" defer></script>
+<script is:inline src="/assets/connections.js" defer></script>
+<script is:inline src="/assets/compiler.js" defer></script>
+<script is:inline src="/assets/bundle.js" defer></script>
+<script is:inline src="/assets/configure.js" defer></script>
+</head>
+<body class="configuring">
+<a class="skip" href="#configure">Skip to generator</a>
+<header class="mast">
+  <div class="wrap nav">
+    <a class="brand" href="/"><img src="/assets/pip-face.svg" width="40" height="40" alt="">Waddleby</a>
+    <a class="btn small" href="/docs/" target="_blank" rel="noopener">Guides</a>
+  </div>
+</header>
+<main id="configure" tabindex="-1" class="wrap builder">
+  <div class="builder-head">
+    <div>
+      <h1>Set up Waddleby</h1>
+      <p>Create Compose files for <a href={`https://github.com/Waddleby/backend/tree/${backend.commit}`} target="_blank" rel="noopener">backend {backend.commit.slice(0,7)}</a> in five steps.</p>
+    </div>
+    <div class="workshop" aria-hidden="true">
+      <svg viewBox="0 0 300 150" fill="none">
+        <path d="M2 64Q56 35 93 65C118 89 60 103 77 61Q93 24 174 36" stroke="#75a3ec" stroke-width="1.4" stroke-dasharray="4 5"/>
+        <path d="m161 28 40 2-23 17-1-10Z" fill="#ff8b21"/><path d="m177 37 24-7-29 12Z" fill="#d86512"/>
+        <ellipse cx="165" cy="135" rx="115" ry="6" fill="#e2efff"/>
+        <g transform="translate(84 80) rotate(-4)">
+          <rect y="30" width="92" height="26" rx="7" fill="#1048c6"/><rect width="92" height="27" rx="7" fill="#5c9dfb"/>
+          <path d="M12 14h34m-34 29h34" stroke="#e3f8ff" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="78" cy="13" r="4" fill="white"/><circle cx="78" cy="43" r="4" fill="#ffb02d"/>
+        </g>
+        <path d="M274 40l9-8m-5 19 14-3m-26-15 3-13" stroke="#ff890f" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <img src="/assets/pip.svg" width="125" height="125" alt="">
+    </div>
+  </div>
+  <nav id="steps" aria-label="Setup steps">
+    <button type="button" aria-current="step"><span>1</span>Server</button>
+    <button type="button"><span>2</span>Routine</button>
+    <button type="button"><span>3</span>Models</button>
+    <button type="button"><span>4</span>Tools</button>
+    <button type="button"><span>5</span>Review</button>
+  </nav>
+  <form id="settings" autocomplete="off" novalidate>
+    <section class="step" aria-labelledby="server-title">
+      <h2 id="server-title" tabindex="-1">Where will Waddleby run?</h2>
+      <p>Caddy provides HTTPS for web and Apple clients. <a href="/docs/server/#https-with-caddy" target="_blank" rel="noopener">Set up DNS and certificates</a>.</p>
+      <label>HTTPS hostname<input id="host" required maxlength="253" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="pip.example.com"></label>
+      <div class="setting-line"><label for="internalTLS">Use Caddy’s private CA <small>For LANs and testing. Trust the public root on each device.</small></label><input type="checkbox" id="internalTLS" role="switch"></div>
+      <label for="zone">Time zone</label>
+      <div class="zone-line">
+        <i data-icon="clock"></i>
+        <select aria-label="Time zone" id="zone"></select>
+      </div>
+      <details class="extra advanced" id="port-options">
+        <summary><i data-icon="tune"></i> Advanced <small>HTTPS port <span id="port-label"></span></small><i data-icon="drop"></i></summary>
+        <label>HTTPS port<input type="number" id="port" required min="1" max="65535" value="443" inputmode="numeric"></label>
+        <p>Use 443 for automatic public certificates. For a second private installation choose a different port.</p>
+      </details>
+      <div class="tip"><i data-icon="server"></i><p>Your server address is <code id="address"></code>. <a href="/docs/testing/" target="_blank" rel="noopener">Local testing guide</a></p></div>
+    </section>
+    <section class="step" aria-labelledby="routine-title" hidden>
+      <h2 id="routine-title" tabindex="-1">Set your daily routine</h2>
+      <p>Choose when to hear from Pip and how much work runs in the background.</p>
+      <div id="quiet-options">
+        <div class="setting-line"><label for="quiet">Quiet hours <small id="quiet-label"></small></label><input type="checkbox" role="switch" id="quiet" checked></div>
+        <div class="fields" id="hours">
+          <label>From<input id="start" type="time" value="22:00" required></label>
+          <label>Until<input id="end" type="time" value="07:00" required></label>
+        </div>
+        <div id="brief-time"><i data-icon="moon"></i><span></span></div>
+      </div>
+      <details class="extra advanced" id="routine-advanced">
+        <summary><i data-icon="tune"></i> Advanced <small id="advanced-counts"></small><i data-icon="drop"></i></summary>
+      <div class="routine-group">
+        <div class="setting-line">
+          <label for="updates">Proactive updates per day<small>Additional updates wait for your brief. Urgent alerts and reminders are exempt.</small></label>
+          <input type="number" id="updates" required min="0" max="1000" value="3" inputmode="numeric">
+        </div>
+        <div class="setting-line">
+          <label for="daily">Scheduled AI checks per day<small>Follow-ups, recurring tasks and topic research. Set to 0 to pause them.</small></label>
+          <input type="number" id="daily" required min="0" max="1000" value="8" inputmode="numeric">
+        </div>
+      </div>
+      <div class="routine-group">
+        <div class="setting-line">
+          <label for="connectorDaily">Automatic connector checks<small>Group related changes without a daily cap. Direct chat remains available.</small></label>
+          <input type="checkbox" id="connectorDaily" role="switch" checked>
+        </div>
+        <div id="wake-controls">
+          <div class="fields">
+            <label>Group updates for<select id="batch">
+              <option value="30">30 seconds</option><option value="60">1 minute</option>
+              <option value="120" selected>2 minutes</option><option value="300">5 minutes</option>
+              <option value="600">10 minutes</option><option value="900">15 minutes</option>
+            </select></label>
+            <label>Investigation scope<select id="investigations" aria-describedby="investigation-hint">
+              <option value="sources">Connected sources</option>
+              <option value="history">Sources and recent Main Chat</option>
+              <option value="off">One check only</option>
+            </select></label>
+          </div>
+          <p id="investigation-hint" class="field-text"></p>
+          <div class="screen-settings" id="screen-settings"></div>
+        </div>
+      </div>
+      </details>
+    </section>
+    <section class="step" aria-labelledby="models-title" hidden>
+      <h2 id="models-title" tabindex="-1">Choose your models</h2>
+      <p>Start with the recommended settings or choose a preset for all six roles.</p>
+      <div class="model-setup" id="model-settings"></div>
+      <details class="extra advanced" id="capacity">
+        <summary><i data-icon="tune"></i> Advanced <small id="slots"></small><i data-icon="drop"></i></summary>
+        <div class="model-setup" id="role-controls"></div>
+      <p class="field-text">Available models and speeds depend on your ChatGPT account. <a href="/docs/codex/#choose-a-model" target="_blank" rel="noopener">How selection works</a></p>
+        <h3>Work capacity</h3>
+        <div class="fields">
+          <label>Concurrent turns<input type="number" id="total" required min="1" max="32" value="4"></label>
+          <label>Reserved for chat<input type="number" id="reserved" required min="0" max="31" value="1"></label>
+        </div>
+        <p id="capacity-note"></p>
+      </details>
+    </section>
+    <section class="step" aria-labelledby="tools-title" hidden>
+      <div class="section-line"><h2 id="tools-title" tabindex="-1">Connect your apps</h2><span id="connection-count"></span></div>
+      <p class="tools-description">Start read-only. You can add connections later, and every external change needs your approval.</p>
+      <div class="integrations">
+        <div class="setting-line"><label for="ha">Home Assistant <small>Exposed devices over MCP.</small></label><input id="ha" type="checkbox" role="switch"></div>
+        <div id="ha-options" class="integration-options" hidden>Enable the official MCP Server integration and connect a home in Settings.</div>
+        <div class="setting-line"><label for="google">Google Workspace <small>Gmail, Calendar, Contacts, Meet and Drive APIs.</small></label><input id="google" type="checkbox" role="switch"></div>
+        <div id="google-options" class="integration-options" hidden>Follow <a href="/docs/connectors/#google-workspace" target="_blank" rel="noopener">Google setup</a>. Register this callback and save the Web client JSON on the host.<code class="callback" id="google-callback"></code></div>
+        <div class="setting-line"><label for="slack">Slack <small>Channels, threads and optional live events.</small></label><input id="slack" type="checkbox" role="switch"></div>
+        <div id="slack-options" class="integration-options" hidden>Follow <a href="/docs/connectors/#slack" target="_blank" rel="noopener">Slack setup</a>. Import the manifest from your ZIP and set the app credentials on your server.<code class="callback" id="slack-callback"></code></div>
+        <div class="setting-line"><label for="discord">Discord <small>Unofficial · Personal account at risk.</small></label><input id="discord" type="checkbox" role="switch" aria-describedby="discord-options"></div>
+        <div id="discord-options" class="integration-options" hidden>Discord may terminate accounts for automation. Linking grants your server a full session. Read <a href="/docs/connectors/#discord" target="_blank" rel="noopener">Discord setup</a> before signing in.</div>
+        <div class="setting-line"><label for="github">GitHub <small>Official GitHub MCP server.</small></label><input id="github" type="checkbox" role="switch"></div>
+        <div id="github-options" class="integration-options" hidden>Enter your personal access token in private settings.</div>
+        <div class="setting-line"><label for="linear">Linear <small>Official Linear MCP server.</small></label><input id="linear" type="checkbox" role="switch"></div>
+        <div id="linear-options" class="integration-options" hidden>Enter your API key in private settings.</div>
+        <div class="setting-line"><label for="notion">Notion <small>Official Notion MCP server.</small></label><input id="notion" type="checkbox" role="switch"></div>
+        <div id="notion-options" class="integration-options" hidden>Sign in to each workspace from private settings.</div>
+        <div class="setting-line"><label for="live-voice">Live voice calls <small>Talk with Pip while work continues. OpenAI processes audio and uses API credits. Set <code>WADDLEBY_LIVE_VOICE_API_KEY</code> in the server’s Compose environment. On-device dictation is always available separately.</small></label><input id="live-voice" type="checkbox" role="switch"></div>
+        <div class="setting-line"><label for="push">Apple notifications <small>Requires Apple Push capabilities and a signing key.</small></label><input id="push" type="checkbox" role="switch"></div>
+        <div id="push-options" class="integration-options" hidden>
+          <div class="fields"><label>Apple team ID<input id="push-team" maxlength="10" placeholder="A1B2C3D4E5"></label><label>APNs key ID<input id="push-key" maxlength="10" placeholder="F6G7H8I9J0"></label></div>
+          <details class="advanced nested"><summary>Advanced <small>Bundle ID and environment</small><i data-icon="drop"></i></summary>
+          <label>Bundle identifier<input id="push-topic" value="app.waddleby" spellcheck="false"></label>
+          <label class="use-token"><input id="push-sandbox" type="checkbox" checked>Use the development sandbox</label>
+          </details>
+          <p>Keep the private key on the host. <a href="/docs/notifications/#set-up-apple-push" target="_blank" rel="noopener">Apple Push setup</a></p>
+        </div>
+      </div>
+      <details class="extra advanced" id="tools-advanced">
+        <summary><i data-icon="tune"></i> Advanced <small>MCP and previews</small><i data-icon="drop"></i></summary>
+        <h3>MCP servers <span id="mcp-count"></span></h3>
+        <p>Let Pip search a trusted service using read-only tools. You’ll need its MCP address and tool names. Keep tokens on your host.</p>
+        <div id="servers"></div>
+        <button id="add" type="button"><i data-icon="plus"></i>Add server</button>
+        <h3>Preview connectors</h3>
+        <p>Save a separate plan for future integrations. Setup won’t connect these accounts.</p>
+        <div id="catalog"></div>
+      </details>
+    </section>
+    <section class="step" aria-labelledby="review-title" hidden>
+      <h2 id="review-title" tabindex="-1">Review your setup</h2>
+      <p id="bundle-contents"></p>
+      <div id="review">
+        <button type="button"><i data-icon="server"></i><span><strong>Server</strong><span></span></span><b>Edit</b></button>
+        <button type="button"><i data-icon="moon"></i><span><strong>Routine</strong><span></span></span><b>Edit</b></button>
+        <button type="button"><i data-icon="tune"></i><span><strong>Models</strong><span></span></span><b>Edit</b></button>
+        <button type="button"><i data-icon="plug"></i><span><strong>Tools</strong><span></span></span><b>Edit</b></button>
+      </div>
+      <div id="host-files" hidden>
+        <strong>Prepare on your server</strong>
+        <p>These files stay out of your download. Save them in the backend folder before running setup.</p>
+        <ul></ul>
+      </div>
+      <div class="tip"><i data-icon="file"></i><p>Extract the ZIP next to the backend’s Dockerfile. Review the files, then run <code>sh setup.sh</code>. <a href="/docs/#start-the-server" target="_blank" rel="noopener">Installation guide</a></p></div>
+    </section>
+    <div id="error" role="alert" hidden></div>
+    <div class="wizard-actions">
+      <button type="button" id="previous" hidden><i data-icon="prev"></i>Back</button>
+      <button type="button" id="use-defaults">Use defaults</button>
+      <button type="submit" class="btn primary" id="advance"><span>Continue</span><i data-icon="arrow"></i></button>
+      <button type="button" id="download" class="btn primary" hidden><i data-icon="down"></i>Download setup bundle</button>
+    </div>
+    <p id="downloaded" role="status" hidden>Download requested. Look for <strong>waddleby-setup.zip</strong> in your downloads.</p>
+  </form>
+  <div class="wizard-tools">
+    <button type="button" id="reset-config"><i data-icon="refresh"></i>Start over</button>
+    <button type="button" id="show-files" aria-expanded="false" aria-controls="files"><i data-icon="terminal"></i><span>Preview files</span><i data-icon="drop"></i></button>
+  </div>
+  <section id="files" tabindex="-1" aria-label="Generated files" hidden>
+      <div class="section-line"><h2>Your files</h2><span id="status" role="status"></span></div>
+      <div class="editor">
+        <div class="filebar">
+          <div class="file-list" aria-label="File to preview" role="group">
+            <button data-output="compose" aria-pressed="true"><i data-icon="file"></i>Compose</button>
+            <button data-output="setup" aria-pressed="false"><i data-icon="terminal"></i>Setup</button>
+            <button data-output="slack" aria-pressed="false" hidden>Slack JSON</button>
+            <button data-output="plan" aria-pressed="false" hidden>Plan</button>
+          </div>
+          <button id="save-file" aria-label="Download current file" title="Download current file"><i data-icon="down"></i></button>
+          <button id="copy-file" aria-label="Copy file" title="Copy file"><i data-icon="copy"></i></button>
+        </div>
+        <pre tabindex="0" id="preview" aria-label="File preview"></pre>
+      </div>
+      <p id="note"></p>
+  </section>
+  <dialog id="reset-dialog" aria-labelledby="reset-title">
+    <h2 id="reset-title">Start over?</h2>
+    <p>This clears your choices and restores the recommended settings.</p>
+    <form method="dialog" class="wizard-actions">
+      <button value="cancel" autofocus>Cancel</button>
+      <button value="reset" class="btn small primary">Start over</button>
+    </form>
+  </dialog>
+</main>
+<template id="server-row">
+  <fieldset>
+    <div class="section-line"><strong>Read tools</strong><button type="button">Remove</button></div>
+    <label>Server name<input data-field="name" placeholder="library" maxlength="24" required></label>
+    <label>HTTPS endpoint<input data-field="url" type="url" placeholder="https://example.org/mcp" maxlength="300" required></label>
+    <label>Allowed tools<input data-field="tools" placeholder="search, get_document" required></label>
+    <label class="use-token"><input type="checkbox" data-field="bearer">Use a local token file</label>
+    <p hidden></p>
+  </fieldset>
+</template>
+
+</body>
+</html>

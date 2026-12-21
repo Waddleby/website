@@ -1,0 +1,39 @@
+---
+title: "Local testing"
+---
+
+Try the whole setup on your Mac with Docker Desktop, or on a Linux host. Sign in to ChatGPT when setup prompts you.
+
+## Keep your existing server separate
+
+Use a clean backend copy with no existing `private/` or `.env`. Map `pip.test` to your test host in local DNS or your hosts file. In the [generator](/configure/), enter `pip.test`, enable **Use Caddy’s private CA** and choose an unused HTTPS port such as 8443 under **Server → Advanced**. Extract the ZIP into that copy. For Google sign-in use a domain you own with a public suffix instead of `.test`.
+
+Run these commands in that folder. The project name keeps test containers and volumes separate. Set it again if you open a new shell.
+
+```sh
+export COMPOSE_PROJECT_NAME=waddleby-test
+docker compose -f compose.waddleby.yaml config --quiet
+sh setup.sh
+docker compose -f compose.waddleby.yaml ps
+curl --cacert ./Waddleby-root.crt -i https://pip.test:8443/readyz
+```
+
+## Check sync
+
+Look for HTTP 204. Trust the [public root](/docs/server/#https-with-caddy). Open `https://pip.test:8443/`, finish web setup and select **Pair device** to connect the [Mac app](/docs/apps/).
+
+## Check AI and delivery
+
+Set a short quiet window when generating your test bundle. Check that Pip’s reply appears in the conversation.
+
+> Remind me in two minutes to pack my tram pass.
+
+Send this during quiet hours, at least three minutes before they end. Check the time on the schedule card. Look for a deferred run in Activity and a morning brief in Chat when quiet hours end. Try an [optional connector](/docs/home/) after these checks pass.
+
+## Stop the test
+
+```sh
+docker compose -p waddleby-test -f compose.waddleby.yaml down
+```
+
+This keeps your test data. Use the same directory and project name to start it again.

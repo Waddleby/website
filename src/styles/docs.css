@@ -1,0 +1,20 @@
+@font-face{font-family:DM;src:url('/assets/dm.woff2') format('woff2');font-weight:400 800;font-display:swap}
+@font-face{font-family:Brico;src:url('/assets/brico.woff2') format('woff2');font-weight:400 800;font-display:swap}
+:root {
+  --sl-font: DM, system-ui, sans-serif;
+  --sl-color-accent-low: #102d67;
+  --sl-color-accent: #548cff;
+  --sl-color-accent-high: #bdd6ff;
+  --sl-content-width: 48rem;
+}
+:root[data-theme='light'] {
+  --sl-color-accent-low: #e7efff;
+  --sl-color-accent: #073ff0;
+  --sl-color-accent-high: #143ba3;
+  --sl-color-white: #0b1d39;
+  --sl-color-bg-nav: #f9fbff;
+}
+h1, .sl-markdown-content :is(h2,h3) {font-family: Brico, var(--sl-font); letter-spacing: -.025em}
+.sl-markdown-content > p:first-of-type {font-size:1.12rem;line-height:1.65}
+.sidebar-content a {border-radius:.55rem}
+.sl-markdown-content table {font-size:.95rem}

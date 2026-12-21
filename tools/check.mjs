@@ -1,12 +1,14 @@
 import assert from 'node:assert/strict'
+import backend from '../backend.lock.json' with {type:'json'}
 import {execFileSync} from 'node:child_process'
 import {readFileSync} from 'node:fs'
 import {runInNewContext} from 'node:vm'
 
 const script = ['compose-profile','models','connections','compiler','bundle'].map(path =>
-  readFileSync(new URL('../assets/'+path+'.js',import.meta.url),'utf8')).join('\n')
+  readFileSync(new URL('../public/assets/'+path+'.js',import.meta.url),'utf8')).join('\n')
 const {composeProfile,makeSetup,setupBundle} = runInNewContext(
   script+'\n;({composeProfile,makeSetup,setupBundle})',{Blob,TextEncoder,URL})
+assert.equal(composeProfile.commit,backend.commit)
 const defaults = {host:'pip.example.com',port:443,zone:'Europe/Zurich',quiet:'22:00-07:00',daily:8,total:4,reserved:1,
   fast:'',deep:'',servers:[],connectors:[]}
 const server = {name:'library',url:'https://example.org/mcp',tools:['search','read_item'],bearer:true}
@@ -20,9 +22,16 @@ for (const patterns of ['adaptive','observe','off']) {
 assert.throws(()=>makeSetup(composeProfile,{...defaults,patterns:'unknown'}),/familiar events/)
 for (const options of [defaults,sample,{...defaults,investigations:'off'}]) {
   const output=makeSetup(composeProfile,options)
-  const parsed=JSON.parse(execFileSync('docker',['compose','--env-file','/dev/null','-f','-','config','--format','json'],{input:output.compose}))
+  const parsed=JSON.parse(execFileSync('docker',['compose','--env-file','/dev/null','--profile','maintenance','-f','-','config','--format','json'],{input:output.compose}))
   const {chat,worker,agent,nats,postgres}=parsed.services
-  const {caddy}=parsed.services
+  const {caddy,archive,dump}=parsed.services
+  assert(output.setup.includes('/backend/tree/'+backend.commit))
+  assert(archive.volumes.some(v=>v.source==='content' && v.target==='/content'))
+  assert(dump.secrets.some(key=>key.source==='dump_db'))
+  assert(agent.volumes.some(v=>v.read_only && v.target===agent.environment.WADDLEBY_SKILLS_DIR))
+  for (const service of Object.values(parsed.services)) {
+    assert.deepEqual(service.logging,{driver:'local',options:{'max-size':'10m','max-file':'3'}})
+  }
   const origin='https://'+options.host+(options.port===443?'':':'+options.port)
   assert.deepEqual(Object.keys(parsed.services).filter(key=>parsed.services[key].ports?.length),['caddy'])
   assert.equal(caddy.ports[0].published,String(options.port))
@@ -98,23 +107,13 @@ for(const changes of [{push:{...push,key:'not an ID'}}]){
 }
 console.log('PASS Home Assistant, APNs, combined profiles and invalid integrations')
 
-const docs=readFileSync(new URL('../docs/index.html',import.meta.url),'utf8')
-const landing=readFileSync(new URL('../index.html',import.meta.url),'utf8')
+const docs=readFileSync(new URL('../src/pages/configure.astro',import.meta.url),'utf8')
+const landing=readFileSync(new URL('../src/pages/index.astro',import.meta.url),'utf8')
 assert.doesNotMatch(landing+docs,/without signing in|AI replies enabled|name="mode"|follow the four steps/i)
 assert.equal((docs.match(/<section class="step"/g)||[]).length,5)
-const targets=new Set(['configure','files','reader'])
-const menu=docs.slice(0,docs.indexOf('<article'))
-for(const [,key,body] of docs.matchAll(/<article id="([^"]+)">([\s\S]*?)<\/article>/g)){
-  assert(menu.includes('href="#'+key+'"'),key+' missing from navigation')
-  targets.add(key)
-  for(const [,alias,label] of body.matchAll(/<h2(?: data-key="([^"]+)")?>([^<]*)<\/h2>/g))
-    targets.add(key+'/'+(alias || label.toLowerCase().replace(/[^a-z0-9]+/g,'-')))
-}
-for(const [,key] of (docs+landing).matchAll(/href="docs\/index.html#([^"]+)"/g))assert(targets.has(key),key)
-for(const [,key] of docs.matchAll(/href="#([^"]+)"/g))assert(targets.has(key),key)
-const wizard=readFileSync(new URL('../assets/configure.js',import.meta.url),'utf8')
+const wizard=readFileSync(new URL('../public/assets/configure.js',import.meta.url),'utf8')
 for(const [,id] of wizard.matchAll(/get\('([\w-]+)'\)/g))assert((docs+script).includes('id="'+id+'"'),id)
-console.log('PASS landing links, guide sections and setup form references')
+console.log('PASS landing copy and setup form references')
 
 const feeds=[{id:'discord'},{id:'google',send:true,bookings:true},{id:'github',repo:'org/project'},{id:'linear',comments:true},{id:'notion'}]
 const work=makeSetup(composeProfile,{...defaults,feeds,ha:allHome,push})
@@ -129,7 +128,7 @@ assert(!work.setup.includes('private/github_token'))
 execFileSync('sh',['-n'],{input:work.setup})
 console.log('PASS combined connector configuration, token isolation and setup')
 
-const manifest=JSON.parse(readFileSync(new URL('../assets/slack-manifest.json',import.meta.url),'utf8'))
+const manifest=JSON.parse(readFileSync(new URL('../public/assets/slack-manifest.json',import.meta.url),'utf8'))
 assert.deepEqual(JSON.parse(JSON.stringify(composeProfile.slackManifest)),manifest)
 for (const id of ['slack','google','discord']) {
   assert(docs.includes('id="'+id+'"')&&docs.includes('id="'+id+'-options"'))

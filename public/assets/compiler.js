@@ -86,6 +86,7 @@ function makeSetup(profiles, config) {
       redirect_urls:[origin+'/oauth/slack/callback']}},null,2)+'\n'
   }
   const setup = [
+    '# Backend https://github.com/Waddleby/backend/tree/'+profiles.commit,
     '# Run in a matching backend source folder with compose.waddleby.yaml',
     'set -eu',
     'waddleby_compose() { docker compose -f compose.waddleby.yaml "$@"; }',

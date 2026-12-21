@@ -1,0 +1,15 @@
+{
+  "commit": "f5070f003d5d507cc5a2900033fefd0098922f93",
+  "hashes": {
+    "public/assets/slack-manifest.json": "0c3e9af8bb3d1fea7301ae0cba8d8c37641b010cec16d24eda0187b8b23b1c0b",
+    "public/assets/compose-profile.js": "c05bd2381f2ed6c54f32cb24798cebb9e62d57a4e6d72b9f684e80a74506a258",
+    "src/content/docs/docs/helm.md": "fd86a82e52a8cba8dfd1bdce5e59e251149a21ea1a9f6d5761cf917d07c69ce6",
+    "src/content/docs/docs/metrics.md": "78af9996486676f245e06cc0808abdae1348c994976f6d95575ce9a4e2f99405",
+    "src/content/docs/docs/content.md": "e0d135cdf462f1fa1ea924829c21aa5c4a5901fd23592eaac6c27f11722864a2",
+    "src/content/docs/docs/meet-events.md": "ca735fb8b9b07415b1ce28b464932439b521245181948edc4281d7ec369a244f",
+    "public/assets/values.yaml": "1af15c6b28958d4ccbc134c32dc80e6cf9cc341ddbb1d2e0bf72898e9f9c4305",
+    "src/content/docs/docs/helm-values.md": "340c755f15fe253f7653dbc4e6414782b18025ac42cc76e472c229071c02347c",
+    "src/content/docs/docs/environment.md": "4abebb1721dcc9a8859e600546ea7369e0d63992d1b7549a8379b29bd2dbe4fb",
+    "src/content/docs/docs/api.md": "7f17b6045d5f95d295a4e5dfc153a7cc7a2c87baaedbaee109a0276cb86afa6f"
+  }
+}
