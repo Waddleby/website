@@ -20,7 +20,7 @@ If you used the [generator](/configure/), select the apps there instead. Your do
 
 ### Enable Discord on your server
 
-In the [generator](/configure/), select **Tools → Discord**. The ZIP enables Discord in the chat service and adds a private volume. It contains no Discord credentials. You don’t need an application ID, bot token or OAuth callback. For a source installation, include `discord` in the [app list](#manual-installations).
+In the [generator](/configure/), select **Tools → Discord**. The ZIP enables Discord in the gateway and adds a private volume. It contains no Discord credentials. You don’t need an application ID, bot token or OAuth callback. For a source installation, include `discord` in the [app list](#manual-installations).
 
 ### Manage a profile
 

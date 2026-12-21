@@ -58,11 +58,11 @@ const connectionOptions = (() => {
       )
       const flag = flags.join('\n      ')
       template = template
-        .replace(/(\n  chat:\n(?:    [^\n]*\n)*?    environment:\n)/,'$1      '+flag+'\n')
-        .replace(/(\n  chat:\n(?:    [^\n]*\n)*?    volumes:\n)/,'$1      - accounts_'+id+':/var/lib/waddleby/settings/'+id+'\n')
+        .replace(/(\n  gateway:\n(?:    [^\n]*\n)*?    environment:\n)/,'$1      '+flag+'\n')
+        .replace(/(\n  gateway:\n(?:    [^\n]*\n)*?    volumes:\n)/,'$1      - accounts_'+id+':/var/lib/waddleby/settings/'+id+'\n')
         .replace('\nvolumes:\n','\nvolumes:\n  accounts_'+id+': {}\n')
       if (google) template = template
-        .replace('      - source: bus_api\n','      - source: google_oauth\n      - source: bus_api\n')
+        .replace('      - source: bus_gateway\n','      - source: google_oauth\n      - source: bus_gateway\n')
         .replace('\nsecrets:\n','\nsecrets:\n  google_oauth: {file: ./private/google_oauth.json}\n')
     }
     return template

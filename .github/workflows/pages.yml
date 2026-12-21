@@ -6,6 +6,8 @@ on:
     types: [checks_requested]
   push:
     branches: [main]
+  schedule:
+    - cron: '23 */6 * * *'
   workflow_dispatch:
 
 permissions:
@@ -31,12 +33,30 @@ jobs:
         with:
           node-version: 26.15.0
           cache: npm
-      - run: npm ci --ignore-scripts --no-fund --no-audit
-      - run: npm run check
-      - run: npm run build
+      - name: Resolve the published backend version
+        id: release
+        if: github.repository == 'Waddleby/website' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node tools/release.mjs
+      - name: Build and verify the generator and guides
+        if: steps.release.outputs.skip != 'true'
+        env:
+          RELEASE_TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          npm ci --ignore-scripts --no-fund --no-audit
+          if [[ -n "$RELEASE_TAG" ]]; then
+            repo="$RUNNER_TEMP/backend.git"
+            git init --bare "$repo"
+            git -C "$repo" fetch --depth=1 --no-tags https://github.com/Waddleby/backend.git "refs/tags/$RELEASE_TAG:refs/tags/$RELEASE_TAG"
+            npm run sync -- "$repo" "refs/tags/$RELEASE_TAG"
+          fi
+          npm run check
+          npm run build
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         id: upload
         if: >-
+          steps.release.outputs.skip != 'true' &&
           github.repository == 'Waddleby/website' && github.ref == 'refs/heads/main' &&
           github.event_name != 'pull_request' && github.event.repository.has_pages &&
           github.event.repository.private == false && vars.WADDLEBY_PAGES_ENABLED == 'true'

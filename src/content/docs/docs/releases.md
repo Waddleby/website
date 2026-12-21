@@ -6,7 +6,7 @@ Download [Waddleby v0.1.0-beta.1](https://github.com/Waddleby/backend/releases/t
 
 ## Verify the downloads
 
-Use the GitHub CLI, Docker Compose v2.24.4 or newer, Python 3 and a SHA-256 checker. Choose a published tag, including the leading `v`. The commands below select the first public beta. Use a fresh directory for each download.
+Use the GitHub CLI, Docker Compose v2.24.4 or newer, Python 3 and a SHA-256 checker. Choose a published tag, including the leading `v`. The commands below select this release. Use a fresh directory for each download.
 
 ```sh
 set -eu
@@ -50,7 +50,7 @@ Alternatively, fetch that chart with `helm pull oci://ghcr.io/waddleby/charts/wa
 
 ## Upgrade and rollback
 
-1. Read the release notes and [migration requirements](https://github.com/Waddleby/backend/blob/22463035d15adc5e48edadde5dc8c81a91a3fbe9/deploy/README.md). Download and verify the next version in a separate directory. Keep the previous archives, configuration and image digests. Schedule downtime.
+1. Read the release notes and [migration requirements](https://github.com/Waddleby/backend/blob/d81b2c9fddca2cfd247fd99fc48b3b5032b50eaa/deploy/README.md). Download and verify the next version in a separate directory. Keep the previous archives, configuration and image digests. Schedule downtime.
 2. Stop writers. For Compose, use the [paired backup procedure](/docs/content/#paired-backup) and leave writers stopped by omitting its final restart. Preserve PostgreSQL, content, broker state, credentials, custom skills, provider registration and settings volumes together. Rehearse restoration in isolation.
 3. For Compose, keep the same project name and storage. Transfer your protected `private/`, `.env`, local skills and any required overrides into the new directory with their original permissions. Review relative paths and make sure overrides do not replace the pinned images. Run `python3 deploy/prepare.py`, `docker compose config --images`, `docker compose pull` and `docker compose up -d --no-build --wait`. Do not run two versions against the same workspace.
 4. For Kubernetes, use [maintenance mode](/docs/helm/#maintenance-and-recovery) on the installed chart before backup. Upgrade using the verified new archive, the same release name and namespace, reviewed values and `--wait --wait-for-jobs`.

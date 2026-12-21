@@ -11,7 +11,6 @@ These are the base Compose and Caddy settings before the [generator](/configure/
 | `WADDLEBY_DAILY_AI_RUNS` | `${WADDLEBY_DAILY_AI_RUNS:-8}` |
 | `WADDLEBY_DAILY_CONNECTOR_RUNS` | `${WADDLEBY_DAILY_CONNECTOR_RUNS:--1}` |
 | `WADDLEBY_DAILY_UPDATES` | `${WADDLEBY_DAILY_UPDATES:-3}` |
-| `WADDLEBY_MCP_SERVERS` | `${WADDLEBY_MCP_SERVERS:-[]}` |
 | `WADDLEBY_NATS_URL` | `nats://nats:4222` |
 | `WADDLEBY_QUIET_HOURS` | `${WADDLEBY_QUIET_HOURS:-22:00-07:00}` |
 | `WADDLEBY_TIMEZONE` | `${WADDLEBY_TIMEZONE:-Europe/Zurich}` |
@@ -53,6 +52,14 @@ These are the base Compose and Caddy settings before the [generator](/configure/
 | --- | --- |
 | `WADDLEBY_CADDY_TLS` | `${WADDLEBY_CADDY_TLS:-}` |
 | `WADDLEBY_HOST` | `${WADDLEBY_HOST:?Set the HTTPS hostname}` |
+
+## gateway
+
+| Setting | Compose expression |
+| --- | --- |
+| `WADDLEBY_MCP_SERVERS` | `${WADDLEBY_MCP_SERVERS:-[]}` |
+| `WADDLEBY_NATS_URL` | `nats://nats:4222` |
+| `WADDLEBY_TIMEZONE` | `${WADDLEBY_TIMEZONE:-Europe/Zurich}` |
 
 ## worker
 

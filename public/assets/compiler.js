@@ -76,7 +76,7 @@ function makeSetup(profiles, config) {
   }
   if (secrets.length) {
     compose = compose.replace('\nsecrets:\n','\nsecrets:\n'+secrets.map(s=>'  '+s+': {file: ./private/'+s+'}\n').join(''))
-      .replace('      - source: bus_api\n',secrets.map(s=>'      - source: '+s+'\n').join('')+'      - source: bus_api\n')
+      .replace('      - source: bus_gateway\n',secrets.map(s=>'      - source: '+s+'\n').join('')+'      - source: bus_gateway\n')
   }
   let slack
   if (ids.includes('slack')) {
@@ -86,10 +86,14 @@ function makeSetup(profiles, config) {
       redirect_urls:[origin+'/oauth/slack/callback']}},null,2)+'\n'
   }
   const setup = [
-    '# Backend https://github.com/Waddleby/backend/tree/'+profiles.commit,
+    '# Backend '+(profiles.tag ? profiles.tag+' ' : '')+'https://github.com/Waddleby/backend/tree/'+profiles.commit,
+    '# In a fresh backend clone, run git checkout --detach '+profiles.commit,
     '# Run in a matching backend source folder with compose.waddleby.yaml',
     'set -eu',
     'waddleby_compose() { docker compose -f compose.waddleby.yaml "$@"; }',
+    'if [ -e .git ] && [ "$(git rev-parse HEAD)" != "'+profiles.commit+'" ]; then',
+    '  echo "This bundle needs backend '+profiles.commit+'. See the source link above." >&2; exit 1',
+    'fi',
     'python3 deploy/prepare.py',
     ...connectionOptions.setupNotes(feeds),
     ...(slack ? ['# Import slack-manifest.json at https://api.slack.com/apps before running setup.',
@@ -110,7 +114,7 @@ function makeSetup(profiles, config) {
     '(waddleby_compose exec -T agent codex login status || waddleby_compose exec agent codex login --device-auth) &&',
     '# Check one live reply using your account',
     'waddleby_compose run --rm -T --no-deps worker verify-agent &&',
-    'waddleby_compose up -d --wait chat worker caddy'+(scorer?' triage':'')+' &&',
+    'waddleby_compose up -d --wait chat worker gateway caddy'+(scorer?' triage':'')+' &&',
     'waddleby_compose ps',
     ...connectionOptions.health(config,'waddleby_compose')
   ]

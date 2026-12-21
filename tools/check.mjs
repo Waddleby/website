@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict'
 import backend from '../backend.lock.json' with {type:'json'}
 import {execFileSync} from 'node:child_process'
-import {readFileSync} from 'node:fs'
+import {mkdirSync,mkdtempSync,readFileSync,rmSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
 import {runInNewContext} from 'node:vm'
 
 const script = ['compose-profile','models','connections','compiler','bundle'].map(path =>
@@ -9,6 +11,7 @@ const script = ['compose-profile','models','connections','compiler','bundle'].ma
 const {composeProfile,makeSetup,setupBundle} = runInNewContext(
   script+'\n;({composeProfile,makeSetup,setupBundle})',{Blob,TextEncoder,URL})
 assert.equal(composeProfile.commit,backend.commit)
+assert.equal(composeProfile.tag,backend.tag)
 const defaults = {host:'pip.example.com',port:443,zone:'Europe/Zurich',quiet:'22:00-07:00',daily:8,total:4,reserved:1,
   fast:'',deep:'',servers:[],connectors:[]}
 const server = {name:'library',url:'https://example.org/mcp',tools:['search','read_item'],bearer:true}
@@ -16,6 +19,21 @@ const sample = {host:'pip.test',internalTLS:true,port:18387,zone:'America/New_Yo
   investigations:'history',fast:'model-fast',deep:'model-deep',servers:[server,{...server,name:'help',bearer:false}],
   connectors:[{name:'Steam',publicID:'123',wake:'Game invite'}]}
 assert.throws(()=>makeSetup(composeProfile,{...defaults,investigations:'all'}),/related records/)
+// Exercise only the version guard. Never run setup or contact a model.
+const checkout=mkdtempSync(join(tmpdir(),'waddleby-guard-'))
+try {
+  mkdirSync(join(checkout,'.git'))
+  const guard = makeSetup(composeProfile,defaults).setup.split('python3 deploy/prepare.py')[0]
+  assert(guard.includes('git rev-parse HEAD'))
+  const checkRevision = value => execFileSync('sh',['-s'],{
+    input:'git() { echo "$TEST_HEAD"; }\n'+guard,
+    cwd:checkout,env:{TEST_HEAD:value},stdio:'pipe'
+  })
+  checkRevision(backend.commit)
+  assert.throws(()=>checkRevision('unrelated'),/This bundle needs backend/)
+} finally {
+  rmSync(checkout,{recursive:true,force:true})
+}
 for (const patterns of ['adaptive','observe','off']) {
   assert(makeSetup(composeProfile,{...defaults,patterns}).compose.includes('WADDLEBY_WAKE_PATTERNS: '+patterns))
 }
@@ -23,9 +41,11 @@ assert.throws(()=>makeSetup(composeProfile,{...defaults,patterns:'unknown'}),/fa
 for (const options of [defaults,sample,{...defaults,investigations:'off'}]) {
   const output=makeSetup(composeProfile,options)
   const parsed=JSON.parse(execFileSync('docker',['compose','--env-file','/dev/null','--profile','maintenance','-f','-','config','--format','json'],{input:output.compose}))
-  const {chat,worker,agent,nats,postgres}=parsed.services
+  const {chat,gateway,worker,agent,nats,postgres}=parsed.services
   const {caddy,archive,dump}=parsed.services
   assert(output.setup.includes('/backend/tree/'+backend.commit))
+  assert(output.setup.includes('git checkout --detach '+backend.commit))
+  if(backend.tag) assert(output.setup.includes('# Backend '+backend.tag+' '))
   assert(archive.volumes.some(v=>v.source==='content' && v.target==='/content'))
   assert(dump.secrets.some(key=>key.source==='dump_db'))
   assert(agent.volumes.some(v=>v.read_only && v.target===agent.environment.WADDLEBY_SKILLS_DIR))
@@ -57,9 +77,13 @@ for (const options of [defaults,sample,{...defaults,investigations:'off'}]) {
   assert.equal(worker.environment.WADDLEBY_INVESTIGATION_MODE,options.investigations??'sources')
   assert.equal(worker.environment.WADDLEBY_FAST_MODEL,options.fast)
   assert.equal(worker.environment.WADDLEBY_DEEP_MODEL,options.deep)
-  assert.deepEqual(JSON.parse(chat.environment.WADDLEBY_MCP_SERVERS),options.servers)
-  assert.equal(chat.secrets.some(s=>s.source==='mcp_library'),options===sample)
-  assert(!chat.secrets.some(s=>s.source==='mcp_help'))
+  assert(!gateway.ports && !gateway.networks.db)
+  assert.equal(gateway.environment.WADDLEBY_TIMEZONE,options.zone)
+  assert(!chat.secrets.some(s=>s.source.startsWith('mcp_')||s.source==='bus_gateway'))
+  assert(!gateway.secrets.some(s=>['chat_db','chat_token','bus_api','apns_key'].includes(s.source)))
+  assert.deepEqual(JSON.parse(gateway.environment.WADDLEBY_MCP_SERVERS),options.servers)
+  assert.equal(gateway.secrets.some(s=>s.source==='mcp_library'),options===sample)
+  assert(!gateway.secrets.some(s=>s.source==='mcp_help'))
   assert(!nats.ports && !postgres.ports)
   assert.doesNotMatch(output.compose+output.setup,/discord/i)
   assert.deepEqual(JSON.parse(output.plan).connectors,options.connectors)
@@ -87,7 +111,7 @@ for(const config of [{voice:true},{voice:true,ha,push},{ha:{...allHome,priority:
   const {services}=JSON.parse(execFileSync('docker',['compose','--env-file','/dev/null','-f','-','config','--format','json'],{input:compose}))
   assert.equal(services.chat.environment.WADDLEBY_NATS_URL,'nats://nats:4222')
   assert.equal(!!services.agent,true)
-  assert.equal(services.chat.environment.WADDLEBY_CONNECTIONS_HOMEASSISTANT==='true',!!config.ha)
+  assert.equal(services.gateway.environment.WADDLEBY_CONNECTIONS_HOMEASSISTANT==='true',!!config.ha)
   assert.equal(setup.includes('verify-agent'),true)
   assert(!services.homeassistant)
   assert.equal(services.chat.environment.WADDLEBY_LIVE_VOICE,config.voice?'true':undefined)
@@ -97,7 +121,7 @@ for(const config of [{voice:true},{voice:true,ha,push},{ha:{...allHome,priority:
   assert.equal(services.chat.environment.WADDLEBY_APNS_TOPIC,config.push?.topic)
   assert.equal(services.chat.secrets.some(s=>s.source==='apns_key'),!!config.push)
   if(config.ha){
-    assert(services.chat.volumes.some(v=>v.target==='/var/lib/waddleby/settings/homeassistant'))
+    assert(services.gateway.volumes.some(v=>v.target==='/var/lib/waddleby/settings/homeassistant'))
     assert(!(compose+setup).includes(allHome.token))
   }
   execFileSync('sh',['-n'],{input:setup})
@@ -111,7 +135,9 @@ const docs=readFileSync(new URL('../src/pages/configure.astro',import.meta.url),
 const landing=readFileSync(new URL('../src/pages/index.astro',import.meta.url),'utf8')
 const releaseGuide=readFileSync(new URL('../src/content/docs/docs/releases.md',import.meta.url),'utf8')
 const tag=releaseGuide.match(/^tag=(v[0-9a-z.-]+)$/m)?.[1]
-assert(tag && landing.includes('https://github.com/Waddleby/backend/releases/tag/'+tag+'"'), 'Match the homepage release to the verified install instructions')
+assert.equal(tag, backend.download)
+if(backend.tag) assert.equal(tag, backend.tag)
+assert(releaseGuide.includes('https://github.com/Waddleby/backend/releases/tag/'+tag+')'))
 assert.match(landing, /class="btn primary" href="\/docs\/releases\/"/)
 assert.doesNotMatch(landing+docs,/without signing in|AI replies enabled|name="mode"|follow the four steps/i)
 assert.equal((docs.match(/<section class="step"/g)||[]).length,5)
@@ -124,9 +150,10 @@ const work=makeSetup(composeProfile,{...defaults,feeds,ha:allHome,push})
 const composed=JSON.parse(execFileSync('docker',['compose','--env-file','/dev/null','-f','-','config','--format','json'],{input:work.compose}))
 for(const f of feeds){
   assert(!composed.services[f.id])
-  assert(composed.services.chat.volumes.some(v=>v.target==='/var/lib/waddleby/settings/'+f.id))
+  assert(composed.services.gateway.volumes.some(v=>v.target==='/var/lib/waddleby/settings/'+f.id))
 }
-assert(composed.services.chat.secrets.some(s=>s.source==='google_oauth'))
+assert(composed.services.gateway.secrets.some(s=>s.source==='google_oauth'))
+assert(!composed.services.chat.secrets.some(s=>s.source==='google_oauth'))
 assert(!composed.services.agent.secrets.some(s=>s.source==='google_oauth'||s.source.startsWith('mcp_')))
 assert(!work.setup.includes('private/github_token'))
 execFileSync('sh',['-n'],{input:work.setup})
@@ -140,8 +167,8 @@ for (const id of ['slack','google','discord']) {
 }
 const discord=makeSetup(composeProfile,{...defaults,feeds:[{id:'discord',token:'ignored-credential'}]})
 const discordConfig=JSON.parse(execFileSync('docker',['compose','--env-file','/dev/null','-f','-','config','--format','json'],{input:discord.compose}))
-assert.equal(discordConfig.services.chat.environment.WADDLEBY_CONNECTIONS_DISCORD,'true')
-assert.equal(discordConfig.services.chat.volumes.filter(v=>v.type==='volume' && v.source==='accounts_discord' && v.target==='/var/lib/waddleby/settings/discord').length,1)
+assert.equal(discordConfig.services.gateway.environment.WADDLEBY_CONNECTIONS_DISCORD,'true')
+assert.equal(discordConfig.services.gateway.volumes.filter(v=>v.type==='volume' && v.source==='accounts_discord' && v.target==='/var/lib/waddleby/settings/discord').length,1)
 assert(discordConfig.volumes.accounts_discord)
 assert(!discordConfig.services.discord && !discord.slack)
 assert.doesNotMatch(discord.compose+discord.setup,/ignored-credential|WADDLEBY_DISCORD_|oauth\/discord/)
@@ -156,16 +183,16 @@ for(const profile of [defaults, {...sample,ha,push,voice:true}]){
     WADDLEBY_SLACK_CLIENT_SECRET:'synthetic-secret',WADDLEBY_SLACK_APP_TOKEN:'xapp-synthetic'}
   const {services}=JSON.parse(execFileSync('docker',['compose','--env-file','/dev/null','-f','-','config','--format','json'],{env,input:output.compose}))
   const origin=services.chat.environment.WADDLEBY_WEB_ORIGIN
-  assert.equal(services.chat.environment.WADDLEBY_SLACK_CLIENT_ID,env.WADDLEBY_SLACK_CLIENT_ID)
-  assert.equal(services.chat.environment.WADDLEBY_SLACK_CLIENT_SECRET,env.WADDLEBY_SLACK_CLIENT_SECRET)
-  assert.equal(services.chat.environment.WADDLEBY_SLACK_APP_TOKEN,env.WADDLEBY_SLACK_APP_TOKEN)
+  assert.equal(services.gateway.environment.WADDLEBY_SLACK_CLIENT_ID,env.WADDLEBY_SLACK_CLIENT_ID)
+  assert.equal(services.gateway.environment.WADDLEBY_SLACK_CLIENT_SECRET,env.WADDLEBY_SLACK_CLIENT_SECRET)
+  assert.equal(services.gateway.environment.WADDLEBY_SLACK_APP_TOKEN,env.WADDLEBY_SLACK_APP_TOKEN)
   for(const [name,svc] of Object.entries(services)){
-    if(name==='chat')continue
+    if(name==='gateway')continue
     assert(!JSON.stringify(svc).match(/WADDLEBY_(?:SLACK|GOOGLE)_|WADDLEBY_CONNECTIONS_DISCORD|accounts_(google|slack|discord)|google_oauth/),name)
   }
   for(const id of ['google','slack']){
-    assert.equal(services.chat.environment['WADDLEBY_'+id.toUpperCase()+'_REDIRECT_URI'],origin+'/oauth/'+id+'/callback')
-    assert(services.chat.volumes.some(v=>v.target==='/var/lib/waddleby/settings/'+id))
+    assert.equal(services.gateway.environment['WADDLEBY_'+id.toUpperCase()+'_REDIRECT_URI'],origin+'/oauth/'+id+'/callback')
+    assert(services.gateway.volumes.some(v=>v.target==='/var/lib/waddleby/settings/'+id))
   }
   assert.deepEqual(JSON.parse(output.slack),{...manifest,oauth_config:{...manifest.oauth_config,redirect_urls:[origin+'/oauth/slack/callback']}})
   assert(!(output.compose+output.slack+output.setup).includes('synthetic-secret'))
@@ -174,7 +201,7 @@ for(const profile of [defaults, {...sample,ha,push,voice:true}]){
   assert.equal(execFileSync('python3',['-c','import sys,io,zipfile;sys.stdout.buffer.write(zipfile.ZipFile(io.BytesIO(sys.stdin.buffer.read())).read("slack-manifest.json"))'],{input:Buffer.from(await zip.arrayBuffer())}).toString(),output.slack)
   execFileSync('sh',['-n'],{input:output.setup})
 }
-console.log('PASS Caddy, Slack manifest ZIP, Google callbacks and chat-only credentials')
+console.log('PASS Caddy, Slack manifest ZIP, Google callbacks and gateway-only connector credentials')
 
 // Exercise the exact model preferences in the same YAML that the owner downloads.
 function compileAgent(changes) {
@@ -203,7 +230,7 @@ assert.equal(hosted.worker.environment.WADDLEBY_TRIAGE_MODE,'shadow')
 assert(hosted.setup.includes('WADDLEBY_DECISIONS_API_KEY'))
 assert(Object.hasOwn(hosted.triage.environment,'WADDLEBY_DECISIONS_API_KEY'))
 assert(!Object.hasOwn(hosted.agent.environment,'WADDLEBY_DECISIONS_API_KEY'))
-assert(hosted.setup.includes('chat worker caddy triage'))
+assert(hosted.setup.includes('chat worker gateway caddy triage'))
 const device={kind:'model',mode:'filter',model:'example:7b',temperature:0.2,endpoint:'http://inference:8900/v1/chat/completions'}
 const local=compileAgent({screening:device})
 assert.equal(local.worker.environment.WADDLEBY_TRIAGE_SELF_HOSTED,'true')

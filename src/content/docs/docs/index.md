@@ -4,7 +4,7 @@ title: "Quickstart"
 
 Run Pip on your own server and open your first chat in a browser. The web client is included. You can add [private Apple clients](/docs/apps/) later if you have access.
 
-**[Install the prebuilt beta](/docs/releases/)** on Linux AMD64 or ARM64. Download and verify the bundle, then run the installer in the extracted folder. You don’t need a source checkout or a Go compiler.
+**[Install the prebuilt release](/docs/releases/)** on Linux AMD64 or ARM64. Download and verify the bundle, then run the installer in the extracted folder. You don’t need a source checkout or a Go compiler.
 
 [See how the server works](/docs/architecture/) · [Deploy on Kubernetes](/docs/releases/#kubernetes) · [Upgrade an existing server](/docs/operations/)
 
@@ -59,7 +59,7 @@ Check that `curl -i https://pip.example.com/readyz` returns HTTP 204, then go to
 
 ## Use the configuration generator instead
 
-The generator requires a source checkout. Keep its ZIP separate from the prebuilt release archive. Enter your DNS hostname and choose a certificate option. Follow the five steps, or choose **Use defaults** to review the remaining defaults. Select **Download setup bundle**. Extract the ZIP in your backend folder next to the Dockerfile. Keep `deploy/Caddyfile` in its subdirectory. If you customized that file, compare it before replacing it.
+The generator follows published backend releases. While the first beta is the only release, it uses newer source that runs the gateway separately. Each ZIP keeps its original version. Use the checkout command at the top of `setup.sh` in a fresh backend clone before running setup. Keep its ZIP separate from the prebuilt release archive. Enter your DNS hostname and choose a certificate option. Follow the five steps, or choose **Use defaults** to review the remaining defaults. Select **Download setup bundle**. Extract the ZIP in your backend folder next to the Dockerfile. Keep `deploy/Caddyfile` in its subdirectory. If you customized that file, compare it before replacing it.
 
 [Open configuration generator](/configure/)
 

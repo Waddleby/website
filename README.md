@@ -19,7 +19,15 @@ Use `npm run dev` for local authoring. To check the static output, run `docker c
 - `npm run check` exercises setup combinations, credentials isolation, Compose parsing, shell syntax and ZIP contents. It never starts the assistant. The downloaded setup script signs in to Codex and checks a live reply when the owner runs it.
 - The build checks generated HTML, local links, headings, canonical URLs, bookmarks, search output and the exported file hashes.
 
-## Update the backend reference
+## Follow backend releases
+
+The Pages workflow checks [backend releases](https://github.com/Waddleby/backend/releases) on main pushes, manual main builds and every six hours. It uses GitHub’s latest stable release. Until the first stable version it follows the newest published preview. The first beta shipped before the gateway split, so the generator uses the checked-in source revision while that beta is the only release.
+
+A scheduled run compares the website revision and immutable tag with [the deployed versions](https://waddleby.app/versions.json). Unchanged runs skip installation and publishing. A new release refreshes the source profiles, install guide, download links and architecture assets in the build workspace. The generator stamps each bundle with its exact source commit. Lookup, export or validation failures stop publication and leave the previous deployment in place. Re-run the Website workflow on main to retry.
+
+Pull requests and merge groups test the checked-in snapshot without a release lookup. To reproduce a release build, fetch the published tag in a trusted backend checkout, run `npm run sync -- ../backend "refs/tags/$tag"` and run the checks above.
+
+## Update the checked-in backend snapshot
 
 Use a trusted checkout of [Waddleby/backend](https://github.com/Waddleby/backend). Select a reviewed revision and keep that revision accessible to readers.
 
@@ -33,7 +41,7 @@ Review and commit the changed exports with `backend.lock.json`. The sync command
 
 ## Publish to waddleby.app
 
-The Pages workflow builds pull requests and main. Only the deploy job can publish. Keep `WADDLEBY_PAGES_ENABLED` unset until launch.
+Only the Pages deploy job can publish. Keep `WADDLEBY_PAGES_ENABLED` unset until launch.
 
 1. Verify ownership of `waddleby.app` for the Waddleby organization. Enable GitHub Actions as the Pages source for this repository and restrict the `github-pages` environment to `main`.
 2. Set the custom domain to `waddleby.app` in Pages settings before pointing DNS at GitHub. Follow the [apex domain instructions](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site). The site is built for the domain root. A project path such as `/website/` is unsupported.
