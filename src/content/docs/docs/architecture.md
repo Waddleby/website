@@ -31,6 +31,6 @@ With a separate gateway, you can still open chat history while the gateway is of
 
 ## Choose a deployment
 
-Use [Docker Compose](/docs/) on a single host or the [Helm chart](/docs/helm/) in a dedicated namespace. For the new four-service layout, follow the [upgrade instructions](/docs/readiness/#upgrading-from-a-combined-api-and-gateway). The optional scoring service and HTTPS proxy depend on your installation choices.
+Use [Docker Compose](/docs/) on a single host or the [Helm chart](/docs/helm/) in a dedicated namespace. For the new four-service layout, follow the [upgrade instructions](/docs/gateway-migration/#upgrading-from-a-combined-api-and-gateway). The optional scoring service and HTTPS proxy depend on your installation choices.
 
 For implementation details, see the [backend package map](https://github.com/Waddleby/backend#backend-layout) and [owner API](/docs/api/).

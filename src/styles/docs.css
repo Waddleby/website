@@ -18,3 +18,16 @@ h1, .sl-markdown-content :is(h2,h3) {font-family: Brico, var(--sl-font); letter-
 .sl-markdown-content > p:first-of-type {font-size:1.12rem;line-height:1.65}
 .sidebar-content a {border-radius:.55rem}
 .sl-markdown-content table {font-size:.95rem}
+
+/* Starlight offsets the sidebar, contents and heading links by the full header. */
+@media screen {
+  :root {
+    --toolbar-height: 3.5rem;
+    --tabs-height: 2.75rem;
+    --sl-nav-height: calc(var(--toolbar-height) + var(--tabs-height));
+  }
+  @media (min-width: 50rem) {
+    :root {--toolbar-height: 4rem}
+  }
+  .sl-menu-button {top: calc((var(--toolbar-height) - var(--sl-menu-button-size)) / 2)}
+}

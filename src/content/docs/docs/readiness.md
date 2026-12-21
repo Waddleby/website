@@ -1,5 +1,5 @@
 ---
-title: "Installation and operating checks"
+title: Compose installation checks
 ---
 
 Use a dedicated directory and a unique Compose project per workspace. The default HTTP port binds to loopback. Use a private network and the [HTTPS setup](/docs/server/#https-with-caddy) for another device. Run the commands below on the Docker host.
@@ -7,15 +7,6 @@ Use a dedicated directory and a unique Compose project per workspace. The defaul
 ## Identify your installation
 
 For the generator, run `export COMPOSE_FILE=compose.waddleby.yaml` in each shell. For manual installations, keep the Compose files from your original `.env`. Run `docker compose config --services`. If the list includes `gateway`, follow the separate gateway instructions. Otherwise `chat` handles connectors, including on `v0.1.0-beta.1`.
-
-## Upgrading from a combined API and gateway
-
-Use this procedure only when moving to a version with a separate gateway. For a routine upgrade, follow [Backups & upgrades](/docs/operations/). The separate gateway requires a newer build than v0.1.0-beta.1. For Kubernetes follow the [chart upgrade guide](/docs/helm/). For Compose, keep the same project, private directory, volumes and app selection.
-
-1. Let in-flight actions finish. Stop application writers using the old Compose files during the [paired backup](/docs/content/#paired-backup). Skip its final restart. Preserve `web_access`, `web_mcp` and all account volumes.
-2. Install the matching source or release files. Regenerate any downloaded Compose configuration. Run `python3 deploy/prepare.py` without `--apps` to retain selections, add `bus_gateway` and refresh the broker permissions. In custom overlays move connector variables, secrets and account mounts to `gateway`. Keep push, voice and device credentials on `chat`.
-3. Run `docker compose config --quiet`, then `docker compose up -d --wait --force-recreate nats` and `docker compose up -d --wait` (add `--build` for source). Keep the old combined service stopped throughout.
-4. Check `docker compose ps` and open Settings → Connectors. The API health check alone cannot tell you whether the gateway restored its journal. Verify any unconfirmed actions with the provider before retrying. Callback addresses and paired devices stay the same.
 
 ## First start
 
@@ -46,21 +37,3 @@ Run `python3 deploy/install.py --check` after preparation to validate the Compos
 | Browser cannot connect | Request `/readyz` at your configured origin. Expect HTTP 204. Check the proxy and certificate if the container is healthy. |
 | One-time password expired | Restart chat only on an unclaimed installation, then read `docker compose logs --since 2m chat` privately. A restart invalidates existing web sessions. |
 | Connector missing | Check the app selection, file permissions and OAuth callback. Confirm the intended account and scheduled read permissions in Settings. |
-
-## Usage and privacy
-
-Review Activity after enabling an account. Start with only the reads you need. Restrict sending and other external changes to reviewed actions. Pause background processing before disconnecting a provider during maintenance.
-
-- `WADDLEBY_DAILY_AI_RUNS` defaults to 8 scheduled AI attempts per local day. Zero pauses scheduled inference. Simple reminders can still run.
-- `WADDLEBY_DAILY_UPDATES` defaults to 3 discretionary immediate notifications. This controls interruptions, not inference costs.
-- `WADDLEBY_DAILY_CONNECTOR_RUNS` accepts 0 to pause automatic connector wakes or -1 for uncapped wakes. Older positive settings behave as unlimited in the runtime. The installer flags those settings so you can choose explicitly.
-- Hosted screening has a separate `WADDLEBY_TRIAGE_MONTHLY_TOKENS` allowance, defaulting to 50000000. Exhaustion skips hosted scoring. Ordinary inference may continue. Local grouping is the default.
-- Voice, direct chats, research, onboarding and background memory work can use other provider allowances. Use provider-side spending controls where available. No single Waddleby setting limits all spending.
-
-Treat chat logs, traces, exported files and backups as private. A running worker clears incomplete upload parts and temporary triage context after 24 hours, webhook receipts after seven days and missed-update and pattern records after 30 days. The content collector expires meeting-history records after 90 days. These are separate from saved chat messages, documents and prior backups. Revoking access stops future use of that grant but does not remove previously saved content.
-
-## Recovery and monitoring
-
-Back up the [database and content together](/docs/content/#paired-backup). Keep a separate encrypted copy of credentials, settings, broker state and provider registration. Verify restoration away from the active stack before any upgrade.
-
-Check `docker compose stats --no-stream` and `docker compose ps -a` under normal load. Watch for rising memory, restarts, queue growth and failed migrations. Keep metrics listeners on the private metrics network. For Kubernetes use the [chart guide](/docs/helm/#usage-settings).

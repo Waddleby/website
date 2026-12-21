@@ -10,4 +10,4 @@ See the agent, actual model, speed, effort and estimated cost in **Usage & Cost 
 
 Scheduled AI work defaults to eight attempts per local day. Connector checks have a separate switch and no daily cap when enabled. Direct chats, onboarding, voice and memory review can use additional provider allowances. The default limit of three proactive updates controls interruptions. It does not cap spending.
 
-Check [operator limits and retention](/docs/readiness/#usage-and-privacy) and [delivery rules](/docs/notifications/#when-updates-arrive).
+Check [operator limits and retention](/docs/limits/#usage-and-privacy) and [delivery rules](/docs/notifications/#when-updates-arrive).

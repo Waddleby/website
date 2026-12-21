@@ -1,38 +1,10 @@
 ---
-title: "Owner files and recovery"
+title: Back up a workspace
 ---
 
-Back up the PostgreSQL database and `content` volume at the same point in time. The database links each version to its files. Losing either half prevents a full restore. Start with [paired backup](#paired-backup) and test the result in [an isolated installation](#restore-rehearsal).
+Back up the PostgreSQL database and `content` volume at the same point in time. The database links each version to its files. Losing either half prevents a full restore. Start with [paired backup](#paired-backup) and test the result in [an isolated installation](/docs/restore/).
 
-The examples use `shasum` to verify the files. For generated installations run `export COMPOSE_FILE=compose.waddleby.yaml` in each shell. Keep the project name and file selection consistent within each installation. For Kubernetes, follow [maintenance and recovery](/docs/helm/#maintenance-and-recovery).
-
-## Layout
-
-Files live under `/var/lib/waddleby/content` inside the chat and worker containers. Each name uses the SHA-256 digest of the exact bytes. Identical content in the same directory shares one file.
-
-| Directory | Authoritative bytes | How to edit |
-| --- | --- | --- |
-| identity | Assistant name and color in Markdown | Edit Assistant or [IDENTITY.md](https://github.com/Waddleby/backend/blob/WADDLEBY_SOURCE_REV/deploy/profiles.md) |
-| memory | One Markdown file per distinct note, including voice, background, standing preferences, examples and suggestions | Memory or [a named Markdown checkout](https://github.com/Waddleby/backend/blob/WADDLEBY_SOURCE_REV/deploy/profiles.md) |
-| skills | Personal guides with their titles in Markdown | Review, edit or pause in Memory |
-| documents | Current and earlier Markdown editions with titles | Open the document, edit or restore a version |
-| attachments | Exact original uploaded bytes | Attach a new version in chat |
-| excerpts and previews | Extracted text and JPEG previews | Generated during upload |
-
-PostgreSQL commits visibility, links, current file keys, versions, document decision annotations, skill activation, clocks, chat, rules, approvals and job state. It stages incomplete uploads. Operational records such as original messages, delayed notifications and submitted input can independently contain the same text. Bundled role instructions and built-in skills ship with the release.
-
-For an offline directory listing use `docker compose run --rm -T --no-deps archive -cf - . | tar -tf -`. Treat the listing as private too. To match names and editions to files, inspect the index locally. For example:
-
-```sh
-docker compose exec -T postgres psql -X -U postgres -d assistant <<'SQL'
-SELECT book, category, revision, content_key FROM assistant.memory_records;
-SELECT title, rev, content_key FROM assistant.personal_skills;
-SELECT title, rev, content_key FROM assistant.chat_documents;
-SELECT name, 'attachments/' || digest || '.bin' FROM assistant.chat_files;
-SQL
-```
-
-Published revisions are immutable. A save writes a temporary file, syncs it and publishes it under its digest before committing the reference. Missing or damaged bytes cause an error. Never overwrite a digest file. Use the editing paths above to preserve review, Undo and cross-device sync. Unreferenced files from rollback or withdrawal are eligible for worker cleanup once the file is five minutes old. Historical document editions and other live references keep their bytes. Forget does not erase independent copies in messages, exports or backups.
+The examples use `shasum` to verify the files. For generated installations run `export COMPOSE_FILE=compose.waddleby.yaml` in each shell. Keep the project name and file selection consistent within each installation. For Kubernetes, follow [maintenance and recovery](/docs/helm-maintenance/#maintenance-and-recovery).
 
 ## Paired backup
 
@@ -61,29 +33,3 @@ fi
 ```
 
 Protect both private archives together. Back up pairing secrets, credentials and operator configuration separately. A snapshot contains plaintext and may include retired files still awaiting cleanup. Use encrypted storage and apply your retention policy.
-
-## Restore rehearsal
-
-Use a separate empty installation with the matching version, fresh volumes and the required local secrets. Keep external connectors and inference stopped. Verify the backup checksums. Bootstrap PostgreSQL and its logins with the migrator. Restore the dump into a new database, switch the databases and restore the matching files before starting writers. Use only your trusted archive. Run this from the isolated installation directory. Choose an unused project name with fresh volumes and replace the example path with the absolute path to your backup.
-
-```sh
-set -eu
-export COMPOSE_PROJECT_NAME=waddleby-restore-test
-snapshot=/absolute/path/to/backup-directory
-for file in workspace.dump content.tar SHA256SUMS; do
-  test -s "$snapshot/$file" || { echo "Missing $snapshot/$file" >&2; exit 1; }
-done
-(cd "$snapshot" && shasum -a 256 -c SHA256SUMS)
-docker compose up -d --wait postgres
-docker compose run --rm -T --no-deps migrate
-docker compose exec -T postgres createdb -U postgres -T template0 restored
-docker compose exec -T postgres pg_restore -U postgres -d restored --no-owner --exit-on-error --single-transaction < "$snapshot/workspace.dump"
-docker compose exec -T postgres psql -X -v ON_ERROR_STOP=1 -U postgres -d postgres <<'SQL'
-ALTER DATABASE assistant RENAME TO bootstrap;
-ALTER DATABASE restored RENAME TO assistant;
-SQL
-docker compose run --rm -T --no-deps archive -xf - < "$snapshot/content.tar"
-docker compose run --rm -T --no-deps migrate
-```
-
-The final migration rechecks every referenced file, even at the current schema version. Stop on error. Confirm owner identity, a scoped note, historical editions and a downloaded file before returning the installation to service.

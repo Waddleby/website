@@ -10,4 +10,4 @@ In the [generator](/configure/), select **Tools → Notion** instead. After star
 
 **Notion** uses Notion Fetch. Create a [Notion webhook subscription](https://developers.notion.com/reference/webhooks) for the same workspace. This needs a Notion connection you can administer, separate from MCP sign-in. Choose page, database, data source or comment changes. After registering the public URL, choose **Get verification token** in Waddleby. Paste it into Notion, verify it there, then save permissions here within ten minutes. Only signed change notices enter the event system. Content reads still require tool access.
 
-Follow [webhook setup](/docs/connectors/#optional-webhooks) to configure and test the callback. Read [how permissions work](/docs/approvals/) before allowing changes.
+Follow [webhook setup](/docs/events/#optional-webhooks) to configure and test the callback. Read [how permissions work](/docs/approvals/) before allowing changes.

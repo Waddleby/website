@@ -1,5 +1,5 @@
 ---
-title: "Waddleby on Kubernetes"
+title: Install with Helm
 ---
 
 Install one workspace per namespace. The chart runs the API, worker, agent, PostgreSQL, NATS and a migration Job. It creates no public endpoint. Plan for downtime during upgrades.
@@ -60,7 +60,7 @@ YAML
 )
 ```
 
-Review [the settings](/docs/helm-values/) and add your storage and network overrides before installing. A moving tag can change when a pod restarts. To stay on the verified digests, omit the `images` block. Keep credentials in the Secret and save the values file for maintenance.
+Review [storage settings](/docs/helm-values/), [network policies](/docs/helm-network/) and [integration secrets and limits](/docs/helm-integrations/) before installing. A moving tag can change when a pod restarts. To stay on the verified digests, omit the `images` block. Keep credentials in the Secret and save the values file for maintenance.
 
 ### Install the chart
 
@@ -75,79 +75,3 @@ kubectl -n waddleby port-forward --address 127.0.0.1 service/wb-pip-api 8080:808
 Open http://127.0.0.1:8080 and replace the temporary password. Use the same loopback address for ChatGPT plan login. The default plan connection covers interactive chats. For background work either authorize `planBackground: true` explicitly or sign Codex in with `kubectl -n waddleby exec -it deployment/wb-pip-agent -- /bin/codex login --device-auth`. The agent keeps credentials on its own claim. Set `provider: codex` for Codex only.
 
 The migration Job uses the backend's advisory lock, validates file references and provisions missing database roles. It retries while PostgreSQL starts. The API and worker can restart during initial provisioning and only report ready after database and broker checks. Inspect the Job and pod events if installation times out. Do not regenerate credentials for an existing database.
-
-## Network boundaries
-
-Check `helm show values "$chart"` for `network.gatewayHTTPS`. When that key is absent, the API handles connector traffic and there is no gateway pod.
-
-Every release starts with ingress and egress denied. Matching policies grant only these paths.
-
-| Source | Destinations |
-| --- | --- |
-| API | PostgreSQL, NATS and DNS. Optional public HTTPS |
-| Separate gateway, when present | NATS and DNS. Optional public HTTPS for connectors |
-| Worker | PostgreSQL, NATS and DNS |
-| Migrator | PostgreSQL and DNS |
-| Agent | NATS, DNS and optional public HTTPS, enabled by default |
-| Hosted triage | NATS, DNS and public HTTPS |
-| PostgreSQL and NATS | No initiated connections |
-
-The DNS rule selects CoreDNS by namespace and pod labels. For node-local caching set `network.dnsCIDR` to the resolver's IPv4 /32. Public HTTPS excludes private, loopback, link-local, shared carrier and other special ranges. Add publicly routed cluster and organization ranges to `network.excludeCIDRs`. Standard policies cannot restrict HTTPS by hostname. For tighter controls, enforce domain restrictions in your CNI or egress gateway. Check how your CNI handles translated addresses and node traffic. Other policies granting access are additive.
-
-Use an existing **private** TLS proxy for LAN or VPN access. Forward the original host and WebSocket upgrades to `wb-pip-api:8080` in the release namespace. Block public sources and the loopback-only `/auth/` callback at the proxy. Enable scraping only for a trusted collector. Example overrides follow.
-
-```yaml
-web:
-  origin: https://assistant.example.org
-  proxyNamespace: private-ingress
-  proxyLabels: {app: private-proxy}
-metrics:
-  enabled: true
-  namespace: monitoring
-  podLabels: {app: vmagent}
-```
-
-Metrics require private IPv4 pod addresses. Use the metrics ports of `wb-pip-api`, `wb-pip-worker`, `wb-pip-agent` and, when present, `wb-pip-gateway` and `wb-pip-triage`. Each uses port 9090 and path `/metrics`. Map them to the job names in the repository's [monitoring guide](/docs/metrics/). Before opening access, check from authorized and unrelated pods that the selected peers can reach only their intended ports. Verify that a pod without matching labels cannot connect to PostgreSQL, NATS, the API or metrics. Repeat after changes to the CNI or namespace policies.
-
-## Optional integrations
-
-- **Combined chart** — enable `network.apiHTTPS` for cloud connectors, public MCP endpoints, voice or push. The API receives the corresponding Secret keys.
-- **Separate gateway chart** — enable `network.gatewayHTTPS` for cloud connectors or public MCP endpoints and `network.apiHTTPS` for voice or push. Connector keys go to the gateway.
-
-Add the keys below to the existing Secret before installation or upgrade.
-
-| Feature | Values | Additional Secret keys |
-| --- | --- | --- |
-| Google | `connectors.googleRedirectURI` | `google_oauth` containing the OAuth client JSON |
-| Meet events | Google plus `connectors.meetTopic` and `connectors.meetSubscription` | `google_pubsub` containing the service account JSON |
-| Slack | `connectors.slackRedirectURI` | `slack_client_id`, `slack_client_secret` and optionally `slack_app_token` |
-| GitHub, Linear and Notion | Corresponding flag under `connectors` | None |
-| Calls | `voice: true` | `live_voice_api_key` |
-| APNs | `push.topic`, `push.team`, `push.keyID`, `push.sandbox` | `apns_key` |
-| Hosted triage | `triage: shadow` or `filter` | `decisions_api_key`, projected only into triage |
-
-Newlines in API key environment variables are significant. Use the exact values. Hosted triage and voice may incur provider charges. Bump `secretRevision` on rotation. Changing a Secret does not reset existing PostgreSQL login passwords. Coordinate those changes with the database administrator and regenerate matching NATS configuration when changing broker credentials.
-
-### Moving an existing release to a separate gateway
-
-During maintenance, stop the previous API and worker and verify your backup. Copy the original credential files into the protected staging directory under `private/` and run the new `deploy/prepare.py` there. Skip the fresh Secret creation command. Update the existing Secret with the new `bus_gateway` and matching `nats.conf`, retaining every other key. Increase `secretRevision` and update the HTTPS settings above. Keep the settings PVC. The API mounts its access directory and the gateway mounts the connector directories. With ReadWriteOnce storage both pods must fit on the same node. Check that NATS restarted and the worker and gateway are ready before resuming use.
-
-## Usage settings
-
-The API and worker use the same local day and limits. Set these in your private values file before installation or upgrade.
-
-| Setting | Default | Scope |
-| --- | --- | --- |
-| `usage.dailyAIRuns` | 8 | Scheduled AI work, from 0 to 1000. Zero pauses scheduled inference. |
-| `usage.dailyUpdates` | 3 | Discretionary immediate notifications, from 0 to 1000. |
-| `usage.connectorChecks` | true | Automatic connector wakes are uncapped when enabled. Set false to pause them. |
-| `usage.triageMonthlyTokens` | 50000000 | Token allowance for hosted screening, from 0 to 1000000000. Zero skips hosted scoring. |
-
-These settings do not cap foreground chat, all model usage or provider charges. Keep `triage: local` and `voice: false` unless you intend to use those services. See [operating checks](/docs/readiness/).
-
-## Maintenance and recovery
-
-1. Use the **currently installed** chart and values with `helm upgrade pip "$chart" -n waddleby -f my-values.yaml --set maintenance=true --wait`. Confirm application pods and any migration jobs have exited. This keeps both data services online.
-2. Back up the database and content at the same point. Include settings, agent registration, broker state and the original credentials in encrypted backups. Verify restoration in an isolated namespace before changing the installation.
-3. Upgrade to the new chart with the new image digests and `--set maintenance=false --wait --wait-for-jobs --timeout 20m`. Check migration completion, readiness, sign-in and access to an existing file. If migration fails, stop application writers and investigate before retrying. Helm rollback does not reverse database migrations.
-4. Helm-created claims carry a keep annotation. After uninstall, reuse the retained claims via each `storage.<name>.existingClaim` and the matching Secret. Deleting the namespace may delete storage. Never point two live releases at the same data.

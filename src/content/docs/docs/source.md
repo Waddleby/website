@@ -18,11 +18,19 @@ For an older ZIP, use the revision printed at the top of its `setup.sh`.
 
 ## Use the configuration generator
 
-Open the [setup generator](/configure/). Enter your DNS hostname and [choose a certificate](/docs/server/#https-with-caddy). Select **Skip to review** to use the remaining defaults or continue through Routine, Models and Tools. Choose **Download setup bundle**. Extract the ZIP beside the Dockerfile. Keep `deploy/Caddyfile` in its subdirectory and compare any custom proxy changes before replacing it.
+Open the [setup generator](/configure/). Enter your DNS hostname and [choose a certificate](/docs/server/#https-with-caddy). Select **Skip to review** to use the remaining defaults or continue through Routine, Models and Tools. Choose **Download setup bundle** before reloading the tab. Extract the ZIP beside the Dockerfile. Keep `deploy/Caddyfile` in its subdirectory and compare any custom proxy changes before replacing it.
+
+### Docker Compose
+
+`compose.waddleby.yaml` builds the app services from your backend source. It includes PostgreSQL, migrations, a database dump and a separate [file archive](/docs/content/#paired-backup), the chat API, connector gateway, NATS, the worker and the Codex agent. It shares the default `assistant` Compose project name. Use a fresh host or review existing volumes before deploying.
+
+### Setup commands
+
+`setup.sh` prepares local files, checks the Compose configuration, builds the services, signs in to Codex and checks the connection. Run it from the backend folder. Keep using `-f compose.waddleby.yaml` for later Compose commands.
 
 ## Start the server
 
-This step is for the generated bundle only. Review the setup script, then run it from the backend folder. Prepare any [Slack credentials](/docs/slack/), [Google OAuth JSON](/docs/google/), [Apple key](/docs/notifications/#set-up-apple-push) or [MCP tokens](/docs/settings-guide/#read-only-tools) on your host first. If you enabled live voice or hosted screening, set the required API keys in your private `.env`.
+For a generated bundle, review the setup script before running it. Prepare any [Slack credentials](/docs/slack/), [Google OAuth JSON](/docs/google/), [Apple key](/docs/push/#set-up-apple-push) or [MCP tokens](/docs/mcp/#read-only-tools) on your host first. If you enabled live voice or hosted screening, set the required API keys in your private `.env`.
 
 ```sh
 sh setup.sh

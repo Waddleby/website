@@ -43,4 +43,5 @@ Open the topic from the reply and check the reminder time and time zone. Relevan
 ## What to try next
 
 - [Find your way around Chat](/docs/first-chat/), [connect an account](/docs/connectors/) or [pair an Apple device](/docs/apps/#connect-to-your-host).
-- For other installations, see [Kubernetes](/docs/helm/) or [build from source with the generator](/docs/source/).
+- [Plan a project](/docs/projects/), [set up routines](/docs/routines/) or [review your day](/docs/for-you/).
+- For other installations, see [Kubernetes](/docs/helm/) or [build from source with the generator](/docs/source/). If setup stalls, try [troubleshooting](/docs/help/).

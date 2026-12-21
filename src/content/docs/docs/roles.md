@@ -10,7 +10,7 @@ Pip is the assistant you talk to. Six roles share one installation and provider 
 | Robin | Coordinates a topic and follows up on scheduled tasks. |
 | Wren | Sorts incoming connector updates. |
 | Kite | Investigates evidence, researches questions and works on tasks. |
-| Owl | Reviews preferences and memory. [Dreamer](/docs/memory/#review-suggestions-from-dreamer) uses this profile to look for patterns. |
+| Owl | Reviews preferences and memory. [Dreamer](/docs/learning/#review-suggestions-from-dreamer) uses this profile to look for patterns. |
 | Lark | Prepares daily briefs and meeting agendas. |
 
 ## Terms you’ll see

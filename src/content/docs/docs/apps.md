@@ -24,7 +24,7 @@ On Mac and iPhone, open **Settings → Notifications → On this device**. Apple
 
 A Mac app-name check runs once after a countdown and reads only the frontmost application name. Local details stay on that device until you explicitly copy a title or send a draft. No desktop or browser control is involved.
 
-To route routine alerts, enable alerts and **Route alerts by availability** on each participating device. Add Waddleby to a system Focus using **Add Filter**. Choose **Mark this device busy**. The server gets only an active, busy or idle signal. Active and busy hints expire after 150 seconds. Urgent alerts and approvals bypass this routing.
+To receive alerts outside the app, [set up Apple Push](/docs/push/). To route routine alerts, enable alerts and **Route alerts by availability** on each participating device. Add Waddleby to a system Focus using **Add Filter**. Choose **Mark this device busy**. The server gets only an active, busy or idle signal. Active and busy hints expire after 150 seconds. Urgent alerts and approvals bypass this routing.
 
 ## Reply and share photos
 

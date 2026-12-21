@@ -60,6 +60,8 @@ if docker compose config --services | grep -qx gateway; then service=gateway; fi
 docker compose up -d --wait "$service"
 ```
 
+## Enable transcript checks
+
 In web Settings, connect Google Meet, allow **Read meet transcript** and scheduled reads. In Google Calendar, allow scheduled reads and automatic checks for **List events**. Under **After meetings**, select that Meet account, turn on **Check as soon as Google finishes a transcript**, and save. Repeat for each calendar.
 
 ## Verify and disable
@@ -68,4 +70,6 @@ Use a consented test meeting visible to the connected calendar before it ends. G
 
 The connector checks eligible spaces about every two minutes, starting six hours before a meeting. It requests only `google.workspace.meet.transcript.v2.fileGenerated`, verifies the event through the Meet API and wakes the same one-shot recap as the timer. Workspace subscriptions use a 24-hour lifetime and are renewed near expiry for eligible spaces. The scheduled path stays available during outages. A transcript still being generated can get one more check 30 minutes later. Inspect Activity for one recap. Check the selected service’s log for subscription or delivery warnings. Avoid logging raw event payloads.
 
-To stop, clear the event option and save. Old grants can no longer trigger recaps. Short-lived Workspace subscriptions are left to expire. To remove event delivery completely, rerun `python3 deploy/prepare.py --apps` with all previously selected apps except `meet-events`, recreate the selected service and retire the dedicated subscription, topic and subscriber key after confirming they are unused.
+### Stop event delivery
+
+Clear the event option and save. Old grants can no longer trigger recaps. Short-lived Workspace subscriptions are left to expire. To remove event delivery completely, rerun `python3 deploy/prepare.py --apps` with all previously selected apps except `meet-events`, recreate the selected service and retire the dedicated subscription, topic and subscriber key after confirming they are unused.

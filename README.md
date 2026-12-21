@@ -14,7 +14,7 @@ npm run build
 
 Use `npm run dev` for local authoring. To check the static output, run `docker compose up -d --wait`, visit [the local site](http://127.0.0.1:8090/) and finish with `docker compose down`. Use a production build to test the search index. Only `dist/` is served.
 
-- Write guides in `src/content/docs/docs/` and add new pages to the sidebar in `astro.config.mjs`. Record section moves in `src/moved.json` and update historic single-page bookmarks in `src/legacy.json`.
+- Write guides in `src/content/docs/docs/` and add each page to one sidebar group in `src/navigation.mjs`. Each tab opens its first guide. Previous and next links stay in that tab and skip the setup generator. Record section moves in `src/moved.json` and update historic single-page bookmarks in `src/legacy.json`.
 - Edit the landing page and wizard in `src/pages/`. Scripts and local assets live in `public/assets/`.
 - `npm run check` exercises setup combinations, credentials isolation, Compose parsing, shell syntax and ZIP contents. It never starts the assistant. The downloaded setup script signs in to Codex and checks a live reply when the owner runs it.
 - The build checks generated HTML, local links, headings, canonical URLs, bookmarks, search output and the exported file hashes.

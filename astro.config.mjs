@@ -1,5 +1,6 @@
 import {defineConfig} from 'astro/config'
 import starlight from '@astrojs/starlight'
+import {sections} from './src/navigation.mjs'
 import backend from './backend.lock.json' with {type:'json'}
 
 // Keep copyable snippets and their links in step with the published bundles.
@@ -28,17 +29,11 @@ export default defineConfig({
     customCss: ['./src/styles/docs.css'],
     expressiveCode: {defaultProps:{wrap:true}},
     components: {
+      Header: './src/components/Header.astro',
       Head: './src/components/Head.astro',
       SiteTitle: './src/components/SiteTitle.astro',
     },
-    sidebar: [
-      {label: 'Getting started', items: ['docs', 'docs/releases', 'docs/first-chat', 'docs/apps']},
-      {label: 'Using Waddleby', items: ['docs/topics', 'docs/reminders', 'docs/artifacts', 'docs/memory', 'docs/voice', 'docs/meetings']},
-      {label: 'Automation', items: ['docs/routines', 'docs/notifications', 'docs/usage', 'docs/approvals']},
-      {label: 'Integrations', items: ['docs/connectors', 'docs/google', 'docs/meet-events', 'docs/slack', 'docs/discord', 'docs/github', 'docs/linear', 'docs/notion', 'docs/home', 'docs/mcp']},
-      {label: 'Self-hosting', items: ['docs/server', 'docs/source', {label:'Setup generator', link:'/configure/'}, 'docs/codex', 'docs/settings-guide', 'docs/helm', 'docs/operations', 'docs/content', 'docs/readiness', 'docs/help']},
-      {label: 'Reference', items: ['docs/architecture', 'docs/roles', 'docs/privacy', 'docs/metrics', 'docs/helm-values', 'docs/environment', 'docs/api']},
-      {label: 'Developers', items: ['docs/project', 'docs/testing', 'docs/development']},
-    ],
+    sidebar: sections,
+    routeMiddleware: './src/sections.ts',
   })],
 })

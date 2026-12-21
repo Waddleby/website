@@ -1,0 +1,51 @@
+---
+import Header from '@astrojs/starlight/components/Header.astro'
+import {sections} from '../navigation.mjs'
+
+const {id} = Astro.locals.starlightRoute
+---
+<div class="toolbar"><Header /></div>
+<nav class="sections print:hidden" aria-label="Documentation sections">
+  {sections.map(({label, items}) => (
+    <a href={'/' + items[0].items[0] + '/'}
+       aria-current={items.some(group => group.items.includes(id)) ? 'location' : undefined}>
+      {label}
+    </a>
+  ))}
+</nav>
+<script>
+  const active = document.querySelector<HTMLElement>('.sections [aria-current]')
+  const tabs = active?.parentElement
+  if (active && tabs && tabs.scrollWidth > tabs.clientWidth) {
+    tabs.scrollLeft = active.offsetLeft - (tabs.clientWidth - active.offsetWidth) / 2
+  }
+</script>
+<style>
+  .toolbar {height: calc(var(--toolbar-height) - 2 * var(--sl-nav-pad-y))}
+  .sections {
+    position: absolute;
+    inset: auto 0 0;
+    display: flex;
+    gap: clamp(1rem, 2.5vw, 2rem);
+    padding-inline: var(--sl-nav-pad-x);
+    height: var(--tabs-height);
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: none;
+    background: var(--sl-color-bg-nav);
+    mask-image: linear-gradient(to right, transparent, black 1rem, black calc(100% - 1rem), transparent);
+  }
+  a {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    text-decoration: none;
+    color: var(--sl-color-gray-2);
+    font-size: .9375rem;
+    font-weight: 600;
+  }
+  a:hover, a[aria-current] {color: var(--sl-color-text-accent)}
+  a[aria-current] {border-color: var(--sl-color-accent)}
+  a:focus-visible {outline: 2px solid var(--sl-color-text-accent); outline-offset: -3px}
+</style>
