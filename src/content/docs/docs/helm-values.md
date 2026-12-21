@@ -29,7 +29,7 @@ Use the [image selection commands](/docs/helm/#choose-the-images) to check both 
 | Set the clock for briefs and daily limits | `timezone` (default `Europe/Zurich`) |
 | Select shared storage | `storage.content.className` and `storage.content.accessMode` |
 | Use a private proxy | `web.origin`, `web.proxyNamespace` and `web.proxyLabels` together |
-| Limit background work | [Usage settings](/docs/helm/#usage-settings) |
-| Enable a connected app | [Network and Secret requirements](/docs/helm/#optional-integrations) |
+| Limit background work | [Usage settings](/docs/helm-integrations/#usage-settings) |
+| Enable a connected app | [Network and Secret requirements](/docs/helm-integrations/#optional-integrations) |
 
 Keep credentials in the Secret. Review the rendered manifests before installing or upgrading.

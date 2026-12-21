@@ -26,7 +26,7 @@ Messages are saved in PostgreSQL on your host. Earlier messages that were never 
 
 ## Shared files
 
-The server stores the original in the [private content volume](/docs/content/) when you send a file. Incomplete uploads expire after 24 hours. Apple devices recognize text in photos and scanned PDF pages locally. The model receives the filename, a smaller preview and up to 8 KiB of recognized text for photos, or text up to 32 KiB from a document. PDF extraction covers up to 64 pages. If no text is found, only the first page is previewed. Recognition can miss a line or misread a number. Check the original if the details matter.
+The server stores the original in the [private content volume](/docs/storage/) when you send a file. Incomplete uploads expire after 24 hours. Apple devices recognize text in photos and scanned PDF pages locally. The model receives the filename, a smaller preview and up to 8 KiB of recognized text for photos, or text up to 32 KiB from a document. PDF extraction covers up to 64 pages. If no text is found, only the first page is previewed. Recognition can miss a line or misread a number. Check the original if the details matter.
 
 ## What reaches the model
 
@@ -34,7 +34,7 @@ New requests can include recent conversation turns, notes retrieved on demand an
 
 ## Retention
 
-The worker cleans up unfinished uploads and short-lived connector context. This does not erase messages already in chat or copies in your backups. See [the cleanup intervals](/docs/readiness/#usage-and-privacy). Disconnect accounts you no longer use, and keep the database, file snapshots and credentials together under your own backup retention policy.
+The worker cleans up unfinished uploads and short-lived connector context. This does not erase messages already in chat or copies in your backups. See [the cleanup intervals](/docs/limits/#retention-periods). Disconnect accounts you no longer use, and keep the database, file snapshots and credentials together under your own backup retention policy.
 
 ## Owner access
 

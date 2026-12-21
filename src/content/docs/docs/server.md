@@ -1,8 +1,8 @@
 ---
-title: "Self-hosting"
+title: HTTPS with Caddy and Docker
 ---
 
-One private host runs the services that keep your conversation available across devices.
+Use HTTPS to reach your server from another device. For a browser on the Docker host, follow the [local quickstart](/docs/#on-the-docker-host). For a Kubernetes cluster, [install with Helm](/docs/helm/).
 
 ## HTTPS with Caddy
 

@@ -12,7 +12,11 @@ if (Astro.url.pathname === '/docs/') Object.assign(links, legacy)
 <Head />
 {Object.keys(links).length > 0 && (
   <script is:inline define:vars={{links}}>
-    const key = location.hash.slice(1)
-    if (Object.hasOwn(links, key)) location.replace(links[key])
+    function followBookmark() {
+      const key = location.hash.slice(1)
+      if (Object.hasOwn(links, key)) location.replace(links[key])
+    }
+    followBookmark()
+    window.addEventListener('hashchange', followBookmark)
   </script>
 )}

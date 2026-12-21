@@ -10,4 +10,4 @@ In the [generator](/configure/), select **Tools → Linear** instead. After star
 
 **Linear** uses List issues. Have a workspace admin create a [webhook](https://linear.app/developers/webhooks) for issues and comments, then copy its signing secret into Waddleby. Signed events bring forward the next check of your assigned issues. They do not import the whole workspace.
 
-Follow [webhook setup](/docs/connectors/#optional-webhooks) to configure and test the callback. Read [how permissions work](/docs/approvals/) before allowing changes.
+Follow [webhook setup](/docs/events/#optional-webhooks) to configure and test the callback. Read [how permissions work](/docs/approvals/) before allowing changes.
