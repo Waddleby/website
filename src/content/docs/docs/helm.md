@@ -9,9 +9,9 @@ This chart runs one owner's backend in a dedicated namespace. It installs single
 - Use Helm 3, Kubernetes 1.30 or newer, and an IPv4 cluster with a CNI enforcing both directions of [NetworkPolicy](https://kubernetes.io/docs/concepts/services-networking/network-policies/). Use dedicated, trusted nodes or encrypted pod networking. The PostgreSQL and NATS connections inside this deployment use authentication without TLS. Policies alone do not encrypt traffic.
 - Use encrypted persistent storage with POSIX permissions, atomic rename, file locking, fsync and fsGroup support. Content is shared by the API, worker and migration Job and defaults to ReadWriteMany. Select a compatible class in `storage.content.className`. ReadWriteOnce for content works only if all three workloads can mount on the same node. Use a single-node cluster for that setting. The other four claims default to ReadWriteOnce.
 - Restrict namespace administration, pod creation and labeling, port forwarding, exec, log access and Secret reads to trusted operators. Enable [Secret encryption at rest](https://kubernetes.io/docs/concepts/security/secrets-good-practices/). The API logs a temporary enrollment password on a fresh installation. Keep bootstrap logs out of shared collectors.
-- Build both Linux targets from the same source revision. Preload the local tags on every eligible node for testing. For a registry, push both images privately, set `images.chat` and `images.agent` to immutable digest references and change `images.pullPolicy` to `IfNotPresent`. Configure `images.pullSecrets` as a list of objects with a `name` key if needed.
+- For a [packaged release](/docs/releases/), use the bundled image digests and skip the two Docker builds. For a source installation, build both Linux targets from the same source revision. Preload the local tags on every eligible node for testing. For a registry, push both images privately, set `images.chat` and `images.agent` to immutable digest references and change `images.pullPolicy` to `IfNotPresent`. Configure `images.pullSecrets` as a list of objects with a `name` key if needed.
 
-Run from the backend repository root after checking your kubectl context.
+Check your kubectl context. Run from the backend checkout or the extracted release directory.
 
 ```sh
 docker build --target chat -t waddleby-chat:local .
@@ -37,6 +37,7 @@ kubectl -n waddleby create secret generic waddleby-credentials --from-file="$wor
 Review [values.yaml](/docs/helm-values/). Save overrides outside the chart, for example in `my-values.yaml`. Use `{}` if all defaults fit. Keep credential values out of Helm history. Only the existing Secret name and individual key references appear in the manifests.
 
 ```sh
+# For a packaged release set chart to the verified .tgz archive instead.
 chart=deploy/helm/waddleby
 helm lint --strict "$chart" -f my-values.yaml
 helm install pip "$chart" -n waddleby -f my-values.yaml --wait --wait-for-jobs --timeout 20m

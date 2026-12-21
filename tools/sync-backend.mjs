@@ -17,6 +17,7 @@ const origin = 'https://github.com/Waddleby/backend'
 const directory = mkdtempSync(join(tmpdir(),'waddleby-docs-'))
 const files = new Map()
 const guides = {
+  'deploy/releases.md': 'releases',
   'deploy/helm/waddleby/README.md': 'helm',
   'deploy/metrics.md': 'metrics',
   'deploy/content.md': 'content',
@@ -84,7 +85,10 @@ function generate() {
     const body = lines.join('\n').replaceAll('```promql', '```text').replace(/\]\(([^ )]+)\)/g, (match, url) => {
       if (/^(https?:|#)/.test(url)) return match
       const path = posix.join(posix.dirname(file),url)
-      if (guides[path]) return '](/docs/'+guides[path]+'/)'
+      const [page, anchor] = path.split('#')
+      if (guides[page]) return '](/docs/'+guides[page]+'/'+(anchor ? '#'+anchor : '')+')'
+      if (path==='deploy/web.md#first-install') return '](/docs/#start-with-docker-compose)'
+      if (path==='deploy/web.md#https-with-caddy') return '](/docs/server/#https-with-caddy)'
       if (path==='deploy/web.md#google-oauth') return '](/docs/connectors/#google-workspace)'
       if (path==='deploy/helm/waddleby/values.yaml') return '](/docs/helm-values/)'
       return ']('+origin+'/blob/'+commit+'/'+path+')'

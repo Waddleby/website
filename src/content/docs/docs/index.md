@@ -4,6 +4,8 @@ title: "Quickstart"
 
 Run Pip on your server and open your first chat in a browser. Pair a Mac or iPhone if you have the app.
 
+For a published version, [install a verified release](/docs/releases/) without Git or a compiler. The instructions below build from source and also work before the first release.
+
 ## Before you start
 
 Use the matching backend source, Docker Compose v2.24.4 or newer, Python 3 and a DNS hostname you control. Replace `pip.example.com` throughout. Choose [how Caddy will get its certificate](/docs/server/#https-with-caddy) before you start. For a separate test, follow [Local testing](/docs/testing/).
