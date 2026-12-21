@@ -2,11 +2,11 @@
 title: "Install a versioned release"
 ---
 
-Use a published [backend release](https://github.com/Waddleby/backend/releases) for Linux AMD64 or ARM64. The Compose download and the Helm chart pin the same two image indexes by digest. The agent includes the Codex CLI. No Git checkout or Go compiler is required. Until a release is available, follow the [source installation](/docs/#start-with-docker-compose).
+Download [Waddleby v0.1.0-beta.1](https://github.com/Waddleby/backend/releases/tag/v0.1.0-beta.1) for Linux AMD64 or ARM64. The Compose download and the Helm chart pin the same two image indexes by digest. The agent includes the Codex CLI. No Git checkout or Go compiler is required. For a custom build, follow the [source installation](/docs/#start-with-docker-compose).
 
 ## Verify the downloads
 
-Use the GitHub CLI, Docker Compose v2.24.4 or newer, Python 3 and a SHA-256 checker. Choose a published tag, including the leading `v`. The example below illustrates a beta version. Use a fresh directory for each download.
+Use the GitHub CLI, Docker Compose v2.24.4 or newer, Python 3 and a SHA-256 checker. Choose a published tag, including the leading `v`. The commands below select the first public beta. Use a fresh directory for each download.
 
 ```sh
 set -eu
@@ -26,7 +26,7 @@ Stop if verification fails. The signed checksum file covers both archives and al
 
 ## Docker Compose
 
-For a fresh installation on a single host, run these commands in the extracted directory. Keep this directory private. The default port binds to loopback. For HTTPS, configure the [Caddy overlay](/docs/server/#https-with-caddy) in your private `.env` before starting. Use the bundled Compose files for this install. The website generator targets source builds.
+For a fresh installation on a single host, run the installer in the extracted directory. Keep this directory private. The default port binds to loopback. For HTTPS, configure the [Caddy overlay](/docs/server/#https-with-caddy) in your private `.env` before starting. Use the bundled Compose files for this install. The website generator targets source builds.
 
 ```sh
 python3 deploy/install.py
@@ -50,7 +50,7 @@ Alternatively, fetch that chart with `helm pull oci://ghcr.io/waddleby/charts/wa
 
 ## Upgrade and rollback
 
-1. Read the release notes and [migration requirements](https://github.com/Waddleby/backend/blob/f51c5a85fd83bae10ac5ad174d0d9704882c546d/deploy/README.md). Download and verify the next version in a separate directory. Keep the previous archives, configuration and image digests. Schedule downtime.
+1. Read the release notes and [migration requirements](https://github.com/Waddleby/backend/blob/22463035d15adc5e48edadde5dc8c81a91a3fbe9/deploy/README.md). Download and verify the next version in a separate directory. Keep the previous archives, configuration and image digests. Schedule downtime.
 2. Stop writers. For Compose, use the [paired backup procedure](/docs/content/#paired-backup) and leave writers stopped by omitting its final restart. Preserve PostgreSQL, content, broker state, credentials, custom skills, provider registration and settings volumes together. Rehearse restoration in isolation.
 3. For Compose, keep the same project name and storage. Transfer your protected `private/`, `.env`, local skills and any required overrides into the new directory with their original permissions. Review relative paths and make sure overrides do not replace the pinned images. Run `python3 deploy/prepare.py`, `docker compose config --images`, `docker compose pull` and `docker compose up -d --no-build --wait`. Do not run two versions against the same workspace.
 4. For Kubernetes, use [maintenance mode](/docs/helm/#maintenance-and-recovery) on the installed chart before backup. Upgrade using the verified new archive, the same release name and namespace, reviewed values and `--wait --wait-for-jobs`.

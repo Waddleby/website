@@ -1,17 +1,17 @@
 {
-  "commit": "f51c5a85fd83bae10ac5ad174d0d9704882c546d",
+  "commit": "22463035d15adc5e48edadde5dc8c81a91a3fbe9",
   "hashes": {
     "public/assets/slack-manifest.json": "0c3e9af8bb3d1fea7301ae0cba8d8c37641b010cec16d24eda0187b8b23b1c0b",
-    "public/assets/compose-profile.js": "ddc24337318c20178365559585105d83a701f9042622b54bd79a5db94945736b",
-    "src/content/docs/docs/releases.md": "9e4b744b2687a166d840f0b04882851f44a64138293671884ccebfdcf98a910c",
+    "public/assets/compose-profile.js": "5be93e537e4014a7fb9c2eba4c0f8230125fd328bdf94b208921077464f35e22",
+    "src/content/docs/docs/releases.md": "4023ed521144823b87d4363521397199afa1fe22e831179001267e124775f929",
     "src/content/docs/docs/readiness.md": "9fe3d56eb631dc040b3509228751c5703b8cbc175bd44519fabf9ae6c24f728a",
     "src/content/docs/docs/helm.md": "96127d9a07b29a956e872c29cfdd9830ee28975279468ca3d7de663949585f38",
-    "src/content/docs/docs/metrics.md": "684f8d6c80f0614767ab5acb732fa4e1e61f23cc0ebdffc9cd1e6a4c529bb2d9",
-    "src/content/docs/docs/content.md": "a6493f65ac03d2ef052efbc9b126ddc4c64b46ffe6f0e506a204f0b366ba1b71",
+    "src/content/docs/docs/metrics.md": "033eb5af54655335b3287dd6ea548cf00eebbe3eff05aef1ad6849b7c31a58d0",
+    "src/content/docs/docs/content.md": "1b701fe06bc541093580be07bb9fd35e9cb472340ad7e5e63c43ae09298a8031",
     "src/content/docs/docs/meet-events.md": "18a89c629d5ba04b2eb3c7126eb01aff1c746d5b43f7d54374319016073dbf93",
     "public/assets/values.yaml": "a80255f4549b0122a82c754a257e44143f7006604a21fe8c6307fe6c893acb42",
     "src/content/docs/docs/helm-values.md": "df768c322130a3198d0467448fdc757f8a5b94f344cc84c29c7bac13d90b069f",
     "src/content/docs/docs/environment.md": "4abebb1721dcc9a8859e600546ea7369e0d63992d1b7549a8379b29bd2dbe4fb",
-    "src/content/docs/docs/api.md": "173180d68e39c76ac55e751231f17fbe44d42a23292c6677282423a597048f6b"
+    "src/content/docs/docs/api.md": "1f7fbe8b2921a7123f8c1c0592e30b7cb6f07fb26f2063d48092df33197d0b96"
   }
 }

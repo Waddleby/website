@@ -4,15 +4,16 @@ title: "Quickstart"
 
 Run Pip on your own server and open your first chat in a browser. The web client is included. You can add [private Apple clients](/docs/apps/) later if you have access.
 
-For a first try, [run locally](#on-the-docker-host) without setting up a domain. For access from your other devices, choose [manual HTTPS setup](#with-https) or the [setup generator](#use-the-configuration-generator-instead). Once a version is [published on GitHub](https://github.com/Waddleby/backend/releases), you can also [install verified downloads](/docs/releases/).
+**[Install the prebuilt beta](/docs/releases/)** on Linux AMD64 or ARM64. Download and verify the bundle, then run the installer in the extracted folder. You don’t need a source checkout or a Go compiler.
 
-[See how the server works](/docs/architecture/) · [Try it locally](/docs/testing/) · [Deploy on Kubernetes](/docs/helm/)
+[See how the server works](/docs/architecture/) · [Deploy on Kubernetes](/docs/releases/#kubernetes) · [Upgrade an existing server](/docs/operations/)
 
 ## Before you start
 
-Install Git, Python 3 and Docker with Compose v2.24.4 or newer. You’ll need a compatible ChatGPT account for AI replies. For an existing workspace, follow [Backups & upgrades](/docs/operations/) instead.
+Use Docker with Compose v2.24.4 or newer and Python 3. You’ll need a compatible ChatGPT account for AI replies. Keep your workspace on a trusted host.
 
-Clone the [backend](https://github.com/Waddleby/backend) in a fresh directory on the host.
+- **Prebuilt installation** — follow [Verify the downloads](/docs/releases/#verify-the-downloads) first. Continue below in the extracted folder.
+- **Source installation** — use this path for development or the [configuration generator](#use-the-configuration-generator-instead). Clone the backend in a fresh directory.
 
 ```sh
 git clone https://github.com/Waddleby/backend.git
@@ -21,7 +22,7 @@ cd backend
 
 ## Start with Docker Compose
 
-Choose one of the following paths. If you’re using the [generator](#use-the-configuration-generator-instead), skip this section.
+For a fresh install, choose [local access](#on-the-docker-host) or [HTTPS](#with-https). Both paths use the same installer. It pulls pinned images for a release and builds locally for a source checkout. If you’re using the generator, skip to [the bundle instructions](#use-the-configuration-generator-instead).
 
 ### On the Docker host
 
@@ -35,7 +36,7 @@ Open [127.0.0.1:8080](http://127.0.0.1:8080) on this computer. Run `docker compo
 
 ### With HTTPS
 
-Choose [how Caddy will get its certificate](/docs/server/#https-with-caddy). Replace `pip.example.com` with a DNS hostname you control. Put these lines in a private `.env` next to the backend Dockerfile. Keep `deploy/compose/caddy.yaml` last.
+Choose [how Caddy will get its certificate](/docs/server/#https-with-caddy). Replace `pip.example.com` with a DNS hostname you control. Put these lines in a private `.env` beside `compose.yaml`. Keep `deploy/compose/caddy.yaml` last.
 
 ```dotenv
 COMPOSE_FILE=compose.yaml:deploy/compose/caddy.yaml
@@ -58,7 +59,7 @@ Check that `curl -i https://pip.example.com/readyz` returns HTTP 204, then go to
 
 ## Use the configuration generator instead
 
-Enter your DNS hostname and choose a certificate option. Follow the five steps, or choose **Use defaults** to review the remaining defaults. Select **Download setup bundle**. Extract the ZIP in your backend folder next to the Dockerfile. Keep `deploy/Caddyfile` in its subdirectory. If you customized that file, compare it before replacing it.
+The generator requires a source checkout. Keep its ZIP separate from the prebuilt release archive. Enter your DNS hostname and choose a certificate option. Follow the five steps, or choose **Use defaults** to review the remaining defaults. Select **Download setup bundle**. Extract the ZIP in your backend folder next to the Dockerfile. Keep `deploy/Caddyfile` in its subdirectory. If you customized that file, compare it before replacing it.
 
 [Open configuration generator](/configure/)
 
