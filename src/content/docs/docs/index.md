@@ -4,13 +4,13 @@ title: "Quickstart"
 
 Run Pip on your own server and open your first chat in a browser. The web client is included. You can add [private Apple clients](/docs/apps/) later if you have access.
 
-Start with the source installation below. You can use the [setup generator](#use-the-configuration-generator-instead) to choose your settings or edit a short Compose configuration by hand. Once a version is [published on GitHub](https://github.com/Waddleby/backend/releases), you can also [install verified downloads](/docs/releases/).
+For a first try, [run locally](#on-the-docker-host) without setting up a domain. For access from your other devices, choose [manual HTTPS setup](#with-https) or the [setup generator](#use-the-configuration-generator-instead). Once a version is [published on GitHub](https://github.com/Waddleby/backend/releases), you can also [install verified downloads](/docs/releases/).
 
 [See how the server works](/docs/architecture/) · [Try it locally](/docs/testing/) · [Deploy on Kubernetes](/docs/helm/)
 
 ## Before you start
 
-You’ll need Git, Docker with Compose v2.24.4 or newer, Python 3, a compatible ChatGPT account and a DNS hostname you control. Replace `pip.example.com` throughout. Choose [how Caddy will get its certificate](/docs/server/#https-with-caddy) before you start. For a separate test, follow [Local testing](/docs/testing/).
+Install Git, Python 3 and Docker with Compose v2.24.4 or newer. You’ll need a compatible ChatGPT account for AI replies. For an existing workspace, follow [Backups & upgrades](/docs/operations/) instead.
 
 Clone the [backend](https://github.com/Waddleby/backend) in a fresh directory on the host.
 
@@ -21,7 +21,21 @@ cd backend
 
 ## Start with Docker Compose
 
-For a fresh source install, put these lines in a private `.env` next to the backend Dockerfile. On an existing server keep your project name and overlays. Place `deploy/compose/caddy.yaml` last. If you use the [generator](/configure/), skip this example and use the downloaded files instead.
+Choose one of the following paths. If you’re using the [generator](#use-the-configuration-generator-instead), skip this section.
+
+### On the Docker host
+
+```sh
+python3 deploy/install.py
+```
+
+Follow the device sign-in prompt in your terminal. To try enrollment without using a provider, run `python3 deploy/install.py --skip-login` instead and stop at the ChatGPT step.
+
+Open [127.0.0.1:8080](http://127.0.0.1:8080) on this computer. Run `docker compose logs chat` privately to find the temporary password, then go to [First sign-in](#first-sign-in).
+
+### With HTTPS
+
+Choose [how Caddy will get its certificate](/docs/server/#https-with-caddy). Replace `pip.example.com` with a DNS hostname you control. Put these lines in a private `.env` next to the backend Dockerfile. Keep `deploy/compose/caddy.yaml` last.
 
 ```dotenv
 COMPOSE_FILE=compose.yaml:deploy/compose/caddy.yaml
@@ -34,14 +48,11 @@ For a private CA, add `WADDLEBY_CADDY_TLS="tls internal"` to that file. Run the 
 
 ```sh
 chmod 600 .env
-python3 deploy/prepare.py
-docker compose config --quiet
-docker compose build
-docker compose up -d --wait nats agent
-docker compose exec agent codex login --device-auth
-docker compose up -d --wait
+python3 deploy/install.py
 docker compose logs chat
 ```
+
+Use `python3 deploy/install.py --status` to check the stack. If the installer finds an existing workspace, follow [Backups & upgrades](/docs/operations/) instead of starting over. See [installation diagnostics](/docs/readiness/#diagnostics) for common errors.
 
 Check that `curl -i https://pip.example.com/readyz` returns HTTP 204, then go to [First sign-in](#first-sign-in). For a private CA, use [the local certificate instructions](/docs/server/#https-with-caddy). Keep the logs private. They contain the temporary password.
 
@@ -67,7 +78,7 @@ New requests can share relevant context with OpenAI. [Review your data settings]
 
 ## First sign-in
 
-1. If you chose a private CA, trust the [Caddy root](/docs/server/#https-with-caddy). Open your own server address, such as `https://pip.example.com`.
+1. If you chose a private CA, trust the [Caddy root](/docs/server/#https-with-caddy). Open your local or HTTPS server address.
 2. Enter the one-time password from the chat service logs. Choose your own password within 30 minutes.
 3. Give the egg a name, then tell your assistant what to call you. Confirm the host login. If you use the separate ChatGPT plan provider, complete its login on the host first.
 4. Choose how replies, briefs and notifications should work. Select an earlier reply to edit it. Link only the apps you want Pip to use.

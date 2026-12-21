@@ -10,8 +10,8 @@ Files live under `/var/lib/waddleby/content` inside the chat and worker containe
 
 | Directory | Authoritative bytes | How to edit |
 | --- | --- | --- |
-| identity | Assistant name and color in Markdown | Edit Assistant or [IDENTITY.md](https://github.com/Waddleby/backend/blob/6d04924e8ad76b9e81e9d0d426b941e1f5dc4725/deploy/profiles.md) |
-| memory | One Markdown file per distinct note, including voice, background, standing preferences, examples and suggestions | Memory or [a named Markdown checkout](https://github.com/Waddleby/backend/blob/6d04924e8ad76b9e81e9d0d426b941e1f5dc4725/deploy/profiles.md) |
+| identity | Assistant name and color in Markdown | Edit Assistant or [IDENTITY.md](https://github.com/Waddleby/backend/blob/f51c5a85fd83bae10ac5ad174d0d9704882c546d/deploy/profiles.md) |
+| memory | One Markdown file per distinct note, including voice, background, standing preferences, examples and suggestions | Memory or [a named Markdown checkout](https://github.com/Waddleby/backend/blob/f51c5a85fd83bae10ac5ad174d0d9704882c546d/deploy/profiles.md) |
 | skills | Personal guides with their titles in Markdown | Review, edit or pause in Memory |
 | documents | Current and earlier Markdown editions with titles | Open the document, edit or restore a version |
 | attachments | Exact original uploaded bytes | Attach a new version in chat |

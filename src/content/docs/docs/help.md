@@ -2,7 +2,9 @@
 title: "Troubleshooting"
 ---
 
-Start with the server, then check the connection and the agent separately.
+Start with `python3 deploy/install.py --check` for a prepared installation and `python3 deploy/install.py --status` for the running stack. For the generator ZIP, run `export COMPOSE_FILE=compose.waddleby.yaml` first. For a manual installation, omit `-f compose.waddleby.yaml` in the examples below.
+
+See [installation diagnostics](/docs/readiness/#diagnostics) for certificate, migration and connector checks. Keep logs private, especially the temporary password.
 
 ## The server won’t connect
 

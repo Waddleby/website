@@ -16,6 +16,10 @@ The server stores the original in the [private content volume](/docs/content/) w
 
 New requests can include recent conversation turns, notes retrieved on demand and a summary of relevant work. OpenAI processes that context. Research requests can also use web search. Connector decisions can include selected device changes, saved notes, local time, initiative and active topic names. Apple Push alerts carry generic text and opaque identifiers.
 
+## Retention
+
+The worker cleans up unfinished uploads and short-lived connector context. This does not erase messages already in chat or copies in your backups. See [the cleanup intervals](/docs/readiness/#usage-and-privacy). Disconnect accounts you no longer use, and keep the database, file snapshots and credentials together under your own backup retention policy.
+
 ## Owner access
 
 Keep your password, setup codes and files under `private/` out of logs and messages. Use **Settings → Devices → Remove** to revoke a paired device. Disconnecting in the app clears its local key.

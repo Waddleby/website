@@ -1,16 +1,17 @@
 {
-  "commit": "6d04924e8ad76b9e81e9d0d426b941e1f5dc4725",
+  "commit": "f51c5a85fd83bae10ac5ad174d0d9704882c546d",
   "hashes": {
     "public/assets/slack-manifest.json": "0c3e9af8bb3d1fea7301ae0cba8d8c37641b010cec16d24eda0187b8b23b1c0b",
-    "public/assets/compose-profile.js": "49d743fb3fed9206de6c4feead2d30af6c7c433989c3f3cde2ed3f75a9d20ff3",
-    "src/content/docs/docs/releases.md": "4dc25a09cd9868670c7589e025502ee50ca6953b73e1172fa445f883fee342f8",
-    "src/content/docs/docs/helm.md": "b7b52c531d78a614bc39cbecdf2860be3c7e8a84f8e3895f85aab364dbfda5fa",
-    "src/content/docs/docs/metrics.md": "cda3b5157268bb5ae6b7142f042ef494d086309486c7a4075481f92854876366",
-    "src/content/docs/docs/content.md": "75719a171c1495fc986b942565054cfec9b2c877299b7c9e2876a173fb3ae580",
+    "public/assets/compose-profile.js": "ddc24337318c20178365559585105d83a701f9042622b54bd79a5db94945736b",
+    "src/content/docs/docs/releases.md": "9e4b744b2687a166d840f0b04882851f44a64138293671884ccebfdcf98a910c",
+    "src/content/docs/docs/readiness.md": "9fe3d56eb631dc040b3509228751c5703b8cbc175bd44519fabf9ae6c24f728a",
+    "src/content/docs/docs/helm.md": "96127d9a07b29a956e872c29cfdd9830ee28975279468ca3d7de663949585f38",
+    "src/content/docs/docs/metrics.md": "684f8d6c80f0614767ab5acb732fa4e1e61f23cc0ebdffc9cd1e6a4c529bb2d9",
+    "src/content/docs/docs/content.md": "a6493f65ac03d2ef052efbc9b126ddc4c64b46ffe6f0e506a204f0b366ba1b71",
     "src/content/docs/docs/meet-events.md": "18a89c629d5ba04b2eb3c7126eb01aff1c746d5b43f7d54374319016073dbf93",
-    "public/assets/values.yaml": "1af15c6b28958d4ccbc134c32dc80e6cf9cc341ddbb1d2e0bf72898e9f9c4305",
-    "src/content/docs/docs/helm-values.md": "340c755f15fe253f7653dbc4e6414782b18025ac42cc76e472c229071c02347c",
+    "public/assets/values.yaml": "a80255f4549b0122a82c754a257e44143f7006604a21fe8c6307fe6c893acb42",
+    "src/content/docs/docs/helm-values.md": "df768c322130a3198d0467448fdc757f8a5b94f344cc84c29c7bac13d90b069f",
     "src/content/docs/docs/environment.md": "4abebb1721dcc9a8859e600546ea7369e0d63992d1b7549a8379b29bd2dbe4fb",
-    "src/content/docs/docs/api.md": "78e22f30d845e6eb8f909c6d724426fde4e2a81913f8b48d4a5451a2f9088ac0"
+    "src/content/docs/docs/api.md": "173180d68e39c76ac55e751231f17fbe44d42a23292c6677282423a597048f6b"
   }
 }

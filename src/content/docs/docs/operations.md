@@ -4,6 +4,10 @@ title: "Backups & upgrades"
 
 Keep your original backend version, generated files and a tested backup together. Record the project name you used at setup.
 
+## Check the running stack
+
+Run `python3 deploy/install.py --status` from the backend directory. If you used the generator, first run `export COMPOSE_FILE=compose.waddleby.yaml`. Review [usage settings and retention](/docs/readiness/#usage-and-privacy) before enabling automatic checks. Helm users can set [the same limits](/docs/helm/#usage-settings) in their values file.
+
 ## Before upgrading
 
 :::caution[Back up two things together]
