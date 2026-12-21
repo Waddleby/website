@@ -42,6 +42,13 @@ for (const [from,url] of links) {
 if (missing.size) throw new Error('Broken links or bookmarks\n'+[...missing].join('\n'))
 assert(existsSync('dist/pagefind/pagefind.js'))
 assert(existsSync('dist/sitemap-index.xml'))
+const versions = JSON.parse(readFileSync('dist/versions.json','utf8'))
+assert.equal(versions.commit,lock.commit)
+assert.equal(versions.tag,lock.tag)
+assert(readFileSync('dist/index.html','utf8').includes('https://github.com/Waddleby/backend/releases/tag/'+lock.download+'"'))
+const generator = readFileSync('dist/configure/index.html','utf8')
+assert(generator.includes('/backend/tree/'+lock.commit+'"'))
+assert(generator.includes('backend '+(lock.tag ?? lock.commit.slice(0,7))))
 assert.match(lock.commit,/^[a-f0-9]{40}$/)
 for(const [file,hash] of Object.entries(lock.hashes)) {
   assert.equal(createHash('sha256').update(readFileSync(file)).digest('hex'),hash,'Regenerate '+file+' via npm run sync')

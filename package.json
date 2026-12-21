@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build && node tools/check-site.mjs",
-    "check": "node tools/check.mjs",
+    "check": "node --test tools/release.test.mjs && node tools/check.mjs",
     "sync": "node tools/sync-backend.mjs"
   },
   "dependencies": {

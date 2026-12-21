@@ -1,3 +1,6 @@
+---
+import {download} from '../../backend.lock.json'
+---
 <!doctype html>
 <html lang="en" data-type="software" data-radius="round" data-buttons="pill" data-motion="on" data-ground="sky">
 <head>
@@ -29,7 +32,7 @@
       <a href="/docs/">Documentation</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a class="btn small" href="https://github.com/Waddleby/backend/releases/tag/v0.1.0-beta.1" aria-label="Release notes and downloads for Waddleby v0.1.0-beta.1">v0.1.0-beta.1 <i data-icon="diagonal"></i></a>
+    <a class="btn small" href={`https://github.com/Waddleby/backend/releases/tag/${download}`} aria-label={`Release notes and downloads for Waddleby ${download}`}>{download} <i data-icon="diagonal"></i></a>
     <button class="icon-only hamburger" aria-label="Menu" aria-controls="navigation" aria-expanded="false"><i data-icon="menu"></i></button>
   </div>
 </header>
@@ -98,9 +101,9 @@
         <span id="hello" role="status">Grüessech!</span>
       </div>
       <h1 id="headline">A little bird<br>looking out <span>for you.<svg aria-hidden="true" viewBox="0 0 276 22" preserveAspectRatio="none"><path d="M4 18Q109-5 271 10Q143 6 28 21Q5 23 4 18Z" fill="currentColor"/></svg></span></h1>
-      <p>Pip remembers your plans and follows up when things change. Run the beta on your own Linux server and chat in your browser.</p>
+      <p>Pip remembers your plans and follows up when things change. Run Waddleby on your own Linux server and chat in your browser.</p>
       <div class="actions">
-        <a class="btn primary" href="/docs/releases/">Install the beta <i data-icon="arrow"></i></a>
+        <a class="btn primary" href="/docs/releases/">Install Waddleby <i data-icon="arrow"></i></a>
         <a class="btn glass" href="#tour"><i data-icon="play"></i>Try the demo</a>
       </div>
     </div>

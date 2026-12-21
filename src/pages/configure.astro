@@ -16,7 +16,7 @@ import backend from '../../backend.lock.json'
 <link is:inline rel="stylesheet" href="/assets/models.css">
 <link is:inline rel="stylesheet" href="/assets/connections.css">
 <script is:inline src="/assets/models.js" defer></script>
-<script is:inline src="/assets/compose-profile.js" defer></script>
+<script is:inline src={`/assets/compose-profile.js?v=${backend.commit}`} defer></script>
 <script is:inline src="/assets/connections.js" defer></script>
 <script is:inline src="/assets/compiler.js" defer></script>
 <script is:inline src="/assets/bundle.js" defer></script>
@@ -34,7 +34,7 @@ import backend from '../../backend.lock.json'
   <div class="builder-head">
     <div>
       <h1>Build from source</h1>
-      <p>Create Compose files for <a href={`https://github.com/Waddleby/backend/tree/${backend.commit}`} target="_blank" rel="noopener">backend {backend.commit.slice(0,7)}</a> in five steps. For a prebuilt server, <a href="/docs/releases/">install the beta</a> instead.</p>
+      <p>Create Compose files for <a href={`https://github.com/Waddleby/backend/tree/${backend.commit}`} target="_blank" rel="noopener">backend {backend.tag ?? backend.commit.slice(0,7)}</a> in five steps. For a prebuilt server, <a href="/docs/releases/">install the release</a> instead.</p>
     </div>
     <div class="workshop" aria-hidden="true">
       <svg viewBox="0 0 300 150" fill="none">
