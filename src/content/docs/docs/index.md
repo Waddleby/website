@@ -19,12 +19,14 @@ cd backend
 
 ## Start with Docker Compose
 
-For a fresh source install, put these lines in a private `.env` next to the backend Dockerfile. On an existing server keep your project name and overlays. Place `compose.caddy.yaml` last. If you use the [generator](/configure/), skip this example and use the downloaded files instead.
+For a fresh source install, put these lines in a private `.env` next to the backend Dockerfile. On an existing server keep your project name and overlays. Place `deploy/compose/caddy.yaml` last. If you use the [generator](/configure/), skip this example and use the downloaded files instead.
 
 ```dotenv
-COMPOSE_FILE=compose.yaml:compose.caddy.yaml
+COMPOSE_FILE=compose.yaml:deploy/compose/caddy.yaml
 WADDLEBY_HOST=pip.example.com
 ```
+
+To connect apps, follow the [manual installation instructions](/docs/connectors/#manual-installations) before starting the stack.
 
 For a private CA, add `WADDLEBY_CADDY_TLS="tls internal"` to that file. Run the following in the backend folder.
 

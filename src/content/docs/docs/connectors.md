@@ -6,13 +6,21 @@ A connector can wake Pip when something changes. An MCP tool lets Pip look somet
 
 Connect one account at a time in the private web settings. Each account has independent tool permissions. The server uses the [Slack](/docs/connectors/#slack) and [Google](/docs/connectors/#google-workspace) APIs directly. Other services can use remote MCP servers. Your model never receives the access token.
 
+## Manual installations
+
+For a manual Compose install, run `python3 deploy/prepare.py --apps google slack` with the complete list of apps you want. Choose from `google`, `meet-events` (requires `google`), `slack`, `discord`, `github`, `linear`, `notion`, `homeassistant`, `push` and `voice`. Set up the required credentials before starting the services.
+
+Add `private/apps.json` once to `COMPOSE_FILE` after `compose.yaml` and before `deploy/compose/caddy.yaml`. The file contains environment references and mounts for the selected apps. Running setup without `--apps` keeps your selection. Providing a new list replaces it.
+
+If you used the [generator](/configure/), select the apps there instead. Your downloaded Compose file already includes them.
+
 ## Discord
 
 **This connector is unofficial.** Discord [prohibits personal account automation](https://support.discord.com/hc/en-us/articles/115002192352-Automated-User-Accounts-Self-Bots) and may terminate your account. This risk applies even if sending is blocked. Leave Discord off if you don’t accept that risk.
 
 ### Enable Discord on your server
 
-In the [generator](/configure/), select **Tools → Discord**. The ZIP enables Discord in the chat service and adds a private volume. It contains no Discord credentials. You don’t need an application ID, bot token or OAuth callback. For a source installation, add `compose.discord.yaml` before `compose.caddy.yaml` in the existing `COMPOSE_FILE` list. Keep your other overlays.
+In the [generator](/configure/), select **Tools → Discord**. The ZIP enables Discord in the chat service and adds a private volume. It contains no Discord credentials. You don’t need an application ID, bot token or OAuth callback. For a source installation, include `discord` in the [app list](#manual-installations).
 
 ### Manage a profile
 
@@ -42,10 +50,10 @@ Use one Google Cloud project for the installation. Waddleby uses the Google APIs
 gcloud services enable gmail.googleapis.com calendar-json.googleapis.com drive.googleapis.com meet.googleapis.com people.googleapis.com tasks.googleapis.com docs.googleapis.com sheets.googleapis.com slides.googleapis.com
 ```
 
-For a generated stack, select **Tools → Google Workspace** and run the generated setup script after preparing the JSON. The script checks for the file and sets its permissions. For source overlays, use the following example in the backend’s private `.env`. Keep existing overlays and add the Google overlay before Caddy.
+For a generated stack, select **Tools → Google Workspace** and run the generated setup script after preparing the JSON. The script checks for the file and sets its permissions. For source overlays, use the following example in the backend’s private `.env`. Keep existing overlays and include `google` in your [app list](#manual-installations).
 
 ```dotenv
-COMPOSE_FILE=compose.yaml:compose.google.yaml:compose.caddy.yaml
+COMPOSE_FILE=compose.yaml:private/apps.json:deploy/compose/caddy.yaml
 WADDLEBY_HOST=pip.example.com
 WADDLEBY_GOOGLE_REDIRECT_URI=https://pip.example.com/oauth/google/callback
 ```
@@ -86,15 +94,15 @@ In chat, Pip uses confirmed links to recognize the same person across permitted 
 
 For a redirect mismatch compare protocol, host, port and path, register the exact URL and download the JSON again. For access denied, check the test user and Workspace administrator policy. If Google rejects a request, open **Google Cloud setup** and check that the API is enabled in the project that owns the OAuth client. Google [expires external Testing refresh tokens after seven days](https://developers.google.com/identity/protocols/oauth2#expiration) for these scopes. Use Sign in again to renew access, then review tools again. Public distribution of sensitive or restricted scopes may require Google verification.
 
-If Google is missing, check that the generated file includes Google Workspace or the source installation uses the Google overlay. The export must contain a `web` client with that exact redirect. Check `docker compose logs chat` privately. For generated files add `-f compose.waddleby.yaml` after `docker compose`. See Google’s [web server OAuth instructions](https://developers.google.com/identity/protocols/oauth2/web-server).
+If Google is missing, check that the generated file includes Google Workspace or your manual app list includes `google`. The export must contain a `web` client with that exact redirect. Check `docker compose logs chat` privately. For generated files add `-f compose.waddleby.yaml` after `docker compose`. See Google’s [web server OAuth instructions](https://developers.google.com/identity/protocols/oauth2/web-server).
 
 ## GitHub
 
-Enable `compose.github.yaml`. Add your account with a narrowly scoped personal access token accepted by the [official remote server](https://github.com/github/github-mcp-server/blob/main/docs/remote-server.md). Start with its read-only endpoint. The tools available depend on token access and organization policy.
+Include `github` in the [app list](#manual-installations). Add your account with a narrowly scoped personal access token accepted by the [official remote server](https://github.com/github/github-mcp-server/blob/main/docs/remote-server.md). Start with its read-only endpoint. The tools available depend on token access and organization policy.
 
 ## Linear
 
-Enable `compose.linear.yaml`. In Settings, add a separate [Linear API key](https://linear.app/docs/mcp) for each workspace. Use the read-only endpoint unless you need changes.
+Include `linear` in the [app list](#manual-installations). In Settings, add a separate [Linear API key](https://linear.app/docs/mcp) for each workspace. Use the read-only endpoint unless you need changes.
 
 ## Slack
 
@@ -113,10 +121,10 @@ python3 deploy/slack-manifest.py --origin https://pip.example.com > slack-manife
 
 ### 2\. Configure your server
 
-Edit the private `.env` next to your backend Dockerfile. For source overlays, add Slack before Caddy and keep all other existing overlays. For a generated installation, add only the two client credentials and the optional live token. The generated Compose file already includes the HTTPS callback.
+Edit the private `.env` next to your backend Dockerfile. For a manual installation, include `slack` in the [app list](#manual-installations) and keep existing overlays. For a generated installation, add only the two client credentials and the optional live token. The generated Compose file already includes the HTTPS callback.
 
 ```dotenv
-COMPOSE_FILE=compose.yaml:compose.slack.yaml:compose.caddy.yaml
+COMPOSE_FILE=compose.yaml:private/apps.json:deploy/compose/caddy.yaml
 WADDLEBY_HOST=pip.example.com
 WADDLEBY_SLACK_REDIRECT_URI=https://pip.example.com/oauth/slack/callback
 WADDLEBY_SLACK_CLIENT_ID=replace-with-client-id
@@ -127,7 +135,7 @@ WADDLEBY_SLACK_CLIENT_SECRET=replace-with-client-secret
 
 For live events, verify [Socket Mode](https://docs.slack.dev/apis/events-api/using-socket-mode/) is on. Under **Basic Information → App-Level Tokens**, generate a token with `connections:write` and set the last variable. Keep secrets out of the public generator and manifest.
 
-Run `chmod 600 .env`. For a generated setup run `sh setup.sh`. To enable Slack and Google together in a source install, use `COMPOSE_FILE=compose.yaml:compose.google.yaml:compose.slack.yaml:compose.caddy.yaml` and configure both callbacks. On an existing source deployment run `docker compose config --quiet` then `docker compose up -d --build --wait`. On a fresh host follow [Quickstart](/docs/).
+Run `chmod 600 .env`. For a generated setup run `sh setup.sh`. To enable Slack and Google together in a source install, include both `google` and `slack` in `--apps` and configure both callbacks. On an existing source deployment run `docker compose config --quiet` then `docker compose up -d --build --wait`. On a fresh host follow [Quickstart](/docs/).
 
 ### 3\. Link and verify your workspace
 
@@ -143,7 +151,7 @@ Check the Compose overlay and both credentials. If only the live toggle is missi
 
 ## Notion
 
-Enable `compose.notion.yaml`. Add an account and authorize a workspace in the [Notion sign-in window](https://www.notion.com/help/notion-mcp). Use the same Caddy HTTPS origin. Waddleby registers the callback automatically. Connect another workspace separately.
+Include `notion` in the [app list](#manual-installations). Add an account and authorize a workspace in the [Notion sign-in window](https://www.notion.com/help/notion-mcp). Use the same Caddy HTTPS origin. Waddleby registers the callback automatically. Connect another workspace separately.
 
 ## Optional webhooks
 

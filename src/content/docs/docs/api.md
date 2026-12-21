@@ -2,7 +2,7 @@
 title: "Owner API v1"
 ---
 
-Use the [client contract](https://github.com/Waddleby/backend/tree/dadc9ad8958e8eb9aa4a645385a7d011c2b130cf/contracts/client/v1/) for authentication, WebSocket requests, error handling and test vectors. The [OpenAPI specification](https://github.com/Waddleby/backend/blob/dadc9ad8958e8eb9aa4a645385a7d011c2b130cf/contracts/client/v1/openapi.json) defines the HTTP operations.
+Use the [client contract](https://github.com/Waddleby/backend/tree/6d04924e8ad76b9e81e9d0d426b941e1f5dc4725/contracts/client/v1/) for authentication, WebSocket requests, error handling and test vectors. The [OpenAPI specification](https://github.com/Waddleby/backend/blob/6d04924e8ad76b9e81e9d0d426b941e1f5dc4725/contracts/client/v1/openapi.json) defines the HTTP operations.
 
 | Method | Path | Operation |
 | --- | --- | --- |

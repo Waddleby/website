@@ -12,7 +12,7 @@ To route routine alerts, enable alerts and **Route alerts by availability** on e
 
 ## Pick your devices
 
-Enable the [official MCP Server integration](https://www.home-assistant.io/integrations/mcp_server/) in Home Assistant. Expose only the entities and AI tools you want this account to access. Enable `compose.homeassistant.yaml` for Waddleby.
+Enable the [official MCP Server integration](https://www.home-assistant.io/integrations/mcp_server/) in Home Assistant. Expose only the entities and AI tools you want this account to access. For a manual installation, include `homeassistant` in the [app list](/docs/connectors/#manual-installations).
 
 ## Prepare the token
 

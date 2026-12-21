@@ -54,9 +54,14 @@ function templateFor(files) {
 }
 
 function generate() {
-  for (const key of ['', '.homeassistant','.push','.caddy']) {
-    const file = 'compose'+key+'.yaml'
-    writeFileSync(join(directory,file),source(file))
+  writeFileSync(join(directory,'compose.yaml'),source('compose.yaml'))
+  writeFileSync(join(directory,'compose.caddy.yaml'),source('deploy/compose/caddy.yaml'))
+  const apps = JSON.parse(source('deploy/compose/apps.json'))
+  for (const key of ['homeassistant','push']) {
+    const {environment,volumes=[],secrets={}} = apps[key]
+    const chat = {environment,volumes,secrets:Object.keys(secrets)}
+    const mounts = Object.fromEntries(volumes.map(mount=>[mount.split(':')[0],{}]))
+    writeFileSync(join(directory,'compose.'+key+'.yaml'),JSON.stringify({services:{chat},volumes:mounts,secrets}))
   }
   const profiles = {commit}
   for (const ha of [false,true]) for(const push of [false,true]) {
@@ -67,7 +72,7 @@ function generate() {
   }
   profiles.scorers={}
   for (const key of ['model','triage']) {
-    const overlay=source('compose.'+key+'.yaml')
+    const overlay=source('deploy/compose/'+key+'.yaml')
     const [service,secrets]=overlay.split('\n  triage:\n')[1].split('\nsecrets:\n')
     profiles.scorers[key]={service:'  triage:\n'+service.trimEnd()+'\n',secrets:secrets.trimEnd()+'\n'}
   }
@@ -89,6 +94,7 @@ function generate() {
       if (guides[page]) return '](/docs/'+guides[page]+'/'+(anchor ? '#'+anchor : '')+')'
       if (path==='deploy/web.md#first-install') return '](/docs/#start-with-docker-compose)'
       if (path==='deploy/web.md#https-with-caddy') return '](/docs/server/#https-with-caddy)'
+      if (path==='deploy/web.md#deploy-connectors') return '](/docs/connectors/#manual-installations)'
       if (path==='deploy/web.md#google-oauth') return '](/docs/connectors/#google-workspace)'
       if (path==='deploy/helm/waddleby/values.yaml') return '](/docs/helm-values/)'
       return ']('+origin+'/blob/'+commit+'/'+path+')'
