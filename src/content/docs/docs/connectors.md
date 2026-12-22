@@ -26,7 +26,7 @@ Pip can’t use an account on a schedule until you turn on background access.
 
 ### Update an existing account
 
-In v0.1.0-beta.3 and earlier, every GitHub, Linear and Notion tool started blocked. Accounts you connected then keep those permissions after you upgrade. To get the new ones, remove the account and add it again.
+In v0.1.0-beta.4 and earlier, every GitHub, Linear and Notion tool started blocked. Accounts you connected then keep those permissions after you upgrade. To get the new ones, remove the account and add it again.
 
 Choose **Refresh tools** to load the provider’s current list. Tools you’ve reviewed keep their setting, and new ones start blocked. If you replace a token, the starting permissions apply again except where you chose something stricter.
 

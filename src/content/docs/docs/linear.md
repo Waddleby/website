@@ -5,7 +5,7 @@ title: "Linear"
 Pip can find issues, projects, documents and updates, watch the issues assigned to you and prepare new issues or comments for you to approve. Waddleby connects to Linear’s [official MCP server](https://linear.app/docs/mcp) with a personal API key. Add a separate account for each workspace.
 
 :::note
-Linear renamed all of its tools in December 2026. Waddleby v0.1.0-beta.3 and earlier don’t recognize the new names, so you can’t use automatic checks or Always allow with Linear in those versions. Upgrade, then remove the account and add it again.
+Linear renamed all of its tools in December 2026. Waddleby v0.1.0-beta.4 and earlier don’t recognize the new names, so you can’t use automatic checks or Always allow with Linear in those versions. Upgrade, then remove the account and add it again.
 :::
 
 ## 1\. Create an API key
