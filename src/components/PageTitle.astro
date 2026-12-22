@@ -1,0 +1,11 @@
+---
+import PageTitle from '@astrojs/starlight/components/PageTitle.astro'
+const start = Astro.locals.starlightRoute.id === 'docs'
+---
+{start
+  ? <div class="start"><PageTitle /><img src="/assets/pip.svg" width="150" height="150" alt="" /></div>
+  : <PageTitle />}
+<style>
+  .start {display: flex; align-items: center; justify-content: space-between; gap: 1rem}
+  img {width: clamp(84px, 14vw, 150px); height: auto; margin-block: -1.5rem -1.25rem}
+</style>

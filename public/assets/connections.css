@@ -1,39 +1,39 @@
 /* Connector settings inherit the dark standalone and light site palettes. */
 #settings .connection-controls{--tone:var(--accent,var(--blue));--border:var(--rule,var(--line));--muted-ink:var(--sub,var(--muted));--pane:var(--surface,#fff);--tinted:var(--tint,var(--ice));color:var(--ink);min-width:0;container-type:inline-size}
-#settings .connection-controls small{display:block;line-height:1.46;color:var(--muted-ink);font-size:13px;font-weight:450;overflow-wrap:anywhere;margin:4px 0 0}
+#settings .connection-controls small{display:block;line-height:1.46;color:var(--muted-ink);font-size:15px;font-weight:450;overflow-wrap:anywhere;margin:4px 0 0}
 #settings .action-switch{display:flex;align-items:center;gap:22px;padding:14px 0;min-height:52px;border-top:1px solid var(--border)}
-#settings .action-switch label{display:block;cursor:pointer;flex:1;font-size:15px;line-height:1.36;font-weight:660}
+#settings .action-switch label{display:block;cursor:pointer;flex:1;font-size:17px;line-height:1.36;font-weight:700}
 #settings .action-switch input[role=switch]{appearance:none;position:relative;width:40px;height:24px;min-width:40px;flex:none;margin:0;border:0;border-radius:16px;background:color-mix(in srgb,var(--muted-ink) 50%,var(--pane));cursor:pointer}
 #settings .action-switch input[role=switch]:checked{background:var(--tone)}
-#settings .action-switch input[role=switch]::before{content:"";display:block;position:absolute;inset:3px auto auto 3px;transform:none;background:var(--pane);height:18px;width:18px;border-radius:50%;box-shadow:0 1px 3px #061a3540}
+#settings .action-switch input[role=switch]::before{content:"";display:block;position:absolute;inset:3px auto auto 3px;transform:none;background:var(--pane);height:18px;width:18px;border-radius:50%;box-shadow:0 1px 3px #07261e40}
 #settings .action-switch input[role=switch]::after{display:none}
 #settings .action-switch input[role=switch]:checked::before{left:19px;transform:none}
 #settings .action-switch input:focus-visible,#settings .connection-controls input:focus-visible+span{outline:2px solid var(--tone);outline-offset:3px}
 #settings .connection-controls .scope{display:grid;background:none;border-radius:0;min-width:0;padding:0;border:0;margin:12px 0 22px;gap:8px}
 #settings .scope legend{margin:0 0 6px}
-#settings .scope legend,#settings .filter-block>strong{font-size:15px;line-height:1.35;font-weight:670;padding:0 0 5px}
-#settings .scope>label{font-size:14px;margin-top:7px;font-weight:570}
+#settings .scope legend,#settings .filter-block>strong{font-size:17px;line-height:1.35;font-weight:700;padding:0 0 5px}
+#settings .scope>label{font-size:16px;margin-top:7px;font-weight:700}
 #settings .selector{display:grid;grid-template-columns:1fr 1fr;background:var(--tinted);border:1px solid var(--border);border-radius:13px;padding:3px;gap:4px}
-#settings .selector label{position:relative;margin:0;display:block;text-align:center;font-size:14px;cursor:pointer;min-width:0}
+#settings .selector label{position:relative;margin:0;display:block;text-align:center;font-size:16px;cursor:pointer;min-width:0}
 #settings .selector input[type=radio]{position:absolute;pointer-events:none;inset:0;opacity:0;margin:0;padding:0;min-height:0;width:1px;height:1px}
 #settings .selector span{display:flex;align-items:center;justify-content:center;color:var(--muted-ink);padding:6px;min-height:40px;font-weight:600;border-radius:10px;height:100%}
-#settings .selector input:checked+span{background:var(--pane);color:var(--tone);box-shadow:0 1px 4px #0b284319,0 0 0 1px #7390bb28}
+#settings .selector input:checked+span{background:var(--pane);color:var(--tone);box-shadow:0 1px 4px #07261e1f,0 0 0 1px #07261e33}
 #settings .scope textarea{min-height:78px;background:var(--pane);padding:12px;border-radius:12px;width:100%;min-width:0;resize:vertical;font:inherit;font-size:16px;line-height:1.5;color:var(--ink);border:1px solid color-mix(in srgb,var(--border),var(--muted-ink) 28%)}
-#settings .scope textarea[aria-invalid=true]{border-color:var(--err,#bd3e25)}
+#settings .scope textarea[aria-invalid=true]{border-color:var(--err,#b3340f)}
 #settings .scope textarea:focus{outline:2px solid var(--tone);outline-offset:2px}
 #settings .scope small{margin:0}
-#settings .scope .issue{color:var(--err,#bd3e25)}
+#settings .scope .issue{color:var(--err,#b3340f)}
 #settings .message-filter{border-top:1px solid var(--border);margin:14px 0 0;padding:0}
 #settings .message-filter+.message-filter{margin-top:0}
-#settings .message-filter>summary{display:flex;font:inherit;font-size:14px;color:var(--ink);font-weight:600;gap:14px;align-items:center;list-style:none;cursor:pointer;width:100%;min-height:48px;line-height:1.35}
-#settings .message-filter>summary small{margin:0 0 0 auto;font-size:13px;text-align:right}
+#settings .message-filter>summary{display:flex;font:inherit;font-size:16px;color:var(--ink);font-weight:600;gap:14px;align-items:center;list-style:none;cursor:pointer;width:100%;min-height:48px;line-height:1.35}
+#settings .message-filter>summary small{margin:0 0 0 auto;font-size:15px;text-align:right}
 #settings .message-filter>summary::-webkit-details-marker{display:none}
 #settings .message-filter>summary::after{content:"";display:block;position:static;height:7px;width:7px;border:solid var(--muted-ink);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 5px 3px 0;flex:none}
 #settings .message-filter[open]>summary::after{transform:rotate(225deg);margin:3px 5px 0 0}
 #settings .type-choices{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;padding:0 0 12px}
-#settings .type-choices label{display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:500;font-size:14px;min-height:42px;line-height:1.32}
+#settings .type-choices label{display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:500;font-size:16px;min-height:42px;line-height:1.32}
 #settings .type-choices input[type=checkbox]{appearance:auto;margin:0;width:17px;height:17px;flex:none;accent-color:var(--tone)}
 #settings .type-choices input[type=checkbox]::before,#settings .type-choices input[type=checkbox]::after{display:none}
 #settings summary small.actions-on{color:var(--accent,var(--blue))}
-@container (max-width:440px){#settings .type-choices{grid-template-columns:1fr}#settings .selector span{font-size:13px}#settings .action-switch{gap:16px}}
+@container (max-width:440px){#settings .type-choices{grid-template-columns:1fr}#settings .selector span{font-size:15px}#settings .action-switch{gap:16px}}
 @media(prefers-reduced-motion:no-preference){#settings .action-switch input[role=switch]::before{transition:left .16s ease}}

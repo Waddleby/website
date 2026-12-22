@@ -2,13 +2,15 @@
 title: "Event-driven Google Meet recaps"
 ---
 
-These instructions cover manual Compose installations. Check [which service handles connectors](/docs/readiness/#identify-your-installation). The generator does not include the Pub/Sub overlay. With only [Google OAuth](/docs/google/), Calendar checks for a recap about 20 minutes after an observed meeting ends. Enable the following path to bring that same check forward when Google produces the transcript. No browser extension, public endpoint or inbound port is required.
+With only [Google OAuth](/docs/google/), Calendar checks for a recap about 20 minutes after an observed meeting ends. To bring that check forward, you can have Google notify Waddleby through Pub/Sub when the transcript is ready. You don’t need a browser extension, public endpoint or inbound port.
+
+These instructions apply to manual Compose installations. The generator doesn’t include the Pub/Sub overlay. Before you start, check [which service handles connectors](/docs/readiness/#identify-your-installation).
 
 ## Prepare Google Cloud
 
 Use the project that owns the existing OAuth web client. [Google's subscription guide](https://developers.google.com/workspace/events/guides/create-subscription) lists billing and API prerequisites. Check Workspace policy and billing before creating resources. An administrator can create these once for a self-hosted installation. The [Meet transcript event](https://developers.google.com/workspace/events/guides/auth) uses the existing Meet account's `meetings.space.readonly` scope.
 
-Use a dedicated topic and pull subscription. The listener acknowledges unrelated messages on that subscription. Never share it with another application. In the correct, billing-enabled project, the following is a one-time example for a new installation.
+Use a dedicated topic and pull subscription. Never share the subscription with another application because the listener acknowledges unrelated messages too. For a new installation, run this example once in the correct project with billing enabled.
 
 ```sh
 PROJECT="$(gcloud config get-value project)"
@@ -35,7 +37,9 @@ The subscriber needs [consume permission on this subscription](https://docs.clou
 
 ## Configure the server
 
-On the Docker host in the backend directory, provision the subscriber JSON as `private/google_pubsub.json`. If local service account keys are permitted, one way to create that file on the host with the correct gcloud project and `READER` selected is below. Never paste the key in chat or into the web form. Keep the existing OAuth JSON separate. If keys are prohibited, keep timer-based recaps.
+On the Docker host, go to the backend directory and save the subscriber JSON as `private/google_pubsub.json`. Keep it separate from the existing OAuth JSON. Never paste the key into chat or the web form.
+
+If local service account keys are prohibited, keep timer-based recaps. If they’re allowed, you can create the file on the host with the following commands. First make sure you’ve selected the correct gcloud project and `READER`.
 
 ```sh
 umask 077
@@ -62,14 +66,20 @@ docker compose up -d --wait "$service"
 
 ## Enable transcript checks
 
-In web Settings, connect Google Meet, allow **Read meet transcript** and scheduled reads. In Google Calendar, allow scheduled reads and automatic checks for **List events**. Under **After meetings**, select that Meet account, turn on **Check as soon as Google finishes a transcript**, and save. Repeat for each calendar.
+In web Settings, connect Google Meet and allow **Read meet transcript** and scheduled reads. Then open Google Calendar and allow scheduled reads and automatic checks for **List events**. Under **After meetings**, select that Meet account, turn on **Check as soon as Google finishes a transcript**, and save. Repeat for each calendar.
 
 ## Verify and disable
 
-Use a consented test meeting visible to the connected calendar before it ends. Google transcription must have been turned on in Meet. The worker still checks the selected account, scheduled-read policy, exact meeting code and occurrence, quiet hours and budgets. A call that misses the scheduled midpoint or lacks an accessible transcript can be skipped. The app does not join, start transcription or send messages to participants.
+Get consent for a test meeting and make sure it’s visible to the connected calendar before it ends. Google transcription must have been turned on in Meet.
 
-The connector checks eligible spaces about every two minutes, starting six hours before a meeting. It requests only `google.workspace.meet.transcript.v2.fileGenerated`, verifies the event through the Meet API and wakes the same one-shot recap as the timer. Workspace subscriptions use a 24-hour lifetime and are renewed near expiry for eligible spaces. The scheduled path stays available during outages. A transcript still being generated can get one more check 30 minutes later. Inspect Activity for one recap. Check the selected service’s log for subscription or delivery warnings. Avoid logging raw event payloads.
+The worker still checks the selected account, scheduled-read policy, exact meeting code and occurrence, quiet hours and budgets. A call that misses the scheduled midpoint or lacks an accessible transcript can be skipped. The app does not join, start transcription or send messages to participants.
+
+The connector checks eligible spaces about every two minutes, starting six hours before a meeting. It requests only `google.workspace.meet.transcript.v2.fileGenerated`, verifies the event through the Meet API and triggers the same one-time recap check as the timer. Workspace subscriptions use a 24-hour lifetime and are renewed near expiry for eligible spaces. The scheduled path stays available during outages. A transcript still being generated can get one more check 30 minutes later.
+
+Look for a single recap in Activity and check the selected service’s log for subscription or delivery warnings. Avoid logging raw event payloads.
 
 ### Stop event delivery
 
-Clear the event option and save. Old grants can no longer trigger recaps. Short-lived Workspace subscriptions are left to expire. To remove event delivery completely, rerun `python3 deploy/prepare.py --apps` with all previously selected apps except `meet-events`, recreate the selected service and retire the dedicated subscription, topic and subscriber key after confirming they are unused.
+Clear the event option and save. Old grants can no longer trigger recaps, and short-lived Workspace subscriptions expire on their own.
+
+To remove event delivery completely, rerun `python3 deploy/prepare.py --apps` with all previously selected apps except `meet-events`, recreate the selected service and retire the dedicated subscription, topic and subscriber key after confirming they are unused.

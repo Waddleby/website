@@ -6,7 +6,9 @@ Test a [paired backup](/docs/content/) away from the live stack. Use `shasum` to
 
 ## Restore rehearsal
 
-Use a separate empty installation with the matching version, fresh volumes and the required local secrets. Keep external connectors and inference stopped. Verify the backup checksums. Bootstrap PostgreSQL and its logins with the migrator. Restore the dump into a new database, switch the databases and restore the matching files before starting writers. Use only your trusted archive. Run this from the isolated installation directory. Choose an unused project name with fresh volumes and replace the example path with the absolute path to your backup.
+Use a separate, empty installation with the matching version, fresh volumes and the required local secrets. Keep external connectors and inference stopped. Use only your trusted archive.
+
+From the isolated installation directory, run the commands below with an unused project name and the absolute path to your backup. They verify the checksums and use the migrator to initialize PostgreSQL and its logins. They then restore the dump into a new database, switch databases and restore the matching files. Keep writers stopped until the files are back in place.
 
 ```sh
 set -eu
@@ -28,4 +30,4 @@ docker compose run --rm -T --no-deps archive -xf - < "$snapshot/content.tar"
 docker compose run --rm -T --no-deps migrate
 ```
 
-The final migration rechecks every referenced file, even at the current schema version. Stop on error. Confirm owner identity, a scoped note, historical editions and a downloaded file before returning the installation to service.
+The final migration rechecks every referenced file, even at the current schema version. Stop if you see an error. Confirm owner identity, a scoped note, historical editions and a downloaded file before returning the installation to service.

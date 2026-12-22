@@ -2,11 +2,11 @@
 title: Owner file storage
 ---
 
-PostgreSQL tracks file versions. The content volume stores the files themselves. Always [back them up together](/docs/content/).
+PostgreSQL tracks file versions, while the content volume stores the files themselves. Always [back them up together](/docs/content/).
 
 ## Layout
 
-Files live under `/var/lib/waddleby/content` inside the chat and worker containers. Each name uses the SHA-256 digest of the exact bytes. Identical content in the same directory shares one file.
+Files live under `/var/lib/waddleby/content` inside the chat and worker containers. Each filename uses the SHA-256 digest of the file’s exact bytes, so identical content in the same directory shares one file.
 
 | Directory | Authoritative bytes | How to edit |
 | --- | --- | --- |
@@ -17,11 +17,13 @@ Files live under `/var/lib/waddleby/content` inside the chat and worker containe
 | attachments | Exact original uploaded bytes | Attach a new version in chat |
 | excerpts and previews | Extracted text and JPEG previews | Generated during upload |
 
-PostgreSQL commits visibility, links, current file keys, versions, document decision annotations, skill activation, clocks, chat, rules, approvals and job state. It stages incomplete uploads. Operational records such as original messages, delayed notifications and submitted input can independently contain the same text. Bundled role instructions and built-in skills ship with the release.
+PostgreSQL commits visibility, links, current file keys, versions, document decision annotations, skill activation, clocks, chat, rules, approvals and job state. It also stages incomplete uploads.
+
+Original messages, delayed notifications and other operational records such as submitted input can each contain a separate copy of the same text. Bundled role instructions and built-in skills ship with the release.
 
 ## Inspect the index
 
-For an offline directory listing use `docker compose run --rm -T --no-deps archive -cf - . | tar -tf -`. Treat the listing as private too. To match names and editions to files, inspect the index locally. For example:
+For an offline directory listing use `docker compose run --rm -T --no-deps archive -cf - . | tar -tf -`. Keep the listing private. To match names and editions to files, you can run these queries against the local index.
 
 ```sh
 docker compose exec -T postgres psql -X -U postgres -d assistant <<'SQL'
@@ -34,4 +36,6 @@ SQL
 
 ## File versions and cleanup
 
-Published revisions are immutable. A save writes a temporary file, syncs it and publishes it under its digest before committing the reference. Missing or damaged bytes cause an error. Never overwrite a digest file. Use the editing paths above to preserve review, Undo and cross-device sync. Unreferenced files from rollback or withdrawal are eligible for worker cleanup once the file is five minutes old. Historical document editions and other live references keep their bytes. Forget does not erase independent copies in messages, exports or backups.
+Once published, a revision can’t change. When you save, Waddleby writes a temporary file, syncs it and publishes it under its digest before committing the reference. Missing or damaged bytes cause an error. Never overwrite a digest file. Use the editing paths above to preserve review, Undo and cross-device sync.
+
+After a rollback or withdrawal, the worker can remove an unreferenced file once it’s five minutes old. Waddleby keeps files that earlier document editions or other live references still use. Forget leaves independent copies in messages, exports and backups intact.

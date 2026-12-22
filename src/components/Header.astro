@@ -21,31 +21,46 @@ const {id} = Astro.locals.starlightRoute
   }
 </script>
 <style>
+  /* The header is the departure board in both themes. Search results open in a dialog and keep the page colours. */
+  :global(.header) {background: var(--board); border-bottom: 0}
   .toolbar {height: calc(var(--toolbar-height) - 2 * var(--sl-nav-pad-y))}
+  .toolbar :global(:is(.site-title, button[data-open-modal], .social-icons, starlight-theme-select)) {
+    --sl-color-white: #fff;
+    --sl-color-gray-1: #fff;
+    --sl-color-gray-2: #e0f0e9;
+    --sl-color-gray-3: #d0e6dc;
+    --sl-color-gray-5: #ffffff5c;
+    --sl-color-gray-6: #ffffff24;
+    --sl-color-black: transparent;
+    --sl-color-text-accent: #fff;
+    color: #fff;
+  }
+  .toolbar :global(option) {background: #fff; color: #07261e}
+  .toolbar :global(:is(a, button, select):focus-visible) {outline: 3px solid var(--here)}
   .sections {
     position: absolute;
     inset: auto 0 0;
     display: flex;
-    gap: clamp(1rem, 2.5vw, 2rem);
+    gap: clamp(1.125rem, 2.5vw, 2.125rem);
     padding-inline: var(--sl-nav-pad-x);
     height: var(--tabs-height);
     overflow-x: auto;
     overscroll-behavior-inline: contain;
     scrollbar-width: none;
-    background: var(--sl-color-bg-nav);
+    background: var(--board);
     mask-image: linear-gradient(to right, transparent, black 1rem, black calc(100% - 1rem), transparent);
   }
-  a {
+  .sections a {
     display: flex;
     align-items: center;
     white-space: nowrap;
-    border-bottom: 3px solid transparent;
+    border-block: 4px solid transparent;
     text-decoration: none;
-    color: var(--sl-color-gray-2);
-    font-size: .9375rem;
-    font-weight: 600;
+    color: #d9ece4;
+    font-size: 1rem;
+    font-weight: 650;
   }
-  a:hover, a[aria-current] {color: var(--sl-color-text-accent)}
-  a[aria-current] {border-color: var(--sl-color-accent)}
-  a:focus-visible {outline: 2px solid var(--sl-color-text-accent); outline-offset: -3px}
+  .sections a:hover, .sections a[aria-current] {color: #fff}
+  .sections a[aria-current] {border-bottom-color: var(--here)}
+  .sections a:focus-visible {outline: 3px solid var(--here); outline-offset: -5px}
 </style>

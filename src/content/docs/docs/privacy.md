@@ -2,7 +2,7 @@
 title: "Data & privacy"
 ---
 
-The server stores your history. OpenAI processes the context needed for replies.
+Your server stores your chat history. To answer you, OpenAI processes your message and the context Pip needs for the reply.
 
 ## What leaves your server
 
@@ -10,8 +10,8 @@ The server stores your history. OpenAI processes the context needed for replies.
 | --- | --- | --- |
 | Chat | OpenAI receives the prompt and relevant context. | History stays on your server. Start with `/private` to skip history, memory and tools. **The message still goes to OpenAI and remains in chat.** |
 | File analysis | OpenAI can receive previews and extracted text. | The original stays in the content volume. Remove sensitive details before attaching a file. |
-| Live calls | OpenAI processes microphone audio for speech and captions. | Waddleby stores the transcript, without raw audio. Use on-device dictation instead or disable live voice. |
-| Custom voices | OpenAI receives a voice description and stores the generated voice. | Choose a stock voice to avoid creation. Review [voice settings](/docs/voice/) before generating one. |
+| Live calls | OpenAI processes microphone audio for speech and captions. | Waddleby saves the transcript and leaves out the raw audio. Use on-device dictation instead or disable live voice. |
+| Custom voices | OpenAI receives a voice description and stores the generated voice. | Choose a stock voice if you don’t want OpenAI to create a new one. Review [voice settings](/docs/voice/) before generating one. |
 | Meeting recaps | The model provider receives reviewed notes or an automatically retrieved transcript. | Recaps are saved on the server. Disable automatic recaps under **After meetings** or choose **Keep on Mac** for local notes. |
 | Connected accounts | Connected services receive permitted requests. Selected updates and evidence can go to the model provider. | Revoke scheduled reads or disconnect the account. Earlier messages and records remain. |
 | Hosted screening | When enabled, the scoring provider receives selected event details. | Choose local rules in **Routine → Advanced**. Later AI investigations can still share context. |
@@ -22,19 +22,21 @@ The retention intervals below apply to Waddleby. External services have their ow
 
 ## Conversation history
 
-Messages are saved in PostgreSQL on your host. Earlier messages that were never submitted for inference stay out of future prompts.
+Waddleby saves messages in PostgreSQL on your host. If Waddleby never sent an earlier message to the model, it leaves that message out of future prompts.
 
 ## Shared files
 
-The server stores the original in the [private content volume](/docs/storage/) when you send a file. Incomplete uploads expire after 24 hours. Apple devices recognize text in photos and scanned PDF pages locally. The model receives the filename, a smaller preview and up to 8 KiB of recognized text for photos, or text up to 32 KiB from a document. PDF extraction covers up to 64 pages. If no text is found, only the first page is previewed. Recognition can miss a line or misread a number. Check the original if the details matter.
+When you send a file, your server saves the original in the [private content volume](/docs/storage/). Incomplete uploads expire after 24 hours.
+
+On Apple devices, text recognition for photos and scanned PDF pages runs on the device. The model receives the filename, a smaller preview and up to 8 KiB of recognized text for photos, or text up to 32 KiB from a document. PDF extraction covers up to 64 pages. If no text is found, only the first page is previewed. Check the original if the details matter, since text recognition can miss a line or misread a number.
 
 ## What reaches the model
 
-New requests can include recent conversation turns, notes retrieved on demand and a summary of relevant work. OpenAI processes that context. Research requests can also use web search. Connector decisions can include selected device changes, saved notes, local time, initiative and active topic names. Apple Push alerts carry generic text and opaque identifiers.
+OpenAI processes the context sent with each request. That can include recent messages, notes Pip looks up as needed and a summary of relevant work. Research requests can also use web search. Connector decisions can include selected device changes, saved notes, local time, initiative and active topic names. Apple Push alerts carry generic text and opaque identifiers.
 
 ## Retention
 
-The worker cleans up unfinished uploads and short-lived connector context. This does not erase messages already in chat or copies in your backups. See [the cleanup intervals](/docs/limits/#retention-periods). Disconnect accounts you no longer use, and keep the database, file snapshots and credentials together under your own backup retention policy.
+The worker removes unfinished uploads and short-lived connector context at [these intervals](/docs/limits/#retention-periods). Messages already in chat and copies in your backups remain. Disconnect accounts you no longer use, and keep the database, file snapshots and credentials together under your own backup retention policy.
 
 ## Owner access
 

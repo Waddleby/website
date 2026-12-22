@@ -2,14 +2,16 @@
 title: Install with Helm
 ---
 
-Install one workspace per namespace. The chart runs the API, worker, agent, PostgreSQL, NATS and a migration Job. It creates no public endpoint. Plan for downtime during upgrades.
+Install one workspace per namespace. The chart runs the API, worker, agent, PostgreSQL, NATS and a migration Job. It doesn’t create a public endpoint. Plan for downtime during upgrades.
 
-[Download and verify the latest release](/docs/releases/#verify-the-downloads). Run the steps below in the extracted directory with the same shell. The chart archive is one directory above it. The `v0.1.0-beta.1` chart runs connector work in the API. Charts with a separate gateway use different network settings.
+[Download and verify the latest release](/docs/releases/#verify-the-downloads). Stay in the same shell and run the commands below in the extracted directory. You’ll find the chart archive one directory above it.
+
+The `v0.1.0-beta.1` chart runs connector work in the API. Charts with a separate gateway use different network settings.
 
 ## Before installation
 
 - Use Helm 3, Kubernetes 1.30 or newer, and an IPv4 cluster with a CNI enforcing both directions of [NetworkPolicy](https://kubernetes.io/docs/concepts/services-networking/network-policies/). Use dedicated, trusted nodes or encrypted pod networking. The PostgreSQL and NATS connections inside this deployment use authentication without TLS. Policies alone do not encrypt traffic.
-- Use encrypted persistent storage with POSIX permissions, atomic rename, file locking, fsync and fsGroup support. Content is shared by the API, worker and migration Job and defaults to ReadWriteMany. Select a compatible class in `storage.content.className`. ReadWriteOnce for content works only if all three workloads can mount on the same node. Use a single-node cluster for that setting. The other four claims default to ReadWriteOnce.
+- Use encrypted persistent storage with POSIX permissions, atomic rename, file locking, fsync and fsGroup support. The API, worker and migration Job share the content volume, which defaults to ReadWriteMany. Select a compatible class in `storage.content.className`. ReadWriteOnce for content works only if all three workloads can mount on the same node. Use a single-node cluster for that setting. The other four claims default to ReadWriteOnce.
 - Restrict namespace administration, pod creation and labeling, port forwarding, exec, log access and Secret reads to trusted operators. Enable [Secret encryption at rest](https://kubernetes.io/docs/concepts/security/secrets-good-practices/). The API logs a temporary enrollment password on a fresh installation. Keep bootstrap logs out of shared collectors.
 
 Check your kubectl context before creating the namespace. If you opened a new shell, restore the `tag` variable from the release you downloaded.
@@ -23,7 +25,7 @@ kubectl label namespace waddleby pod-security.kubernetes.io/enforce=restricted
 
 ## Fresh credentials and installation
 
-Create a fresh credential set once. Use a protected staging directory outside the checkout. The credential script produces independent service passwords and the NATS permissions that match them. Store an encrypted copy of the generated directory in your secret manager, then remove the staging copy. Never import an entire installation's private directory into a Secret.
+Generate credentials once in a protected staging directory outside the checkout. The credential script produces independent service passwords and the NATS permissions that match them. Store an encrypted copy of the generated directory in your secret manager, then remove the staging copy. Never import an entire installation's private directory into a Secret.
 
 ```sh
 set -eu
@@ -72,6 +74,8 @@ kubectl -n waddleby logs deployment/wb-pip-api
 kubectl -n waddleby port-forward --address 127.0.0.1 service/wb-pip-api 8080:8080
 ```
 
-Open http://127.0.0.1:8080 and replace the temporary password. Use the same loopback address for ChatGPT plan login. The default plan connection covers interactive chats. For background work either authorize `planBackground: true` explicitly or sign Codex in with `kubectl -n waddleby exec -it deployment/wb-pip-agent -- /bin/codex login --device-auth`. The agent keeps credentials on its own claim. Set `provider: codex` for Codex only.
+Open http://127.0.0.1:8080 and replace the temporary password. Use the same loopback address for ChatGPT plan login. By default, the plan connection covers interactive chats.
 
-The migration Job uses the backend's advisory lock, validates file references and provisions missing database roles. It retries while PostgreSQL starts. The API and worker can restart during initial provisioning and only report ready after database and broker checks. Inspect the Job and pod events if installation times out. Do not regenerate credentials for an existing database.
+For background work, either authorize `planBackground: true` explicitly or sign Codex in with `kubectl -n waddleby exec -it deployment/wb-pip-agent -- /bin/codex login --device-auth`. The agent keeps credentials on its own claim. Set `provider: codex` for Codex only.
+
+The migration Job uses the backend's advisory lock, validates file references and provisions missing database roles. It retries while PostgreSQL starts. During initial provisioning, the API and worker can restart. They report ready only after checking the database and broker. Inspect the Job and pod events if installation times out. Do not regenerate credentials for an existing database.

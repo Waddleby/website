@@ -6,8 +6,8 @@ Start with [the chart and credentials](/docs/helm/#fresh-credentials-and-install
 
 ## Optional integrations
 
-- **Combined chart** — enable `network.apiHTTPS` for cloud connectors, public MCP endpoints, voice or push. The API receives the corresponding Secret keys.
-- **Separate gateway chart** — enable `network.gatewayHTTPS` for cloud connectors or public MCP endpoints and `network.apiHTTPS` for voice or push. Connector keys go to the gateway.
+- **Combined chart**. Enable `network.apiHTTPS` for cloud connectors, public MCP endpoints, voice or push. The API receives the corresponding Secret keys.
+- **Separate gateway chart**. Enable `network.gatewayHTTPS` for cloud connectors or public MCP endpoints and `network.apiHTTPS` for voice or push. Connector keys go to the gateway.
 
 Add the keys below to the existing Secret before installation or upgrade.
 
@@ -21,11 +21,13 @@ Add the keys below to the existing Secret before installation or upgrade.
 | APNs | `push.topic`, `push.team`, `push.keyID`, `push.sandbox` | `apns_key` |
 | Hosted triage | `triage: shadow` or `filter` | `decisions_api_key`, projected only into triage |
 
-Newlines in API key environment variables are significant. Use the exact values. Hosted triage and voice may incur provider charges. Bump `secretRevision` on rotation. Changing a Secret does not reset existing PostgreSQL login passwords. Coordinate those changes with the database administrator and regenerate matching NATS configuration when changing broker credentials.
+Use the exact API key values, because newlines in environment variables are significant. Your provider may charge for hosted triage and voice.
+
+When you rotate credentials, increase `secretRevision`. Updating a Secret doesn’t reset existing PostgreSQL login passwords, so coordinate password changes with the database administrator. If you change broker credentials, regenerate the matching NATS configuration.
 
 ## Usage settings
 
-The API and worker use the same local day and limits. Set these in your private values file before installation or upgrade.
+The API and worker use the same local day and limits. Set these limits in your private values file before installing or upgrading.
 
 | Setting | Default | Scope |
 | --- | --- | --- |

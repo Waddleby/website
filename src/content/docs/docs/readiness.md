@@ -2,21 +2,23 @@
 title: Compose installation checks
 ---
 
-Use a dedicated directory and a unique Compose project per workspace. The default HTTP port binds to loopback. Use a private network and the [HTTPS setup](/docs/server/#https-with-caddy) for another device. Run the commands below on the Docker host.
+Use a dedicated directory and a unique Compose project for each workspace. The default HTTP port binds to loopback, so you’ll need a private network and the [HTTPS setup](/docs/server/#https-with-caddy) to connect from another device. Run these commands on the Docker host.
 
 ## Identify your installation
 
-For the generator, run `export COMPOSE_FILE=compose.waddleby.yaml` in each shell. For manual installations, keep the Compose files from your original `.env`. Run `docker compose config --services`. If the list includes `gateway`, follow the separate gateway instructions. Otherwise `chat` handles connectors, including on `v0.1.0-beta.1`.
+If you used the generator, run `export COMPOSE_FILE=compose.waddleby.yaml` in each shell. For a manual installation, keep the Compose files from your original `.env`.
+
+Run `docker compose config --services`. If the list includes `gateway`, follow the separate gateway instructions. Otherwise `chat` handles connectors, including on `v0.1.0-beta.1`.
 
 ## First start
 
-Use Git, Python 3 and Docker with Compose v2.24.4 or newer for source builds. A verified release bundle needs Python and Docker only after download. The installer uses your current Docker context. Check it with `docker context show` before starting.
+Use Git, Python 3 and Docker with Compose v2.24.4 or newer for source builds. Once you’ve downloaded and verified a release bundle, you only need Python and Docker. Before starting, run `docker context show` to check which Docker context the installer will use.
 
 ```sh
 python3 deploy/install.py
 ```
 
-The installer validates the selected services and mounts, prepares credentials, builds or pulls images, prompts for Codex device sign-in and starts the stack. Never share the device code. The installer does not send a test prompt. Finishing onboarding and enabling integrations can use provider quota.
+The installer validates the selected services and mounts, prepares credentials, builds or pulls images, prompts for Codex device sign-in and starts the stack. Never share the device code. The installer doesn’t send a test prompt, but finishing onboarding and enabling integrations can use your provider quota.
 
 For a local test without provider sign-in use `python3 deploy/install.py --skip-login`. Set the owner password in the browser, then stop at the ChatGPT step. To continue later, run `docker compose exec agent codex login --device-auth` and retry the step. The separate plan provider has its own sign-in flow.
 
@@ -24,7 +26,9 @@ For manual connectors, prepare your [complete app list](/docs/connectors/#manual
 
 ## Diagnostics
 
-Run `python3 deploy/install.py --check` after preparation to validate the Compose model without starting containers. Use `python3 deploy/install.py --status` to check running services and the completed migration. For the generated configuration, export `COMPOSE_FILE=compose.waddleby.yaml` first. Diagnostics do not perform external account reads. A healthy stack does not confirm provider login, connector permissions or external TLS.
+If you used the generator, export `COMPOSE_FILE=compose.waddleby.yaml` first. After preparation, run `python3 deploy/install.py --check` to validate the Compose model without starting containers. Use `python3 deploy/install.py --status` to check running services and the completed migration.
+
+Diagnostics don’t read external accounts. Even if the stack is healthy, you still need to check provider login, connector permissions and external TLS separately.
 
 | Symptom | What to do |
 | --- | --- |

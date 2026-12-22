@@ -47,25 +47,7 @@ button{cursor:pointer}
 .ground{position:relative;z-index:2;background:var(--ground);color:#fff}
 .ground :focus-visible,.approval :focus-visible{outline-color:var(--yellow)}
 
-/* The scene. Every colour is a custom property, so one drawing holds every hour. */
-.sky1{fill:var(--sky1)}.sky2{fill:var(--sky2)}.sky3{fill:var(--sky3)}
-.stars{fill:#fff;opacity:var(--stars,0)}.clouds{fill:var(--cloud);transform:translateX(var(--drift,0))}
-.sun{fill:var(--sun);transform:translate(var(--sx,560px),var(--sy,255px))}
-.moon{fill:#f8edc4;opacity:var(--moon,0);transform:translate(var(--mx,-200px),var(--my,130px))}
-.al{fill:var(--al)}.ar{fill:var(--ar)}.far{fill:var(--far)}.hill{fill:var(--hill)}.hill2{fill:var(--hill2)}
-.wall{fill:var(--wall)}.wall2{fill:var(--wall2)}.wallS{fill:var(--wallS)}.roof{fill:var(--roof)}.roofS{fill:var(--roofS)}.copper{fill:var(--copper)}
-.tree{fill:var(--tree)}.tree2{fill:var(--tree2)}.water{fill:var(--water)}.water2{fill:var(--water2)}.bridge{fill:var(--shade)}
-.g1{fill:var(--g1)}.g2{fill:var(--g2)}.g3{fill:var(--g3)}
-.rail{fill:none;stroke:var(--roofS);stroke-width:1.4}
-.dial-b{fill:var(--roofS)}.dial{fill:#fff6dc}.ticks{stroke:#09102f;stroke-width:2}.hand{fill:#09102f;transform-origin:638px 354px}.pin,.gold{fill:#e8a317}
-.hh{transform:rotate(calc(var(--t,6)*30deg))}.mm{transform:rotate(calc(var(--t,6)*360deg))}
-.tram{transform:translate(var(--tram,300px),436px)}.tram-r{fill:#d8232e}.tram-k{fill:#5e1020}.tram-w{fill:var(--g1)}
-
-[data-hour="6"]{--sky1:#f2a08e;--sky2:#f8c2a0;--sky3:#fde3b4;--cloud:#fbd9c6;--sun:#ee4b35;--lit:#ffc9ae;--shade:#8e7db4;--far:#7f70a8;--hill:#574f8c;--wall:#e0ae9f;--wallS:#a97f94;--roof:#94435a;--roofS:#6e2f50;--tree:#37406f;--water:#d3a6ae;--ground:#2c2154;--al:#ffc9ae;--ar:#8e7db4;--wall2:#ca9b9b;--hill2:#695e99;--tree2:#45477c;--water2:#e0b8b0;--copper:#8e7a9b;--g1:#ffcb5e;--g2:#815a85;--g3:#815a85;--t:6;--sx:560px;--sy:255px;--mx:-200px;--my:170px;--stars:0;--moon:0;--tram:300px}
-[data-hour="7"]{--sky1:#f5be9c;--sky2:#fad6ac;--sky3:#fdebc2;--cloud:#fff0e0;--sun:#f26a35;--lit:#ffe2c8;--shade:#92a0c8;--far:#7f92bc;--hill:#4d6a8c;--wall:#efcba6;--wallS:#bd9a93;--roof:#bc4f4c;--roofS:#8d3a4c;--tree:#2f5470;--water:#b7bdc2;--ground:#173a56;--al:#ffe2c8;--ar:#92a0c8;--wall2:#dbb79f;--hill2:#637ca1;--tree2:#3d5e7c;--water2:#cccbc3;--copper:#8993a2;--g1:#95748f;--g2:#95748f;--g3:#95748f;--t:7;--sx:430px;--sy:262px;--mx:-200px;--my:170px;--stars:0;--moon:0;--tram:300px}
-[data-hour="21"]{--sky1:#352c72;--sky2:#8c3f7c;--sky3:#f06c4b;--cloud:#a64e80;--sun:#ff5a36;--lit:#e08f9e;--shade:#50407f;--far:#43347a;--hill:#2a2355;--wall:#755283;--wallS:#4c3968;--roof:#44265a;--roofS:#2e1a45;--tree:#1f1b48;--water:#7b4680;--ground:#1d1442;--al:#50407f;--ar:#e08f9e;--wall2:#644878;--hill2:#352b65;--tree2:#241f4e;--water2:#9c5476;--copper:#644970;--g1:#ffcb5e;--g2:#ffcb5e;--g3:#e9ba66;--t:21;--sx:1500px;--sy:300px;--mx:560px;--my:170px;--stars:0.5;--moon:1;--tram:300px}
 .view,.night-view,.end-view{position:relative;overflow:hidden;background:var(--sky1)}
-.scene{position:absolute;bottom:0;left:50%;width:max(100%,1240px);max-width:none;translate:-50% 0;overflow:visible;aspect-ratio:1600/475}
 
 /* Header */
 .top{position:absolute;inset:0 0 auto;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;max-width:1424px;margin-inline:auto;padding:16px var(--gutter)}
