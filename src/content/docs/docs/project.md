@@ -2,7 +2,7 @@
 title: Project and support
 ---
 
-The [backend](https://github.com/Waddleby/backend) contains the web client, Go services, API contracts and deployment files. You’ll find the guides and browser setup generator in the [website](https://github.com/Waddleby/website) repository. If you don’t have access to the separate Apple or Meet companion repositories, use the web client.
+The [backend](https://github.com/Waddleby/backend) contains the Go services, connectors, API contracts and deployment files. The [web client](https://github.com/Waddleby/app-web) has its own repository, and the backend includes a released version of it. You’ll find the guides and browser setup generator in the [website](https://github.com/Waddleby/website) repository. If you don’t have access to the separate Apple or Meet companion repositories, use the web client.
 
 ## Contribute
 

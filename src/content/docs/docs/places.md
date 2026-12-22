@@ -1,0 +1,35 @@
+---
+title: "Places & Travel"
+---
+
+Let Pip look up trains, weather, routes and public holidays, and tell you when a journey you watch changes.
+
+## Add a profile
+
+These connectors arrive in the release after v0.1.0-beta.1. Open **Settings → Connectors** on the web. Add a profile for each place, region or journey you want to use. These four connectors run in the gateway without an extra Compose service. The name you give a profile helps Pip tell places apart.
+
+For automatic updates, open **Permissions**, set the relevant tool to **Always allow**, enable scheduled reads and turn on automatic checks. The first check establishes a baseline. Later changes go through the same notification rules as other connected apps. Editing a profile pauses automatic checks until you enable them again.
+
+## SBB
+
+1. Add an SBB profile. You can leave the stops blank and use [transport.opendata.ch](https://transport.opendata.ch/) without a key. A [Swiss OJP 2.0](https://opentransportdata.swiss/en/) key switches the profile to that service. Use exact stop names with OJP.
+2. Open **Settings → Places & Travel** on the web or **Connections → Places & Travel** on Apple. Pick the profile and search for your trip. An arrival deadline includes your arrival buffer, ten minutes by default.
+3. To follow a connection, enable automatic checks for **Check journeys** and choose **Watch journey**. Each profile holds one watch. You can replace it or stop it at any time. Monitoring starts within 24 hours of departure and ends at scheduled arrival. Delays, platform changes and transfer risks depend on provider coverage. Check SBB Mobile if Pip cannot confirm a service.
+
+To save a purchase, choose a text receipt or a PDF with selectable text. Your device extracts the text and sends it to your own server for a preview. Check the details before saving. **Clear manual imports** removes the saved ticket summaries for that profile. Layout support is limited, especially outside German. A day pass or an EasyRide receipt never starts a watch.
+
+For optional inbox import, select a connected Gmail account in the SBB profile. Allow **Search threads** and **Get message** on that mailbox, and **List tickets** on SBB. Background import also requires scheduled reads on both accounts. Pip checks up to ten matching messages from the last 90 days and extracts supported plain-text receipts. This is a rolling view. You can unlink the mailbox at any time.
+
+Waddleby does not sign in to SwissPass, purchase tickets or provide a ticket for inspection. Keep your original ticket in SBB Mobile.
+
+## Weather
+
+Save coordinates or search for a Swiss place. [Open-Meteo](https://open-meteo.com/) receives the coordinates and returns hourly temperatures, precipitation probabilities and gusts. Use the free service for noncommercial use or supply a customer key. Optional [MeteoAlarm](https://meteoalarm.org/) warnings match published Swiss polygons on your server. Check official warnings directly for safety decisions.
+
+## Maps
+
+Use [Swiss federal map search](https://map.geo.admin.ch/) to choose a location. Only submitting a search sends the query. You can also enter latitude and longitude directly. For travel times, add an [openrouteservice key](https://openrouteservice.org/) and destination. Walking, cycling and driving estimates use OpenStreetMap data without live traffic. Both endpoints go to the routing provider.
+
+## Public holidays
+
+Enter a country or subdivision such as `CH-BE` for Bern. [OpenHolidays](https://www.openholidaysapi.org/) supplies upcoming observances. Turn on **I take full public holidays here off** to let matching full-day holidays change your day mode. School breaks, local-only dates and optional observances stay informational. Your manual day correction takes priority.
