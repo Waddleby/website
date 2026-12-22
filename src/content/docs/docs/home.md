@@ -6,7 +6,7 @@ Connect Home Assistant to ask Pip about the devices you share or have it check t
 
 ## Pick your devices
 
-Enable the [official MCP Server integration](https://www.home-assistant.io/integrations/mcp_server/) in Home Assistant. Expose only the entities and AI tools you want this account to access. For a manual installation, include `homeassistant` in the [app list](/docs/connectors/#manual-installations).
+Enable the [official MCP Server integration](https://www.home-assistant.io/integrations/mcp_server/) in Home Assistant. Expose only the entities and AI tools you want this account to access. For a manual installation, include `homeassistant` in the [app list](/docs/connectors/#manual-installations). On Kubernetes, use v0.1.0-beta.4 or newer and enable it in the [Helm values](/docs/helm-integrations/#optional-integrations).
 
 ## Prepare the token
 

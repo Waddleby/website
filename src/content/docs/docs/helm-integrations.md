@@ -17,6 +17,7 @@ Add the keys below to the existing Secret before installation or upgrade.
 | Meet events | Google plus `connectors.meetTopic` and `connectors.meetSubscription` | `google_pubsub` containing the service account JSON |
 | Slack | `connectors.slackRedirectURI` | `slack_client_id`, `slack_client_secret` and optionally `slack_app_token` |
 | GitHub, Linear and Notion | Corresponding flag under `connectors` | None |
+| Home Assistant | `connectors.homeassistant`. For a server on a private address, also `network.homeAssistant.cidr` as a single `/32` and `network.homeAssistant.port` | None |
 | Calls | `voice: true` | `live_voice_api_key` |
 | APNs | `push.topic`, `push.team`, `push.keyID`, `push.sandbox` | `apns_key` |
 | Hosted triage | `triage: shadow` or `filter` | `decisions_api_key`, projected only into triage |
