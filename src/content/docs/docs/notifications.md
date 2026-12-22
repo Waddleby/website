@@ -6,7 +6,7 @@ Pip can keep checking while you sleep. Set quiet hours to hold routine updates f
 
 ## When updates arrive
 
-Choose your initiative level separately from quiet hours. Quiet mode limits automatic work throughout the day. Quiet hours change delivery during a time window.
+Choose your initiative level separately from quiet hours. Quiet mode limits automatic work throughout the day, while quiet hours control delivery during a time window.
 
 | Setting | What runs | What you receive |
 | --- | --- | --- |
@@ -22,11 +22,11 @@ Set [work hours and recurring briefs](/docs/routines/) or review [account pollin
 
 ## Read your morning brief
 
-Pip can bring together a scheduling conflict, an incoming update and a promise you made. A suggested draft stays unsent. Select a preparation action to put a request in your composer, then edit or send it.
+Pip can bring together a scheduling conflict, an incoming update and a promise you made. Any suggested draft stays unsent. Select a preparation action to put a request in your composer so you can edit or send it.
 
-Set your local time zone and quiet window in the [generator](/configure/). During that window, routine alerts, reminders and useful check results wait. At the end, Chat collects the highlights, links to updated topics and counts actions still waiting for approval. You can always open a pending request yourself.
+Set your local time zone and quiet window in the [generator](/configure/). Routine alerts, reminders and useful check results wait until the window ends. Then Chat collects the highlights, links to updated topics and counts actions still waiting for approval. You can always open a pending request yourself.
 
-The daily brief combines overnight changes, upcoming reminders, pending decisions and recent progress. Open a linked task, check the suggested next step or review a proposed action in Chat. When quiet hours are off, the planning section starts at 08:00 local time. Topic research stays in its conversation. Open saved reports in the conversation or Tasks and export as Markdown.
+The daily brief combines overnight changes, upcoming reminders, pending decisions and recent progress. Open a linked task, check the suggested next step or review a proposed action in Chat. When quiet hours are off, the planning section starts at 08:00 local time. Topic research stays in its conversation, and you can open saved reports there or in Tasks and export them as Markdown.
 
 :::note
 Only an event classified as an immediate safety concern or a risk of irreversible loss can interrupt quiet hours. AI can miss or misjudge events. Keep dedicated alarms and emergency notifications enabled.

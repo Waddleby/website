@@ -11,11 +11,11 @@ const connectionOptions = (() => {
     function invalid(field, message) { throw Object.assign(new Error(message),{field}) }
     if (typeof host !== 'string' || host.length > 253 ||
         !/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(host))
-      invalid('host','Enter a DNS hostname such as pip.example.com, without https:// or a port.')
+      invalid('host','Enter a hostname like pip.example.com, without https:// or a port.')
     if (!Number.isInteger(port) || port<1 || port>65535) invalid('port','Enter an HTTPS port from 1 to 65535.')
-    if (!internalTLS && port!==443) invalid('port','Use 443 for automatic public certificates, or choose Caddy’s private CA.')
+    if (!internalTLS && port!==443) invalid('port','Use port 443 for automatic public certificates, or turn on Caddy’s private CA.')
     if (!internalTLS && /\.(local|localhost|internal|home\.arpa|test)$/.test(host))
-      invalid('host','Choose Caddy’s private CA for local hostnames.')
+      invalid('host','This is a local hostname. Turn on Caddy’s private CA, or enter a public one.')
     return 'https://'+host+(port===443?'':':'+port)
   }
   function https(template, config, values) {
@@ -23,7 +23,7 @@ const connectionOptions = (() => {
     values.HOST = JSON.stringify(config.host)
     values.CADDY_TLS = JSON.stringify(config.internalTLS ? 'tls internal' : '')
     if (!template.includes('  caddy:\n') || !template.includes('published: "443"'))
-      throw Object.assign(new Error('Refresh the Caddy template.'), {field:'settings'})
+      throw Object.assign(new Error('The Caddy template is out of date. Reload this page and try again.'), {field:'settings'})
     return template
       .replace(/WADDLEBY_WEB_ORIGIN: .*/, 'WADDLEBY_WEB_ORIGIN: '+address)
       .replace('published: "443"', 'published: "'+config.port+'"')
@@ -42,7 +42,7 @@ const connectionOptions = (() => {
   function apply(profiles, template, feeds, values) {
     const seen = new Set()
     for (const {id} of feeds) {
-      if (!ids.includes(id) || seen.has(id)) throw new Error('Invalid integration')
+      if (!ids.includes(id) || seen.has(id)) throw new Error('Check the apps you selected under Tools.')
       seen.add(id)
       const google = id === 'google'
       const callback = values.ORIGIN+'/oauth/'+id+'/callback'

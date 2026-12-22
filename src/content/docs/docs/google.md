@@ -2,9 +2,9 @@
 title: Google Workspace setup
 ---
 
-Use one Google Cloud project for the whole installation. If the server is already configured, [link your Google account](/docs/google-accounts/).
+Use one Google Cloud project for the whole installation. If Google Workspace is already configured on your server, you can [link your Google account](/docs/google-accounts/) now.
 
-Waddleby talks directly to Google APIs. A personal account can own the project and invite other accounts, including work accounts if their administrators allow it. Standard setup needs a web client. Only [event-driven Meet recaps](/docs/meet-events/) need a separate service account.
+Waddleby talks directly to Google APIs. A personal account can own the project and invite other accounts, including work accounts if their administrators allow it. You’ll need a web client for standard setup. Only [event-driven Meet recaps](/docs/meet-events/) need a separate service account.
 
 ## Create a Google Cloud project
 
@@ -38,12 +38,12 @@ gcloud services enable gmail.googleapis.com calendar-json.googleapis.com drive.g
 ## Register the callback
 
 1. Open **Clients → Create client → Web application**.
-2. Add `https://pip.example.com/oauth/google/callback` as an authorized redirect URI. Substitute your [Caddy hostname and HTTPS port](/docs/server/#https-with-caddy). Omit the trailing slash. Even with private DNS, use a domain you control with a public suffix. IP addresses, `.local` and `.test` won’t work.
+2. Add `https://pip.example.com/oauth/google/callback` as an authorized redirect URI. Use your own [Caddy hostname and HTTPS port](/docs/server/#https-with-caddy) and leave off the trailing slash. Even with private DNS, use a domain you control with a public suffix. IP addresses, `.local` and `.test` won’t work.
 3. Save and download the web client JSON. In the backend folder, run `python3 deploy/prepare.py` and save the export as `private/google_oauth.json`. Keep the directory owner-only. Never paste the JSON into chat or the public generator.
 
 ## Configure your server
 
-For a generated stack, select **Tools → Google Workspace** and run the generated setup script after preparing the JSON. The script checks for the file and sets its permissions. Continue with [linking the account](/docs/google-accounts/).
+If you’re using the generator, select **Tools → Google Workspace**. Once the JSON is in place, run the generated setup script. The script checks for the file and sets its permissions. Continue with [linking the account](/docs/google-accounts/).
 
 For manual installs, use the following example in the backend’s private `.env`. Keep existing overlays and include `google` in your [app list](/docs/connectors/#manual-installations).
 
@@ -53,7 +53,7 @@ WADDLEBY_HOST=pip.example.com
 WADDLEBY_GOOGLE_REDIRECT_URI=https://pip.example.com/oauth/google/callback
 ```
 
-Run the permission commands below. For a new server, continue with [Quickstart](/docs/) after setting permissions.
+Run these commands to set file permissions. If this is a new server, continue with [Quickstart](/docs/) afterwards.
 
 ```sh
 chmod 600 .env
@@ -61,6 +61,6 @@ chmod 700 private
 chmod 444 private/google_oauth.json
 ```
 
-For an existing installation run `docker compose config --quiet`, then `docker compose up -d --wait`. Add `--build` for a source build.
+If Waddleby is already installed, run `docker compose config --quiet`, then `docker compose up -d --wait`. Add `--build` for a source build.
 
 When the server is ready, [link the first account](/docs/google-accounts/).

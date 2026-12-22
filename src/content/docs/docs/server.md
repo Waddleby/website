@@ -6,18 +6,18 @@ Use HTTPS to reach your server from another device. For a browser on the Docker 
 
 ## HTTPS with Caddy
 
-For a manual installation, create a private `.env` beside `compose.yaml` with the following settings. Replace `pip.example.com` with your own hostname. Keep Caddy last if you [add connectors](/docs/connectors/#manual-installations). Generated bundles already include the proxy.
+Generated bundles already include Caddy. For a manual installation, create a private `.env` beside `compose.yaml` and replace `pip.example.com` with your hostname in this example. Keep Caddy last if you [add connectors](/docs/connectors/#manual-installations).
 
 ```dotenv
 COMPOSE_FILE=compose.yaml:deploy/compose/caddy.yaml
 WADDLEBY_HOST=pip.example.com
 ```
 
-In the generator, enter only the hostname. The same HTTPS address drives web settings, passkeys, Apple pairing and OAuth callbacks. The generator includes Caddy and mounts `deploy/Caddyfile` from the backend. Only Caddy publishes a port. It proxies HTTP and WebSocket traffic to `chat:8080` inside Docker.
+In the generator, enter only the hostname. Waddleby uses the same HTTPS address for web settings, passkeys, Apple pairing and OAuth callbacks. The generator includes Caddy and mounts `deploy/Caddyfile` from the backend. Only Caddy publishes a port. It proxies HTTP and WebSocket traffic to `chat:8080` inside Docker.
 
 **Automatic public certificate.** Point your domain’s DNS records to the correct address. Allow Caddy to reach its issuer and allow inbound TCP 443 for [certificate validation and renewal](https://caddyserver.com/docs/automatic-https). Use private DNS so your devices reach the host over the LAN or VPN. If public validation is unavailable, use the private CA option.
 
-**Private CA.** Choose this in the generator or add `WADDLEBY_CADDY_TLS="tls internal"` to the manual installation’s private `.env`. Resolve the hostname on every device. The generated setup script exports `Waddleby-root.crt`.
+**Private CA.** Choose this in the generator or add `WADDLEBY_CADDY_TLS="tls internal"` to the manual installation’s private `.env`. Make sure every device can resolve the hostname. The generated setup script exports `Waddleby-root.crt`.
 
 ### Start a fresh manual installation
 
@@ -34,7 +34,7 @@ docker compose cp caddy:/data/caddy/pki/authorities/local/root.crt ./Waddleby-ro
 openssl x509 -in Waddleby-root.crt -noout -fingerprint -sha256
 ```
 
-Verify the fingerprint on the server. Transfer only the public root through a trusted channel and trust it on each client. On iPhone or iPad, install the profile and enable full trust under [Settings → General → About → Certificate Trust Settings](https://support.apple.com/en-us/102390). Keep the private key on your server. Preserve `caddy_data` and `caddy_config` across restarts.
+Verify the fingerprint on the server. Transfer only the public root through a trusted channel and trust it on each client. On iPhone or iPad, install the profile and enable full trust under [Settings → General → About → Certificate Trust Settings](https://support.apple.com/en-us/102390). Keep the private key on your server and preserve `caddy_data` and `caddy_config` across restarts.
 
 :::note
 The default proxy allows private client addresses. Keep a firewall in front of the host, particularly if Docker or another proxy rewrites client addresses. Keep the owner interface off the public internet. Do not run a second Caddy listener on the same port.
@@ -49,11 +49,11 @@ docker compose ps
 curl -i https://pip.example.com/readyz
 ```
 
-Expect HTTP 204. Then [finish enrollment](/docs/#first-sign-in). If the certificate is pending, check Caddy’s logs, DNS and TCP 443. The migration job should exit successfully.
+Check that the migration job exited successfully. Once you get HTTP 204, [finish enrollment](/docs/#first-sign-in). If the certificate is pending, check Caddy’s logs, DNS and TCP 443.
 
 ## Choose a port
 
-Keep 443 for automatic public certificates. A private CA deployment can use another HTTPS port in **Server → Advanced**. For example, use `https://pip.example.com:8443` for both clients and include `:8443` in every OAuth redirect URI. The proxy’s internal port stays at 443.
+Keep 443 for automatic public certificates. If you use a private CA, you can choose another HTTPS port in **Server → Advanced**. For example, use `https://pip.example.com:8443` for both clients and include `:8443` in every OAuth redirect URI. The proxy’s internal port stays at 443.
 
 ## How work moves
 

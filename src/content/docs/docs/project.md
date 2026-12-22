@@ -2,11 +2,11 @@
 title: Project and support
 ---
 
-The [backend](https://github.com/Waddleby/backend) contains the web client, Go services, API contracts and deployment files. The [website](https://github.com/Waddleby/website) owns the guides and browser setup generator. Use the web client if you do not have access to the separate Apple or Meet companion repositories.
+The [backend](https://github.com/Waddleby/backend) contains the web client, Go services, API contracts and deployment files. You’ll find the guides and browser setup generator in the [website](https://github.com/Waddleby/website) repository. If you don’t have access to the separate Apple or Meet companion repositories, use the web client.
 
 ## Contribute
 
-Read the [contributing guide](https://github.com/Waddleby/backend/blob/main/CONTRIBUTING.md) and [CI guide](https://github.com/Waddleby/backend/blob/main/docs/ci.md). Include the backend commit and a reproducible example with fictional data in [bug reports](https://github.com/Waddleby/backend/issues/new/choose).
+Read the [contributing guide](https://github.com/Waddleby/backend/blob/main/CONTRIBUTING.md) and [CI guide](https://github.com/Waddleby/backend/blob/main/docs/ci.md). In [bug reports](https://github.com/Waddleby/backend/issues/new/choose), include the backend commit and an example others can reproduce with fictional data.
 
 ## Security
 

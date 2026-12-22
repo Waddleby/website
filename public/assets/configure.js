@@ -6,9 +6,9 @@ function initConfigurator() {
   const feeds=connectionOptions.ids
   const names = {compose:'compose.waddleby.yaml',setup:'setup.sh',slack:'slack-manifest.json'}
   const help = {
-    compose:'Extract the ZIP in your backend folder. Review deploy/Caddyfile before replacing an existing proxy configuration.',
+    compose:'Extract the ZIP into your backend folder. If you already use a proxy, check deploy/Caddyfile before you replace its configuration.',
     slack:'Import this file when creating your Slack app. Keep the client ID and secret in your server’s private .env file.',
-    setup:'Review the script and run sh setup.sh from the backend folder. Setup checks one live Codex reply.',
+    setup:'Read through the script, then run sh setup.sh in the backend folder. It uses your account to test one live Codex reply.',
   }
   let selected = 'compose', files, copyTimer
   const panels = [...form.querySelectorAll('.step')]
@@ -41,9 +41,9 @@ function initConfigurator() {
     }
     get('wake-controls').hidden=!get('connectorDaily').checked
     get('investigation-hint').textContent={
-      sources:'Pip can check related records in connected apps. Critical signals skip grouping.',
-      history:'Pip may also search excerpts from up to 50 recent Main Chat messages. Critical signals skip grouping.',
-      off:'Skip deeper searches and use calendar details alone for meeting reminders. Critical signals skip grouping.'
+      sources:'Pip can look up related records in your connected apps. Critical events aren’t held back for grouping.',
+      history:'Pip may also search excerpts from up to 50 recent Main Chat messages. Critical events aren’t held back for grouping.',
+      off:'Pip doesn’t search any further, and meeting reminders use only the calendar details. Critical events aren’t held back for grouping.'
     }[get('investigations').value]
     const selection=readModels()
     const mcp = Array.from(servers.children).map((row,i)=>{
@@ -51,7 +51,7 @@ function initConfigurator() {
       for(const el of [name,endpoint,tools]) el.id='mcp'+i+'-'+el.dataset.field
       const note=row.querySelector('p')
       note.hidden=!bearer.checked || !/^[a-z][a-z0-9_]{0,23}$/.test(name.value.trim())
-      note.textContent='Before setup, save the token on the host in private/mcp_'+name.value.trim()+'.'
+      note.textContent='Before you run setup, save the token on your server in private/mcp_'+name.value.trim()+'.'
       return {name:name.value.trim(),url:endpoint.value.trim(),tools:tools.value.split(',').map(s=>s.trim()),bearer:bearer.checked}
     })
     get('mcp-count').textContent=mcp.length?'('+mcp.length+')':''
@@ -90,19 +90,21 @@ function initConfigurator() {
   function describe(config) {
     const {port,zone,daily,quiet,total,reserved,servers,selection}=config
     const rows = get('review').querySelectorAll('button > span > span')
-    let address = 'Enter an HTTPS hostname'
+    let address = 'No address yet'
     try { address = connectionOptions.origin(config) } catch {}
-    get('address').textContent=address
+    const known=address.startsWith('https://')
+    get('address-label').textContent=known?'You’ll open Waddleby at':'Enter a hostname to see your address.'
+    get('address').textContent=known?address:''
     for(const id of ['slack','google']) {
-      get(id+'-callback').textContent=address.startsWith('https://') ? address+'/oauth/'+id+'/callback' : ''
+      get(id+'-callback').textContent=known ? address+'/oauth/'+id+'/callback' : ''
     }
-    rows[0].textContent=zone.replaceAll('_',' ')+' · '+address+' · Caddy '+(config.internalTLS?'private CA':'automatic HTTPS')
+    rows[0].textContent=zone.replaceAll('_',' ')+' · '+address+' · Caddy '+(config.internalTLS?'private certificates':'public certificates')
     const hours=quiet==='00:00-00:00'?'Quiet hours off':'Quiet from '+quiet.replace('-',' to ')
-    const routine=[hours, daily+' scheduled checks, '+config.updates+' proactive updates per day']
+    const routine=[hours, daily+' scheduled AI checks and '+config.updates+' updates per day']
     if(config.connectorDaily===0)routine.push('Automatic connector checks paused')
     else if(config.batchSeconds!==120||config.investigations!=='sources')routine.push(get('investigations').selectedOptions[0].textContent+', grouped for '+get('batch').selectedOptions[0].textContent)
     rows[1].textContent=routine.join('\n')
-    const capacity=total!==4||reserved!==1?' · '+total+' concurrent, '+reserved+' reserved':''
+    const capacity=total!==4||reserved!==1?' · '+total+' turns at once, '+reserved+' kept for chat':''
     rows[2].textContent=selection.summary+capacity
     if(selection.summary==='Custom'){
       const list=document.createElement('span')
@@ -110,17 +112,17 @@ function initConfigurator() {
       list.textContent=selection.brief.join('\n')
       rows[2].append(list)
     }
-    const tools=[], required=[]
+    const tools=[], notes=[], required=[]
     if(config.screening){
       const hosted=config.screening.kind==='triage'
       rows[1].textContent+='\n'+(hosted?'OpenAI Decisions · Set WADDLEBY_DECISIONS_API_KEY on the server':'Self-hosted screening')+' · '+config.screening.model+' · '+get('screen-mode').selectedOptions[0].textContent
     }
-    if(config.ha) tools.push('Home Assistant · Link accounts after startup')
+    if(config.ha) tools.push('Home Assistant · Connect it in Settings after setup')
     for(const f of config.feeds){
       const name = get(f.id).labels[0].firstChild.textContent.trim()
-      tools.push(name + (f.id === 'discord' ? ' · Unofficial, account at risk' : ' · Link accounts in Settings'))
+      tools.push(name + (f.id === 'discord' ? ' · Unofficial. You could lose your account' : ' · Sign in under Settings after setup'))
       if(f.id==='google')required.push('google_oauth.json')
-      if(f.id==='slack') tools.push('Import slack-manifest.json and set WADDLEBY_SLACK_CLIENT_ID and WADDLEBY_SLACK_CLIENT_SECRET in .env')
+      if(f.id==='slack') notes.push('For Slack, import slack-manifest.json and set WADDLEBY_SLACK_CLIENT_ID and WADDLEBY_SLACK_CLIENT_SECRET in .env')
     }
     if(config.voice) {
       tools.push('Live voice · Set WADDLEBY_LIVE_VOICE_API_KEY on the server')
@@ -133,7 +135,7 @@ function initConfigurator() {
       tools.push('MCP · '+server.name+' · '+server.tools.length+(server.tools.length===1?' read-only tool':' read-only tools'))
       if(server.bearer) required.push('mcp_'+server.name)
     }
-    rows[3].textContent=tools.join('\n')||'Built-in tools only'
+    rows[3].textContent=[...tools,...notes].join('\n')||'Built-in tools only'
     get('host-files').hidden=!required.length
     get('host-files').querySelector('ul').replaceChildren(...required.map(file=>{
       const li=document.createElement('li'),code=document.createElement('code')
@@ -141,16 +143,16 @@ function initConfigurator() {
       li.append(code)
       return li
     }))
-    get('slots').textContent=selection.summary==='Custom'?'Custom settings':'Roles and capacity'
-    get('advanced-counts').textContent=config.daily+' checks, '+config.updates+' updates per day'
+    get('slots').textContent=selection.summary==='Custom'?'Custom settings':'Each role, and how much runs at once'
+    get('advanced-counts').textContent=config.daily+' checks and '+config.updates+' updates per day'
     get('connection-count').textContent=tools.length?tools.length+' selected':'Optional'
     get('reserved').max=String(Math.max(0,total-1))
-    get('capacity-note').textContent=total>reserved?('Up to '+(total-reserved)+' background turns at once. Each conversation has one active turn.'):'Leave at least one turn available for background work.'
+    get('capacity-note').textContent=total>reserved?('Pip can work on '+(total-reserved===1?'one thing':total-reserved+' things')+' in the background at once. Each conversation takes one turn at a time.'):'Keep fewer turns for chat, so at least one is left for background work.'
     get('brief-time').querySelector('span').textContent='Morning brief around '+(get('quiet').checked?get('end').value||'…':'08:00')+' · '+zone.replaceAll('_',' ')
     get('bundle-contents').textContent='Your ZIP includes compose.waddleby.yaml, deploy/Caddyfile and setup.sh'+
       (config.feeds.some(f=>f.id==='slack')?', plus slack-manifest.json.':'.')
     get('port-label').textContent=port||'Check port'
-    get('quiet-label').textContent=get('quiet').checked?'Routine updates wait until morning.':'Pip can send updates at any time.'
+    get('quiet-label').textContent=get('quiet').checked?'Routine updates wait until quiet hours end.':'Pip can send updates at any time.'
     get('advance').querySelector('span').textContent=editing?'Return to review':
       current===toolsStep ? (servers.length||config.feeds.length||config.ha||config.push||config.voice?'Review setup':'Skip to review'):'Continue'
   }
@@ -170,7 +172,7 @@ function initConfigurator() {
     let error
     try {
       if (!get('hours').hidden && get('start').value===get('end').value)
-        throw Object.assign(new Error('Choose different times or turn quiet hours off.'),{field:'end'})
+        throw Object.assign(new Error('Choose a different start or end time, or turn quiet hours off.'),{field:'end'})
       files=makeSetup(composeProfile,config)
     } catch(e) {
       files=null
@@ -190,15 +192,15 @@ function initConfigurator() {
     }
     get('error').hidden=!!files || (error?.field!=='settings' && !!get(error?.field))
     get('error').textContent=error?.message||''
-    get('status').textContent=files?'Ready to download':'Check settings'
+    get('status').textContent=files?'Ready to download':'Something needs fixing'
     get('status').classList.toggle('invalid',!files)
     for (const tab of tabs) tab.setAttribute('aria-pressed',String(tab.dataset.output===selected))
     get('save-file').disabled=get('copy-file').disabled=get('download').disabled=!files
     get('copy-file').innerHTML=icon('copy')
     get('save-file').title='Download '+names[selected]
     get('save-file').setAttribute('aria-label',get('save-file').title)
-    get('note').textContent=help[selected]+(config.servers.some(server=>server.bearer)?' Prepare the local token files before running setup.':'')
-    if(!get('files').hidden) paint(files?.[selected]||'# Complete the settings to preview this file.')
+    get('note').textContent=help[selected]+(config.servers.some(server=>server.bearer)?' Save the token files on your server before you run it.':'')
+    if(!get('files').hidden) paint(files?.[selected]||'# Finish the settings above to preview this file.')
     return config
   }
 
@@ -319,7 +321,7 @@ function initConfigurator() {
     } catch {
       get('preview').focus()
       window.getSelection().selectAllChildren(get('preview'))
-      get('note').textContent='Text selected. Use Copy on your device or download the file.'
+      get('note').textContent='Your browser didn’t allow copying. The text is selected, so you can copy it yourself or download the file.'
     }
   }
   form.oninput=()=>refresh()

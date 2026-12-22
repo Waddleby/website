@@ -1,33 +1,111 @@
-@font-face{font-family:DM;src:url('/assets/dm.woff2') format('woff2');font-weight:400 800;font-display:swap}
-@font-face{font-family:Brico;src:url('/assets/brico.woff2') format('woff2');font-weight:400 800;font-display:swap}
+@font-face{font-family:"Sofia Sans";src:url('/assets/sofia-sans.woff2') format('woff2');font-weight:400 800;font-display:swap}
+
+/* Same palette as the landing page. Pine is the board, yellow marks where you are, blue is for links and Pip. */
 :root {
-  --sl-font: DM, system-ui, sans-serif;
-  --sl-color-accent-low: #102d67;
-  --sl-color-accent: #548cff;
-  --sl-color-accent-high: #bdd6ff;
-  --sl-content-width: 48rem;
+  --sl-font: "Sofia Sans", system-ui, sans-serif;
+  --sl-content-width: 47rem;
+  --sl-text-body: 1.0625rem;
+  --sl-line-height: 1.65;
+  --sl-text-h1: clamp(2.375rem, 1.8rem + 2vw, 3.25rem);
+  --sl-text-h2: 1.875rem;
+  --sl-text-h3: 1.375rem;
+  --board: #0a3f33;
+  --route: #2b5a4c;
+  --here: #ffd23f;
+  --prompt: #14382e;
+  --code: #0d2620;
+  --code-bar: #123329;
+  --sl-color-gray-1: #e6f1ec;
+  --sl-color-gray-2: #c5d8cf;
+  --sl-color-gray-3: #92aca1;
+  --sl-color-gray-4: #4d675c;
+  --sl-color-gray-5: #22403a;
+  --sl-color-gray-6: #102a24;
+  --sl-color-black: #081a16;
+  --sl-color-accent-low: #0f2a66;
+  --sl-color-accent: #5b86ff;
+  --sl-color-accent-high: #a5bfff;
+  --sl-color-bg-sidebar: #0b211c;
+  --sl-color-blue-low: #12275c;
+  --sl-color-blue: #5b86ff;
+  --sl-color-blue-high: #c9d7ff;
 }
 :root[data-theme='light'] {
-  --sl-color-accent-low: #e7efff;
-  --sl-color-accent: #073ff0;
-  --sl-color-accent-high: #143ba3;
-  --sl-color-white: #0b1d39;
-  --sl-color-bg-nav: #f9fbff;
+  --board: #0a5443;
+  --route: #b9d6ca;
+  --prompt: #d9f3e7;
+  --code: #eef7f3;
+  --code-bar: #dcefe6;
+  --sl-color-white: #07261e;
+  --sl-color-gray-1: #123a30;
+  --sl-color-gray-2: #23463b;
+  --sl-color-gray-3: #4a6a5f;
+  --sl-color-gray-4: #7c978c;
+  --sl-color-gray-5: #c3d9cf;
+  --sl-color-gray-6: #e9f3ee;
+  --sl-color-gray-7: #f3f9f6;
+  --sl-color-black: #fff;
+  --sl-color-accent-low: #e2e9ff;
+  --sl-color-accent: #0038ee;
+  --sl-color-accent-high: #0030c8;
+  --sl-color-text-accent: #0038ee;
+  --sl-color-bg-sidebar: #f3f9f6;
+  --sl-color-blue-low: #e6ecff;
+  --sl-color-blue: #0038ee;
+  --sl-color-blue-high: #0030c8;
 }
-h1, .sl-markdown-content :is(h2,h3) {font-family: Brico, var(--sl-font); letter-spacing: -.025em}
-.sl-markdown-content > p:first-of-type {font-size:1.12rem;line-height:1.65}
-.sidebar-content a {border-radius:.55rem}
-.sl-markdown-content table {font-size:.95rem}
+
+h1, .sl-markdown-content :is(h2,h3,h4) {font-weight: 800; letter-spacing: -.022em; text-wrap: balance}
+h1 {letter-spacing: -.03em}
+.sl-markdown-content > p:first-of-type {font-size: 1.1875rem; line-height: 1.55}
+.sl-markdown-content :is(p, li) {text-wrap: pretty}
+.sl-markdown-content table {font-size: 1rem}
+.sl-markdown-content a:not(:where(.not-content *)) {text-underline-offset: .2em; text-decoration-thickness: 2px}
+.sl-markdown-content :is(th, td) {vertical-align: top}
+
+/* Quotes in the guides are messages to send to Pip. */
+.sl-markdown-content blockquote {
+  width: fit-content;
+  max-width: 38rem;
+  border: 0;
+  padding: .875rem 1.25rem;
+  border-radius: 1.125rem 1.125rem 1.125rem .25rem;
+  background: var(--prompt);
+  color: var(--sl-color-white);
+}
+
+/* The sidebar is a route with a stop for each guide. */
+.sidebar-content .large {font-weight: 800}
+.sidebar-content ul ul li {margin-inline-start: .9rem; border-inline-start: 4px solid var(--route); padding-inline-start: .8rem}
+.sidebar-content ul ul a {position: relative; font-size: 1rem; border-radius: .5rem}
+.sidebar-content [aria-current='page'],
+.sidebar-content [aria-current='page']:is(:hover, :focus) {background: none; color: var(--sl-color-white); font-weight: 750}
+.sidebar-content ul ul [aria-current='page']::before {
+  content: '';
+  position: absolute;
+  top: calc(50% - .5625rem);
+  left: calc(-.8rem - 2px - .5625rem);
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 4px solid var(--stop, #07261e);
+  border-radius: 50%;
+  background: var(--here);
+}
+:root:not([data-theme='light']) {--stop: #e6f1ec}
+
+.starlight-aside {border-radius: .625rem; border-inline-start-width: .375rem}
+.expressive-code .frame {border-radius: .625rem}
+.pagination-links a {border-radius: .75rem; box-shadow: none; border-width: 2px}
 
 /* Starlight offsets the sidebar, contents and heading links by the full header. */
 @media screen {
   :root {
     --toolbar-height: 3.5rem;
-    --tabs-height: 2.75rem;
+    --tabs-height: 2.875rem;
     --sl-nav-height: calc(var(--toolbar-height) + var(--tabs-height));
   }
   @media (min-width: 50rem) {
-    :root {--toolbar-height: 4rem}
+    :root {--toolbar-height: 4.25rem}
   }
   .sl-menu-button {top: calc((var(--toolbar-height) - var(--sl-menu-button-size)) / 2)}
 }

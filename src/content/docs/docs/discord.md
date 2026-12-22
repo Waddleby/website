@@ -6,18 +6,22 @@ title: "Discord (unofficial)"
 
 ## Enable Discord on your server
 
-In the [generator](/configure/), select **Tools → Discord**. The ZIP enables Discord in the connector gateway and adds a private volume. It contains no Discord credentials. You don’t need an application ID, bot token or OAuth callback. For a manual installation, include `discord` in the [app list](/docs/connectors/#manual-installations).
+In the [generator](/configure/), select **Tools → Discord**. The ZIP enables Discord in the connector gateway and adds a private volume without including any Discord credentials. You don’t need an application ID, bot token or OAuth callback. For a manual installation, include `discord` in the [app list](/docs/connectors/#manual-installations).
 
 ## Manage a profile
 
-Open **Settings → Connectors → Discord → Configure** on your own HTTPS server. Read and acknowledge the warning, give the profile a distinct label and review its access. **Save profile** opens QR sign-in. To return later, open the saved profile and choose **Sign in with Discord**. On Mac, open **Apps**. On iPhone, open **Settings → Connections → Apps**. Both take you to web settings for sign-in.
+Open **Settings → Connectors → Discord → Configure** on your own HTTPS server. Read and acknowledge the warning, give the profile a distinct label and review its access. **Save profile** opens QR sign-in. To return later, open the saved profile and choose **Sign in with Discord**. On Mac, open **Apps**, or on iPhone, open **Settings → Connections → Apps**. Both take you to web settings for sign-in.
 
 QR sign-in grants your server a **full Discord session**. Only approve a login you initiated on a server you control. Never share a login code or screenshot. If you see an unexpected request, cancel it. Read [Discord’s QR safety advice](https://support.discord.com/hc/en-us/articles/360039213771-QR-Code-Login-FAQ).
 
-If the code expires, choose **Sign in again**. Cancelling leaves the profile saved and inactive. Check for **Connected** before expecting updates. For another account, choose **Add another profile** from the profile menu. You can save up to eight profiles. Each needs a different account and has its own settings. Use **Sign out** to stop a session and keep the profile, or **Remove profile** to delete its settings.
+If the code expires, choose **Sign in again**. Cancelling leaves the profile saved and inactive. Wait until it shows **Connected** before expecting updates.
+
+To connect another account, choose **Add another profile** from the profile menu. You can save up to eight profiles, and each needs a different account and has its own settings. Use **Sign out** to stop a session and keep the profile, or **Remove profile** to delete its settings.
 
 ## Choose what Pip can see and send
 
-**Follow Discord notifications** is on by default. It uses live events for unmuted direct messages and eligible server messages. Discord’s channel overrides and mention rules apply. Selected text can reach your configured model. Pip applies your Waddleby delivery rules separately. There’s no history backfill, so interruptions can leave gaps.
+**Follow Discord notifications** is on by default. It uses live events for unmuted direct messages and eligible server messages. Discord’s channel overrides and mention rules apply. Selected text can reach your configured model. Pip applies your Waddleby delivery rules separately. Pip doesn’t go back for messages it missed during an interruption.
 
-Under **Advanced settings**, leave the conversation filter blank to follow Discord or narrow it with comma-separated channel links or DM IDs. Include a thread’s own link to select it. Channel listing and sending are off by default. To allow drafts for review, specify destinations under **Where Pip can propose messages**. If you limit monitoring, choose destinations from that same list. Each send requires your approval of the exact account, destination and text.
+Under **Advanced settings**, leave the conversation filter blank to follow Discord or narrow it with comma-separated channel links or DM IDs. Include a thread’s own link to select it.
+
+Channel listing and sending are off by default. To allow drafts for review, specify destinations under **Where Pip can propose messages**. If you limit monitoring, choose destinations from that same list. Each send requires your approval of the exact account, destination and text.

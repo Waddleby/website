@@ -15,8 +15,8 @@ npm run build
 Use `npm run dev` for local authoring. To check the static output, run `docker compose up -d --wait`, visit [the local site](http://127.0.0.1:8090/) and finish with `docker compose down`. Use a production build to test the search index. Only `dist/` is served.
 
 - Write guides in `src/content/docs/docs/` and add each page to one sidebar group in `src/navigation.mjs`. Each tab opens its first guide. Previous and next links stay in that tab and skip the setup generator. Record section moves in `src/moved.json` and update historic single-page bookmarks in `src/legacy.json`.
-- Edit the landing page and wizard in `src/pages/`. Scripts and local assets live in `public/assets/`. The landing page uses `home.css` and `home.js`, the wizard uses `site.css` and `site.js`. The text of the landing page demos is in `home.js`.
-- `src/art/bern.svg` is the landing page scene. Its colours come from CSS variables, so one drawing covers every hour. `public/assets/social.jpg` is a 1200 × 630 screenshot of the opening. Replace it when the opening changes.
+- Edit the landing page and wizard in `src/pages/`. Scripts and local assets live in `public/assets/`. The landing page uses `home.css` and `home.js`, the wizard uses `site.css`, `configure.css` and `site.js`. Both share `scene.css`. The guides are themed in `src/styles/docs.css`. The text of the landing page demos is in `home.js`.
+- `src/art/bern.svg` is the scene on the landing page and the wizard. Its colours come from the CSS variables in `scene.css`, so one drawing covers every hour. `public/assets/social.jpg` is a 1200 × 630 screenshot of the opening. Replace it when the opening changes.
 - `npm run check` exercises setup combinations, credentials isolation, Compose parsing, shell syntax and ZIP contents. It never starts the assistant. The downloaded setup script signs in to Codex and checks a live reply when the owner runs it.
 - The build checks generated HTML, local links, headings, canonical URLs, bookmarks, search output and the exported file hashes.
 
@@ -50,4 +50,4 @@ Only the Pages deploy job can publish. Keep `WADDLEBY_PAGES_ENABLED` unset until
 2. Set the custom domain to `waddleby.app` in Pages settings before pointing DNS at GitHub. Follow the [apex domain instructions](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site). The site is built for the domain root. A project path such as `/website/` is unsupported.
 3. Once the repository is public and ready to launch, set the repository variable `WADDLEBY_PAGES_ENABLED=true` and dispatch the workflow on `main`. Enable HTTPS enforcement when GitHub issues the certificate. Verify the homepage, search, guides, old bookmarks and the setup ZIP on the public origin.
 
-The illustrated Bern scene is original generated artwork. Sofia Sans, DM Sans and Bricolage Grotesque ship with their OFL licenses in `public/assets/`.
+The illustrated Bern scene is original generated artwork. Sofia Sans ships with its OFL license in `public/assets/`.

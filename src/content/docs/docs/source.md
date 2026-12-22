@@ -2,11 +2,11 @@
 title: "Build from source"
 ---
 
-Use a source checkout for development or a custom configuration. For a server using prebuilt images, follow [Quickstart](/docs/). A generator ZIP belongs with the matching source checkout.
+Use a source checkout for development or a custom configuration. If you downloaded a generator ZIP, you’ll need the matching source checkout. For a server using prebuilt images, follow [Quickstart](/docs/).
 
 ## Get the matching source
 
-Install Git, Python 3, curl and Docker with Compose v2.24.4 or newer. Start in a fresh directory with a separate Compose project if another workspace runs here. The generator targets the following revision, which includes a separate connector gateway.
+Install Git, Python 3, curl and Docker with Compose v2.24.4 or newer. If another workspace runs on this host, start in a fresh directory with a separate Compose project. The generator targets the following revision, which includes a separate connector gateway.
 
 ```sh
 git clone https://github.com/Waddleby/backend.git
@@ -18,15 +18,17 @@ For an older ZIP, use the revision printed at the top of its `setup.sh`.
 
 ## Use the configuration generator
 
-Open the [setup generator](/configure/). Enter your DNS hostname and [choose a certificate](/docs/server/#https-with-caddy). Select **Skip to review** to use the remaining defaults or continue through Routine, Models and Tools. Choose **Download setup bundle** before reloading the tab. Extract the ZIP beside the Dockerfile. Keep `deploy/Caddyfile` in its subdirectory and compare any custom proxy changes before replacing it.
+In the [setup generator](/configure/), enter your DNS hostname and [choose a certificate](/docs/server/#https-with-caddy). To keep the remaining defaults, select **Skip to review**. Otherwise, continue through Routine, Models and Tools.
+
+Choose **Download setup bundle** before reloading the tab, then extract the ZIP beside the Dockerfile. Keep `deploy/Caddyfile` in its subdirectory and compare any custom proxy changes before replacing it.
 
 ### Docker Compose
 
-`compose.waddleby.yaml` builds the app services from your backend source. It includes PostgreSQL, migrations, a database dump and a separate [file archive](/docs/content/#paired-backup), the chat API, connector gateway, NATS, the worker and the Codex agent. It shares the default `assistant` Compose project name. Use a fresh host or review existing volumes before deploying.
+`compose.waddleby.yaml` builds the app services from your backend source. It includes PostgreSQL, migrations, a database dump and a separate [file archive](/docs/content/#paired-backup), the chat API, connector gateway, NATS, the worker and the Codex agent. It shares the default `assistant` Compose project name, so use a fresh host or review existing volumes before deploying.
 
 ### Setup commands
 
-`setup.sh` prepares local files, checks the Compose configuration, builds the services, signs in to Codex and checks the connection. Run it from the backend folder. Keep using `-f compose.waddleby.yaml` for later Compose commands.
+The `setup.sh` script runs from the backend folder. It prepares local files, checks the Compose configuration, builds the services, signs in to Codex and checks the connection. Keep using `-f compose.waddleby.yaml` for later Compose commands.
 
 ## Start the server
 

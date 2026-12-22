@@ -27,10 +27,26 @@ export default defineConfig({
     favicon: '/assets/pip-face.svg',
     social: [{icon:'github', label:'Backend on GitHub', href:'https://github.com/Waddleby/backend'}],
     customCss: ['./src/styles/docs.css'],
-    expressiveCode: {defaultProps:{wrap:true}},
+    expressiveCode: {
+      defaultProps: {wrap:true},
+      styleOverrides: {
+        borderRadius: '.625rem',
+        borderColor: 'var(--sl-color-gray-5)',
+        codeBackground: 'var(--code)',
+        codeFontSize: '.9375rem',
+        frames: {
+          editorBackground: 'var(--code)',
+          terminalBackground: 'var(--code)',
+          terminalTitlebarBackground: 'var(--code-bar)',
+          terminalTitlebarBorderBottomColor: 'var(--sl-color-gray-5)',
+          frameBoxShadowCssValue: 'none',
+        },
+      },
+    },
     components: {
       Header: './src/components/Header.astro',
       Head: './src/components/Head.astro',
+      PageTitle: './src/components/PageTitle.astro',
       SiteTitle: './src/components/SiteTitle.astro',
     },
     sidebar: sections,

@@ -1,89 +1,32 @@
-@font-face{font-family:DM;src:url(dm.woff2) format('woff2');font-weight:400 800;font-display:swap}
-@font-face{font-family:Brico;src:url(brico.woff2) format('woff2');font-weight:400 800;font-display:swap}
+@font-face{font-family:"Sofia Sans";src:url(sofia-sans.woff2) format('woff2');font-weight:400 800;font-display:swap}
+@font-face{font-family:"Sofia Sans Condensed";src:url(sofia-sans-condensed.woff2) format('woff2');font-weight:400 800;font-display:swap}
+/* Same palette as the landing page. Blue is for links and Pip, yellow for your next step, orange for something to fix. */
 :root{
-  --ink:#0b1d39;--blue:#073ff0;--muted:#50627a;--line:#dde5ed;--ice:#f2f8ff;
-  --display:Brico,DM,sans-serif;--ease:cubic-bezier(.2,.7,.2,1);
-  --gutter:clamp(22px,6vw,98px);--nav:88px;
+  --ink:#07261e;--blue:#0038ee;--muted:#3f5f54;--line:#c9dfd5;--ice:#eaf6f0;--pine:#0a5443;--yellow:#ffd23f;--orange:#ff9433;--err:#b3340f;
+  --font:"Sofia Sans",system-ui,sans-serif;--ease:cubic-bezier(.2,.7,.2,1);
+  --gutter:clamp(20px,4.6vw,72px);--nav:20px;
   color-scheme:light;scroll-behavior:smooth;scroll-padding-top:20px
 }
 *{box-sizing:border-box}
 body,h1,h2,h3,p,figure,ol,ul,pre{margin:0}
-body{font:450 16px/1.55 DM,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+body{font:400 1.0625rem/1.5 var(--font);color:var(--ink);background:#fff}
 button,input,textarea{font:inherit;color:inherit}
 button{border:0;padding:0;background:none;cursor:pointer}
-a{color:inherit;text-decoration:none}
+a{color:inherit}
 img{display:block;max-width:100%;height:auto}
-a,button,summary{touch-action:manipulation;transition:color .18s,background-color .18s,transform .22s var(--ease),box-shadow .2s}
-:focus-visible{outline:3px solid #2876ed;outline-offset:4px}
-::selection{background:#b4d9ff;color:var(--ink)}
-.skip{position:fixed;z-index:50;left:12px;top:10px;padding:10px 18px;background:white;border-radius:12px;transform:translateY(-180%)}
+a,button,summary{touch-action:manipulation}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+.skip{position:fixed;z-index:50;left:12px;top:12px;padding:12px 18px;background:var(--ink);color:#fff;border-radius:8px;transform:translateY(-180%)}
 .skip:focus{transform:none}
-.wrap{margin-inline:auto;width:min(1200px,100% - 2 * var(--gutter))}
-.icon{display:inline-block;width:1.25em;height:1.25em;flex:none;vertical-align:middle;transition:transform .24s var(--ease)}
-.mast{position:absolute;inset:0 0 auto;z-index:10}
-.nav,.brand,.nav nav,.btn,footer a{display:flex;align-items:center}
-.nav{height:var(--nav);justify-content:space-between;gap:22px}
-.brand{font:800 30px/1 var(--display);letter-spacing:-.025em;gap:6px}
-.brand img{width:1.34em;transition:transform .26s var(--ease)}
-.brand:hover img{transform:rotate(-12deg)}
-.nav nav{gap:clamp(20px,3vw,46px);font-size:15px;font-weight:620;margin-right:34px}
-.nav nav a:hover,footer a:not(.brand):hover,.nav nav [aria-current]{color:var(--blue)}
-.btn{justify-content:center;gap:12px;padding:0 25px;min-height:54px;border-radius:50px;font-weight:680;letter-spacing:-.025em;background:var(--ink);color:white;width:fit-content}
-.btn.small{font-size:14px;min-height:43px;padding:0 19px;gap:9px}
-.btn.primary{background:var(--blue);box-shadow:0 5px 14px #0040ee24,inset 0 1px #ffffff4d}
-.btn:hover{transform:translateY(-2px);box-shadow:0 7px 16px #152e5924}
-.btn:hover .icon{transform:translateX(3px)}
-.btn.small:hover .icon{transform:translate(2px,-2px)}
-.btn:active{transform:scale(.98)}
-.hamburger{display:none}
-h1,h2,h3{font-family:var(--display);font-weight:750;letter-spacing:-.025em;line-height:1.02;text-wrap:balance}
-h2{font-size:clamp(46px,4.7vw,74px)}
-summary::-webkit-details-marker{display:none}
-footer .wrap{display:flex;align-items:center;gap:26px;font-size:14px;font-weight:600;padding-block:42px}
-footer .brand{font-size:24px;margin-right:auto}
-footer .icon{margin-left:6px}
-dialog{width:min(450px,92%);border:0;padding:25px;color:var(--ink);border-radius:24px;box-shadow:0 16px 60px #05154525}
-dialog::backdrop{background:#061e434d;backdrop-filter:blur(6px)}
-dialog[open]{animation:appear .25s var(--ease)}
-h3{font-size:27px}
-@keyframes appear{from{opacity:.93;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:1100px){
-  :root{--gutter:5vw}
-  .nav nav{margin-right:16px}
-}
-@media(max-width:900px){
-  .brand{font-size:25px}
-  .nav nav{font-size:14px;margin:0;gap:18px}
-  .nav{gap:12px}
-  .btn.small{font-size:13px;padding:0 15px}
-  h2{font-size:5.4vw}
-}
-@media(max-width:675px){
-  :root{--nav:72px;--gutter:5.5vw}
-  .nav{gap:8px}
-  .nav .btn{margin-left:auto;min-height:38px}
-  .nav nav{display:none}
-  .hamburger{display:grid;margin-right:-7px}
-  .nav nav.open{display:flex;position:absolute;inset:calc(100% - 1px) var(--gutter) auto;align-items:stretch;flex-direction:column;background:white;padding:14px 22px;gap:0;border-radius:18px;box-shadow:0 18px 46px #091d3826}
-  .nav nav a{padding:14px 0;font-size:17px}
-  h2{font-size:clamp(39px,8.5vw,52px)}
-  footer .wrap{flex-wrap:wrap;gap:18px}
-  footer .brand{width:100%}
-}
-@media(max-width:540px){
-  .brand{font-size:23px;gap:3px}
-  .nav .btn{font-size:13px;padding:0 14px}
-}
-@media(max-width:380px){
-  .nav .btn .icon{display:none}
-  .nav .btn{padding:0 10px}
-  .brand{font-size:21px}
-}
+.wrap{width:100%;max-width:calc(820px + 2 * var(--gutter));margin-inline:auto;padding-inline:var(--gutter)}
+.icon{display:inline-block;width:1.25em;height:1.25em;flex:none;vertical-align:middle}
+.brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:800;font-size:1.5rem;letter-spacing:-.015em;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:10px 24px;border:2px solid var(--ink);border-radius:10px;font-weight:750;line-height:1.15}
+.btn.primary{background:var(--yellow)}
+.btn.primary:hover{background:#ffde70}
+.btn:active{transform:translateY(2px)}
+h1,h2,h3{font-weight:800;letter-spacing:-.024em;line-height:1.05;text-wrap:balance}
 @media(prefers-reduced-motion:reduce){
   :root{scroll-behavior:auto}
   *,*:before,*:after{transition:none!important;animation:none!important}
-}
-@media(min-width:676px) and (max-width:770px){
-  .nav nav{font-size:13px;gap:15px}
-  .nav .brand{font-size:22px}
 }

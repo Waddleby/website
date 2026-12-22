@@ -2,13 +2,13 @@
 title: Back up a workspace
 ---
 
-Back up the PostgreSQL database and `content` volume at the same point in time. The database links each version to its files. Losing either half prevents a full restore. Start with [paired backup](#paired-backup) and test the result in [an isolated installation](/docs/restore/).
+Back up the PostgreSQL database and `content` volume at the same point in time. The database links each version to its files, so you need both halves for a full restore. Start with [paired backup](#paired-backup) and test the result in [an isolated installation](/docs/restore/).
 
 The examples use `shasum` to verify the files. For generated installations run `export COMPOSE_FILE=compose.waddleby.yaml` in each shell. Keep the project name and file selection consistent within each installation. For Kubernetes, follow [maintenance and recovery](/docs/helm-maintenance/#maintenance-and-recovery).
 
 ## Paired backup
 
-Keep the same project name and Compose files throughout. Stop all writers, including optional services, for the duration of the two snapshots. Run these commands from the installation directory with a current Compose template. Record which services to resume before stopping.
+Run these commands from the installation directory with a current Compose template. Keep the same project name and Compose files throughout. Record which services to resume, then stop all writers, including optional services, until both snapshots are complete.
 
 ```sh
 set -eu
@@ -32,4 +32,4 @@ if [ -s "$snapshot/services" ]; then
 fi
 ```
 
-Protect both private archives together. Back up pairing secrets, credentials and operator configuration separately. A snapshot contains plaintext and may include retired files still awaiting cleanup. Use encrypted storage and apply your retention policy.
+Protect both private archives together, and back up pairing secrets, credentials and operator configuration separately. Each snapshot contains plaintext and may include retired files still awaiting cleanup, so use encrypted storage and apply your retention policy.

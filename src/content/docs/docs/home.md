@@ -2,7 +2,7 @@
 title: "Home Assistant"
 ---
 
-Connect Home Assistant to ask about exposed devices or check a snapshot on a schedule. For example, ask “Check for open windows every evening at 21:00.” A change between checks can go unnoticed.
+Connect Home Assistant to ask Pip about the devices you share or have it check their state on a schedule. For example, ask “Check for open windows every evening at 21:00.” Pip can miss changes between checks.
 
 ## Pick your devices
 
@@ -10,12 +10,16 @@ Enable the [official MCP Server integration](https://www.home-assistant.io/integ
 
 ## Prepare the token
 
-Create a long-lived token for a dedicated user. Enter the server URL and token in private settings. Use HTTPS whenever possible. Waddleby connects to `/api/mcp`. Never expose the endpoint publicly for this setup.
+Create a long-lived token for a dedicated user, then enter the server URL and token in private settings. Use HTTPS whenever possible. Waddleby connects to `/api/mcp`. Never expose the endpoint publicly for this setup.
 
 ## Check current state
 
-Discover tools, allow GetLiveContext if offered and try “Which lights are on?” The optional poll detects changes to the overall context. It cannot reproduce individual sensor transitions, urgent alerts, device history or continuous threshold watches. Keep safety-critical automations in Home Assistant.
+Run tool discovery and allow GetLiveContext if it’s available. Try “Which lights are on?”
+
+Optional polling checks for changes to the overall context. It can’t reproduce individual sensor transitions, urgent alerts, device history or continuous threshold watches. Keep safety-critical automations in Home Assistant.
 
 ## Create a home routine
 
-Enable scheduled access for the reads you need. For automatic polling, also enable **Check for changes automatically**. Ask Pip to check the house at a specific time. Device changes require one-time review in chat, For You or web Settings. Disconnect by removing the account and revoking its token in Home Assistant.
+Enable scheduled access for the reads you need. For automatic polling, also enable **Check for changes automatically**. Ask Pip to check the house at a specific time.
+
+Each device change needs a one-time review in chat, For You or web Settings. To disconnect, remove the account and revoke its token in Home Assistant.

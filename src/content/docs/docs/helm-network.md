@@ -8,7 +8,7 @@ Review network access before [installing the chart](/docs/helm/). Set `chart` to
 
 Check `helm show values "$chart"` for `network.gatewayHTTPS`. When that key is absent, the API handles connector traffic and there is no gateway pod.
 
-Every release starts with ingress and egress denied. Matching policies grant only these paths.
+Each release blocks ingress and egress by default. Matching policies allow only the paths below.
 
 | Source | Destinations |
 | --- | --- |
@@ -20,11 +20,13 @@ Every release starts with ingress and egress denied. Matching policies grant onl
 | Hosted triage | NATS, DNS and public HTTPS |
 | PostgreSQL and NATS | No initiated connections |
 
-The DNS rule selects CoreDNS by namespace and pod labels. For node-local caching set `network.dnsCIDR` to the resolver's IPv4 /32. Public HTTPS excludes private, loopback, link-local, shared carrier and other special ranges. Add publicly routed cluster and organization ranges to `network.excludeCIDRs`. Standard policies cannot restrict HTTPS by hostname. For tighter controls, enforce domain restrictions in your CNI or egress gateway. Check how your CNI handles translated addresses and node traffic. Other policies granting access are additive.
+The DNS rule selects CoreDNS by namespace and pod labels. For node-local caching set `network.dnsCIDR` to the resolver's IPv4 /32. Public HTTPS excludes private, loopback, link-local, shared carrier and other special ranges. Add publicly routed cluster and organization ranges to `network.excludeCIDRs`.
+
+Standard policies can’t restrict HTTPS by hostname. If you need domain restrictions, enforce them in your CNI or egress gateway. Check how your CNI handles translated addresses and node traffic. Other policies can grant additional access.
 
 ## Allow a private proxy
 
-Use an existing **private** TLS proxy for LAN or VPN access. Forward the original host and WebSocket upgrades to `wb-pip-api:8080` in the release namespace. Block public sources and the loopback-only `/auth/` callback at the proxy. Enable scraping only for a trusted collector. Example overrides follow.
+Use an existing **private** TLS proxy for LAN or VPN access. Forward the original host and WebSocket upgrades to `wb-pip-api:8080` in the release namespace. Block public sources and the loopback-only `/auth/` callback at the proxy. Only allow a trusted collector to scrape metrics. The example enables scraping for that collector.
 
 ```yaml
 web:
@@ -39,4 +41,6 @@ metrics:
 
 ## Verify access
 
-Metrics require private IPv4 pod addresses. Use the metrics ports of `wb-pip-api`, `wb-pip-worker`, `wb-pip-agent` and, when present, `wb-pip-gateway` and `wb-pip-triage`. Each uses port 9090 and path `/metrics`. Map them to the job names in the repository's [monitoring guide](/docs/metrics/). Before opening access, check from authorized and unrelated pods that the selected peers can reach only their intended ports. Verify that a pod without matching labels cannot connect to PostgreSQL, NATS, the API or metrics. Repeat after changes to the CNI or namespace policies.
+Metrics require private IPv4 pod addresses. Use the metrics ports of `wb-pip-api`, `wb-pip-worker`, `wb-pip-agent` and, when present, `wb-pip-gateway` and `wb-pip-triage`. Each uses port 9090 and path `/metrics`. Map them to the job names in the repository's [monitoring guide](/docs/metrics/).
+
+Before opening access, test from both authorized and unrelated pods. Check that the selected peers can reach only their intended ports. Verify that a pod without matching labels cannot connect to PostgreSQL, NATS, the API or metrics. Repeat after changes to the CNI or namespace policies.

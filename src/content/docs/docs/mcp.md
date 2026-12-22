@@ -2,11 +2,13 @@
 title: "Custom MCP servers"
 ---
 
-Use **Connectors → Add → Add MCP server** for a trusted HTTPS endpoint. Set a unique lowercase name, optional bearer token and exact tool allowlist. Review the tools after discovery. A custom server controls its own behavior. Use restricted credentials and allow unattended reads only on servers you trust.
+To give Pip access to tools on a trusted HTTPS server, open **Connectors → Add → Add MCP server**. Enter a unique lowercase name, an optional bearer token and the exact list of tools you’ll allow. Review the tools Waddleby finds.
+
+A custom server controls how its tools behave. Use restricted credentials and allow unattended reads only on servers you trust.
 
 ## Configure read-only tools before setup
 
-In the [setup generator](/configure/), choose **Tools → Advanced → MCP servers**. Enter a trusted HTTPS server and the lookup tools you’ve reviewed. Use credentials restricted to reads. A read-only label cannot enforce account permissions.
+In the [setup generator](/configure/), choose **Tools → Advanced → MCP servers**. Enter a trusted HTTPS server and the lookup tools you’ve reviewed. Use credentials that allow only reads. A read-only label can’t enforce account permissions.
 
 ## Read-only tools
 

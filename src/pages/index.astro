@@ -1,9 +1,6 @@
 ---
 import {download} from '../../backend.lock.json'
-import bern from '../art/bern.svg?raw'
-
-// One drawing serves every hour. The other scenes on the page reuse it with <use href="#scene">.
-const scene = bern.slice(bern.indexOf('<g '), bern.lastIndexOf('</svg>'))
+import {scene} from '../art/bern.js'
 ---
 <!doctype html>
 <html lang="en">
@@ -25,6 +22,7 @@ const scene = bern.slice(bern.indexOf('<g '), bern.lastIndexOf('</svg>'))
 <link rel="icon" href="/assets/pip-face.svg">
 <link rel="preload" href="/assets/sofia-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/sofia-sans-condensed.woff2" as="font" type="font/woff2" crossorigin>
+<link is:inline rel="stylesheet" href="/assets/scene.css">
 <link is:inline rel="stylesheet" href="/assets/home.css">
 <script is:inline src="/assets/home.js" defer></script>
 </head>
