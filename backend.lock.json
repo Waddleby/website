@@ -1,12 +1,12 @@
 {
-  "commit": "1555b1baa17e2c18eed66c6e309b4ef08a6d37da",
-  "tag": "v0.1.0-beta.2",
-  "download": "v0.1.0-beta.2",
+  "commit": "c16ede85a2137ce96fc37cbda4d3abeb644267e2",
+  "tag": "v0.1.0-beta.3",
+  "download": "v0.1.0-beta.3",
   "hashes": {
     "public/assets/architecture.svg": "21e76110686fdd218b3d25b26edf3f5eefecbf7b08f6c0401f719e21a7718790",
     "public/assets/slack-manifest.json": "0c3e9af8bb3d1fea7301ae0cba8d8c37641b010cec16d24eda0187b8b23b1c0b",
-    "public/assets/compose-profile.js": "81c9f7422fe1a919b2ab0b52fd895546281d354b7aff07d48bb0a261f13a5c62",
+    "public/assets/compose-profile.js": "67264bef75893c00d988cdbe30cba0a42c92138309e1942cf62e8513b618f642",
     "src/content/docs/docs/environment.md": "0761ba252cde3392e73638a98fe3fd04395ba9f964588772848804e6cab95794",
-    "src/content/docs/docs/api.md": "4b17b32064b6b28afe0896cb5bbd4098d342410658bf663a5fa2952b2e4f4a36"
+    "src/content/docs/docs/api.md": "819ed689fd32a7ee5e4fd16e60c612d839eab98837e03bd75eb1ec0193607bac"
   }
 }
