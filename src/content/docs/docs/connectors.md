@@ -11,6 +11,7 @@ A connector links an account to your server. You choose which tools Pip can use 
 | [Google Workspace](/docs/google/) | Gmail, Calendar, Contacts, Tasks, Drive, Docs, Sheets, Slides and Meet via OAuth |
 | [Slack](/docs/slack/) | Workspace app and optional live messages |
 | [GitHub](/docs/github/), [Linear](/docs/linear/), [Notion](/docs/notion/) | Account access and optional webhooks |
+| [Places & Travel](/docs/places/) | SBB journeys and tickets, weather, maps and public holidays |
 | [Home Assistant](/docs/home/) | Exposed devices and scheduled snapshots |
 | [Discord](/docs/discord/) | Unofficial personal account access with risk of account termination |
 | [Custom MCP servers](/docs/mcp/) | Tools from a trusted remote service |
