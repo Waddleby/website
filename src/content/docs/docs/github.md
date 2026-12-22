@@ -2,18 +2,67 @@
 title: "GitHub"
 ---
 
-For manual Compose, include `github` in the [app list](/docs/connectors/#manual-installations). If you’re using the [generator](/configure/), select **Tools → GitHub** instead.
+Pip can read your issues, pull requests, commits and releases, watch your notifications and prepare comments for you to approve. Waddleby connects to GitHub’s [official remote server](https://github.com/github/github-mcp-server/blob/main/docs/remote-server.md) with a personal access token.
 
-After startup, open **Settings → Connectors → Add → Connect account** and choose GitHub. Use a personal access token that the [official remote server](https://github.com/github/github-mcp-server/blob/main/docs/remote-server.md) accepts. Limit the token to the access you need and start with the server’s read-only endpoint.
+## 1\. Create a token
 
-To let Pip check for changes automatically, create a [classic token](https://github.com/settings/tokens) with the `notifications` scope. GitHub’s notifications don’t accept fine-grained tokens. Add `repo` only if Pip should also read private repositories, because that scope includes write access.
+Create a classic token if you want automatic checks. GitHub’s notifications API [doesn’t accept fine-grained ones](https://docs.github.com/en/rest/activity/notifications).
 
-The tools you’ll see depend on the token’s permissions and your organization’s policy. Review them before you enable scheduled reads.
+| Token | Use it for | Limits |
+| --- | --- | --- |
+| [Classic](https://github.com/settings/tokens/new?description=Waddleby&scopes=repo,notifications) | Everything on this page, including automatic checks | Covers every repository you can open |
+| [Fine-grained](https://github.com/settings/personal-access-tokens/new) | Questions about repositories you pick | No notifications, so no automatic checks or webhooks |
 
-## Receive changes
+- For a **classic** token, select `notifications` and `repo`. Leave `repo` out if you only need public repositories. Add `read:org` to look up teams. GitHub has no read-only scope for private repositories, so `repo` also grants write access. Waddleby still uses GitHub’s read-only endpoint unless you change that in step 2.
+- For a **fine-grained** token, choose the repositories and give read access to Contents, Issues, Pull requests and Commit statuses. Add write access to Issues or Pull requests only if Pip should prepare changes there.
 
-Automatic checks and webhooks need v0.1.0-beta.4 or newer. Pip checks for changes with the **List notifications** tool. In the account’s permissions, set it to **Always allow**, then enable scheduled reads and automatic checks. If you don’t see the tool, choose **Refresh tools** and check the token’s scopes.
+If your organization uses SAML single sign-on, choose **Configure SSO** beside the classic token and authorize it. Your organization can also block either type of token.
 
-For faster updates, add a webhook. In the repository’s [webhook settings](https://docs.github.com/en/webhooks/using-webhooks/creating-webhooks), choose JSON and select the events you care about, such as issues, pull requests and reviews. Use the public URL and enter the same unique random secret in GitHub and Waddleby.
+## 2\. Connect your account
 
-Follow [webhook setup](/docs/events/#optional-webhooks) to configure and test the callback. Read [how permissions work](/docs/approvals/) before allowing changes.
+1. Make GitHub available on your server. In the [generator](/configure/), select **Tools → GitHub**. For manual Compose, include `github` in the [app list](/docs/connectors/#manual-installations). With Helm, set `connectors.github: true` and `network.gatewayHTTPS: true`.
+2. Open **Settings → Connectors → Add → Connect account** and choose GitHub.
+3. Enter a label you’ll recognize in chat and paste the token. Leave **Connect to the read/write endpoint** off unless you want Pip to prepare comments, issues or pull requests.
+4. Review the tools Waddleby finds, then save.
+
+Try “Which pull requests are waiting for my review?” or “Summarize what changed in the last release of studio/tickets.”
+
+## Starting permissions
+
+| Starts as | Tools |
+| --- | --- |
+| **Always allow** | Your profile and notifications, and reading issues, pull requests, commits, branches, tags and releases |
+| **Always ask** | Reading files, searching code, and looking up collaborators, teams and users |
+| **Always ask**, read/write only | Commenting, creating or editing issues, and creating, updating or reviewing pull requests |
+| **Blocked** | Everything else, including merging, deleting, pushing files and managing repositories |
+
+Pip may see code changes when it reads a pull request. Waddleby can send anything Pip reads to your configured model. To let Pip read files without asking, set **Get file contents** to **Always allow**. You can’t set tools that make changes to Always allow.
+
+## Check for changes
+
+Automatic checks and webhooks need v0.1.0-beta.4 or newer. Pip reads your GitHub notifications. To change what it notices, change your [notification settings](https://github.com/settings/notifications) on GitHub.
+
+1. Open the account’s permissions and turn on **Let scheduled tasks use allowed reads**.
+2. Turn on **Check for changes automatically** and save. Pip records the current state on the first check and only tells you about changes after that.
+
+Assignments and review requests also appear in **Tasks → From connected apps**. See [how often Pip checks](/docs/events/#set-the-check-frequency).
+
+### Speed up checks with a webhook
+
+With a webhook, Pip checks your notifications sooner. You still only hear about events that GitHub notifies you about.
+
+1. Turn on automatic checks, then expand **Webhook**, turn it on and save. Copy the callback path and [publish only that path](/docs/events/#optional-webhooks) over HTTPS.
+2. In the repository, open **Settings → Webhooks → Add webhook**. Enter the public URL and choose **application/json**.
+3. Enter the same unique random secret of at least 16 characters in GitHub and Waddleby.
+4. Select events such as issues, issue comments, pull requests and pull request reviews. Save in both places.
+
+GitHub sends a test ping when you save. Look for it under **Recent Deliveries**.
+
+## If something is missing
+
+- **Automatic checks aren’t offered or keep failing.** The token can’t read notifications. Use a classic token with `notifications`, then choose **Refresh tools**.
+- **Pip can’t find a private repository.** Check the token’s repository access or `repo` scope, and SSO authorization for the organization.
+- **Pip can’t comment or edit.** Turn on the read/write endpoint for the account, choose **Refresh tools** and set the tool to **Always ask**. A classic token also needs `repo`.
+- **Sign in again.** The token has expired or someone revoked it. Edit the account and paste a new one.
+
+To disconnect, remove the account in Waddleby and [delete the token](https://github.com/settings/tokens) on GitHub.

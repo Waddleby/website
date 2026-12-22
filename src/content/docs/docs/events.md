@@ -10,7 +10,7 @@ title: Automatic checks and webhooks
 
 A scheduled task can read from an account only if you’ve allowed that read and turned on scheduled access for the account. A separate checkbox turns on periodic checks. Scheduled tasks can also query generic MCP servers.
 
-Calendar uses the Google Calendar API to check the next 48 hours on your primary calendar. Drive samples the 20 most recently modified files. GitHub checks notifications and Linear checks issues assigned to you. Home Assistant checks the current context when the server offers that tool. Notion supports optional webhooks.
+Calendar uses the Google Calendar API to check the next 48 hours on your primary calendar. Drive samples the 20 most recently modified files. GitHub checks your notifications and needs a [classic token](/docs/github/#1-create-a-token) for that. Linear checks issues assigned to you. Home Assistant checks the current context when the server offers that tool. Notion has no automatic check, so set up a [webhook](/docs/notion/#receive-changes) to hear about changes.
 
 For Gmail, set **Search threads** to **Always allow** and enable scheduled reads. Automatic checks use the Gmail API with the same sign-in. Automatic checks start with new mail in your inbox and look only at the sender and subject, skipping message bodies and attachments. Each reply counts separately. A message archived before the check may be missed. During setup, accounts with automatic checks enabled may also contribute up to ten recent inbox headers from the last 48 hours.
 
@@ -30,7 +30,7 @@ In **Settings → Connectors**, open the linked account. Allow scheduled reads a
 
 Expand **Webhook**, turn it on and save. Copy the callback path and ask your server administrator to publish only that path over HTTPS. Your local web client can stay private.
 
-Follow the delivery instructions for [GitHub](/docs/github/#receive-changes), [Linear](/docs/linear/#receive-changes) or [Notion](/docs/notion/#receive-changes).
+Follow the delivery instructions for [GitHub](/docs/github/#speed-up-checks-with-a-webhook), [Linear](/docs/linear/#speed-up-checks-with-a-webhook) or [Notion](/docs/notion/#receive-changes).
 
 After you enter the secret, save permissions. Look for **Enabled**, then test delivery from the provider. GitHub and Linear continue normal checks if a webhook is missed.
 
