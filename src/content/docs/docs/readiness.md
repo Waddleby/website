@@ -12,7 +12,7 @@ Run `docker compose config --services`. If the list includes `gateway`, follow t
 
 ## First start
 
-Use Git, Python 3 and Docker with Compose v2.24.4 or newer for source builds. Once you’ve downloaded and verified a release bundle, you only need Python and Docker. Before starting, run `docker context show` to check which Docker context the installer will use.
+To build from source you need Git, Python 3 and Docker with Compose v2.24.4 or newer. The generator’s `setup.sh` also needs curl, which it uses to check your HTTPS address. Once you’ve downloaded and verified a release bundle, you only need Python and Docker. Before starting, run `docker context show` to check which Docker context the installer will use.
 
 ```sh
 python3 deploy/install.py

@@ -245,7 +245,7 @@ import {scene} from '../art/bern.js'
         <li>A Linux server, AMD64 or ARM64</li>
         <li>Docker Compose 2.24.4 or newer</li>
         <li>Python 3, the GitHub CLI and <code>sha256sum</code></li>
-        <li>A compatible ChatGPT account for AI replies</li>
+        <li>ChatGPT Plus, Pro, Business, Enterprise or Edu, <a href="/docs/codex/#chatgpt-plans">for AI replies</a></li>
       </ul>
       <a class="button dark" href="/docs/releases/">Open the install guide</a>
       <p>Waddleby is in public beta. You’ll be installing <a href={`https://github.com/Waddleby/backend/releases/tag/${download}`}>{download}</a>.</p>
@@ -267,7 +267,7 @@ import {scene} from '../art/bern.js'
     <div class="answers">
       <details open><summary>Does Pip read my whole inbox?</summary><p>Not on its own. Automatic Gmail checks only look at the sender and subject line, so Pip can miss a change that’s in the message or an attachment. <a href="/docs/events/#choose-an-event-source">See what each source shares</a></p></details>
       <details><summary>Can Pip send email for me?</summary><p>Yes, once you’ve connected Google and turned on sending, which is off by default. You still approve each email yourself. <a href="/docs/approvals/#review-the-request">Review a request</a></p></details>
-      <details><summary>Do I need a ChatGPT account?</summary><p>Yes, if you want Pip to answer you. You’ll sign in during setup, or you can <a href="/docs/#on-the-docker-host">test the setup first</a> and sign in later.</p></details>
+      <details><summary>Do I need a ChatGPT account?</summary><p>Yes, if you want Pip to answer you. It works with Plus, Pro, Business, Enterprise and Edu, but <a href="/docs/codex/#chatgpt-plans">don’t count on Free or Go</a>. You’ll sign in during setup, or you can <a href="/docs/#on-the-docker-host">test the setup first</a> and sign in later.</p></details>
       <details><summary>Does Pip keep working when I close the browser?</summary><p>Yes. Pip runs on your server, so reminders and scheduled checks carry on as long as it’s running. <a href="/docs/reminders/#while-youre-away">While you’re away</a></p></details>
       <details><summary>Will it book or pay for anything?</summary><p>No. Send it a booking confirmation and it can add the dates to your project and update the budget, but you do the booking and paying. <a href="/docs/bookings/">Booking confirmations</a></p></details>
       <details><summary>What if Pip gets an update wrong?</summary><p>Open the conversation to see what it changed and why. Some changes can be undone. An email that’s already gone out can’t. <a href="/docs/bookings/#check-what-changed">Check what changed</a></p></details>

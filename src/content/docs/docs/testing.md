@@ -14,21 +14,25 @@ cd waddleby-test
 git checkout --detach WADDLEBY_SOURCE_REV
 ```
 
-Map `pip.test` to your test host in local DNS or your hosts file. In the [generator](/configure/), enter `pip.test`, enable **Use Caddy’s private CA** and choose an unused HTTPS port such as 8443 under **Server → Advanced**. Extract the ZIP into your test checkout. For Google sign-in, use a domain you own with a public suffix instead of `.test`.
+Pick a hostname for the test. `pip.test` is fine unless you want to try Google sign-in. Google doesn’t accept `.test` addresses, so for that use a name under a domain you own, such as `pip.example.com`.
 
-Run these commands in your test checkout. The project name keeps test containers and volumes separate, so set it again whenever you open a new shell.
+Point the hostname at your test host in local DNS or your hosts file. In the [generator](/configure/), enter the same hostname, enable **Use Caddy’s private CA** and choose an unused HTTPS port such as 8443 under **Server → Advanced**. Extract the ZIP into your test checkout.
+
+Run these commands in your test checkout, with your own hostname and port in the first two lines. The project name keeps test containers and volumes separate, so set it again whenever you open a new shell.
 
 ```sh
+host=pip.test
+port=8443
 export COMPOSE_PROJECT_NAME=waddleby-test
 docker compose -f compose.waddleby.yaml config --quiet
 sh setup.sh
 docker compose -f compose.waddleby.yaml ps
-curl --cacert ./Waddleby-root.crt -i https://pip.test:8443/readyz
+curl --cacert ./Waddleby-root.crt -i "https://$host:$port/readyz"
 ```
 
 ## Check sync
 
-Once you see HTTP 204, trust the [public root](/docs/server/#https-with-caddy). Open `https://pip.test:8443/`, finish web setup and send a message. Reopen the conversation in another signed-in browser to confirm it syncs. If you have private preview access, you can also [pair a Mac](/docs/apps/).
+Once you see HTTP 204, trust the [public root](/docs/server/#https-with-caddy). Open your test address, for example `https://pip.test:8443/`, finish web setup and send a message. Reopen the conversation in another signed-in browser to confirm it syncs. If you have private preview access, you can also [pair a Mac](/docs/apps/).
 
 ## Check AI and delivery
 

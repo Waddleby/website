@@ -30,6 +30,6 @@ In web Settings, open **Connectors** and search by service or account. Select a 
 
 When learning is on, Pip can use consistent project links and corrections to associate an account with an area. You can also say “My Gmail account Studio is for work” or “Keep Studio Gmail unclassified” in Main Chat. Mention the exact label and service. Ask Pip to return to automatic classification at any time.
 
-On the separate Skills page, you’ll find procedures Pip can follow. Open a personal skill to see its instructions and the conversation it belongs to. You can edit, enable, pause or delete it here. If you often repeat a task, ask Pip to suggest a skill for it. Built-in skills and guides installed by the server operator are read-only here. A skill can’t grant tool access.
+Under **Settings → Skills**, you’ll find procedures Pip can follow. Open a [personal skill](/docs/learning/#personal-skills) to see its instructions and the conversation it belongs to. You can edit, enable, pause or delete it here. If you often repeat a task, ask Pip to suggest a skill for it. Built-in skills and guides installed by the server operator are read-only here. A skill can’t grant tool access.
 
 To receive updates, [choose automatic checks or webhooks](/docs/events/).

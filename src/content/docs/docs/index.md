@@ -6,7 +6,7 @@ Waddleby runs on your own server, and you chat with Pip in your browser. The web
 
 ## Before you start
 
-You need a Linux AMD64 or ARM64 host with Docker Compose v2.24.4 or newer, Python 3, the GitHub CLI and `sha256sum`. Have a compatible ChatGPT account ready for AI replies. If you already have a workspace, follow [Backups & upgrades](/docs/operations/) instead.
+You need a Linux AMD64 or ARM64 host with Docker Compose v2.24.4 or newer, Python 3, the GitHub CLI and `sha256sum`. For AI replies you also need ChatGPT Plus, Pro, Business, Enterprise or Edu. [Check your plan and turn on device code login](/docs/codex/#chatgpt-plans) before you install. If you already have a workspace, follow [Backups & upgrades](/docs/operations/) instead.
 
 ## Start with Docker Compose
 

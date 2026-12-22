@@ -14,7 +14,7 @@ Under a reply, **1 memory saved** means Pip added a note, and **1 memory suggest
 
 A standing preference you mention in a project, such as your usual flight choices, can be saved in Global. When you give a trip-specific answer and a lasting preference together, Pip can suggest the preference separately. For example, a departure time can stay with the trip while your preference for trains goes to **Global → Needs review**. Open the memory indicator below the reply to check the exact wording before confirming.
 
-Open **Memory** from the assistant profile to search a conversation's notes and procedures. Choose **Needs review** for assumptions, conflicts and suggested skills, and expand supporting messages where available before confirming, changing the category or forgetting a note. Skills never authorize external actions.
+Open **Memory** from the assistant profile to search a conversation's notes. Choose **Needs review** for assumptions and conflicts, and expand supporting messages where available before confirming, changing the category or forgetting a note. Suggested skills have [their own page](/docs/learning/#personal-skills).
 
 ## Review what Pip knows
 
