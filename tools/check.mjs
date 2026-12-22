@@ -154,7 +154,7 @@ const docs=readFileSync(new URL('../src/pages/configure.astro',import.meta.url),
 const landing=readFileSync(new URL('../src/pages/index.astro',import.meta.url),'utf8')
 assert.doesNotMatch(docs,/data-output="plan"|Preview connectors/)
 assert.match(docs,/git checkout --detach \$\{backend.commit\}/)
-assert.match(landing, /class="btn primary" href="\/docs\/releases\/"/)
+assert.match(landing, /class="button yours" href="\/docs\/releases\/"/)
 assert.doesNotMatch(landing+docs,/without signing in|AI replies enabled|name="mode"|follow the four steps/i)
 assert.equal((docs.match(/<section class="step"/g)||[]).length,5)
 const wizard=readFileSync(new URL('../public/assets/configure.js',import.meta.url),'utf8')
