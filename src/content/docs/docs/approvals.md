@@ -6,7 +6,7 @@ Answering a question never sends an email or changes a device. A separate approv
 
 ## Choose tool permissions
 
-Slack, Google and Discord come with built-in tools. You can manage [Discord permissions](/docs/discord/) in the profile. For remote MCP servers, open the account and choose **Discover tools**. New or changed remote tools start **Blocked**. Expand a row to inspect the exact tool name and server description, or use the group menu to update every tool in that group at once. Mixed means tools in the group have different rules. Always allow is available only for reads, and Always ask puts actions from the same reply into one review.
+Slack, Google and Discord come with built-in tools. You can manage [Discord permissions](/docs/discord/) in the profile. For GitHub, Linear and Notion, Waddleby loads the tools when you connect and sets [starting permissions](/docs/connectors/#starting-permissions). For other remote MCP servers, open the account and choose **Discover tools**. New or changed tools on those servers start **Blocked**. Expand a row to inspect the exact tool name and server description, or use the group menu to update every tool in that group at once. Mixed means tools in the group have different rules. Always allow is available only for reads, and Always ask puts actions from the same reply into one review.
 
 ## Review the request
 

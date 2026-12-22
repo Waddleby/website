@@ -16,7 +16,7 @@ Add the keys below to the existing Secret before installation or upgrade.
 | Google | `connectors.googleRedirectURI` | `google_oauth` containing the OAuth client JSON |
 | Meet events | Google plus `connectors.meetTopic` and `connectors.meetSubscription` | `google_pubsub` containing the service account JSON |
 | Slack | `connectors.slackRedirectURI` | `slack_client_id`, `slack_client_secret` and optionally `slack_app_token` |
-| GitHub, Linear and Notion | Corresponding flag under `connectors` | None |
+| [GitHub](/docs/github/), [Linear](/docs/linear/) and [Notion](/docs/notion/) | `connectors.github`, `connectors.linear`, `connectors.notion` | None. Add tokens or sign in later under Settings |
 | Home Assistant | `connectors.homeassistant`. For a server on a private address, also `network.homeAssistant.cidr` as a single `/32` and `network.homeAssistant.port` | None |
 | Calls | `voice: true` | `live_voice_api_key` |
 | APNs | `push.topic`, `push.team`, `push.keyID`, `push.sandbox` | `apns_key` |
