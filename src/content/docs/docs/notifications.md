@@ -12,11 +12,11 @@ Choose your initiative level separately from quiet hours. Quiet mode limits auto
 | --- | --- | --- |
 | Quiet mode | Suspends automatic project reviews and learning. Your own schedules remain configured. | You can still ask questions directly. |
 | Balanced | Checks active projects every six hours. New findings may use scheduled AI runs. | Relevant updates follow your delivery rules. |
-| Proactive | Checks projects hourly and can revisit decisions using scheduled runs. | Additional follow-ups within your limits. |
+| Proactive | Checks projects hourly and can revisit decisions using scheduled runs. | Additional follow-ups when they help. |
 | Pause All | Pauses new automatic checks. | Existing conversations remain available. |
 | Quiet hours | Checks can continue. Plain reminders use no AI runs. | Routine alerts and reminders wait for the brief. Urgent exceptions are described [below](#read-your-morning-brief). |
 | Work hours | Work accounts check more frequently. | Routine work updates wait for work hours. You can batch personal updates for after work. |
-| Daily limits | Scheduled AI and connector checks have [separate controls](/docs/usage/). | Extra routine updates go into a brief. |
+| Off switches | Scheduled AI checks and connector checks [can be paused separately](/docs/limits/). | Plain reminders still arrive. |
 
 Set [work hours and recurring briefs](/docs/routines/) or review [account polling intervals](/docs/events/#choose-an-event-source). All server schedules use the configured time zone.
 

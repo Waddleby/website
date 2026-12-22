@@ -13,10 +13,10 @@ const {composeProfile,makeSetup,setupBundle} = runInNewContext(
   script+'\n;({composeProfile,makeSetup,setupBundle})',{Blob,TextEncoder,URL})
 assert.equal(composeProfile.commit,backend.commit)
 assert.equal(composeProfile.tag,backend.tag)
-const defaults = {host:'pip.example.com',port:443,zone:'Europe/Zurich',quiet:'22:00-07:00',daily:8,total:4,reserved:1,
+const defaults = {host:'pip.example.com',port:443,zone:'Europe/Zurich',quiet:'22:00-07:00',total:4,reserved:1,
   fast:'',deep:'',servers:[]}
 const server = {name:'library',url:'https://example.org/mcp',tools:['search','read_item'],bearer:true}
-const sample = {host:'pip.test',internalTLS:true,port:18387,zone:'America/New_York',quiet:'00:00-00:00',daily:0,connectorDaily:0,updates:0,total:8,reserved:3,
+const sample = {host:'pip.test',internalTLS:true,port:18387,zone:'America/New_York',quiet:'00:00-00:00',scheduledAI:false,connectorChecks:false,total:8,reserved:3,
   investigations:'history',fast:'model-fast',deep:'model-deep',servers:[server,{...server,name:'help',bearer:false}]}
 assert.throws(()=>makeSetup(composeProfile,{...defaults,investigations:'all'}),/related records/)
 // Exercise only the version guard. Never run setup or contact a model.
@@ -66,9 +66,8 @@ for (const options of [defaults,sample,{...defaults,investigations:'off'}]) {
   assert.equal(chat.environment.WADDLEBY_NATS_URL,'nats://nats:4222')
   for(const service of [worker,chat]){
     assert.equal(service.environment.WADDLEBY_TIMEZONE,options.zone)
-    assert.equal(service.environment.WADDLEBY_DAILY_UPDATES,String(options.updates??3))
-    assert.equal(service.environment.WADDLEBY_DAILY_AI_RUNS,String(options.daily))
-    assert.equal(service.environment.WADDLEBY_DAILY_CONNECTOR_RUNS,String(options.connectorDaily??-1))
+    assert.equal(service.environment.WADDLEBY_SCHEDULED_AI,String(options.scheduledAI??true))
+    assert.equal(service.environment.WADDLEBY_CONNECTOR_CHECKS,String(options.connectorChecks??true))
     assert.equal(service.environment.WADDLEBY_QUIET_HOURS,options.quiet)
   }
   for(const service of [worker,agent]) assert.equal(service.environment.WADDLEBY_INFERENCE_MAX_CONCURRENT,String(options.total))
@@ -95,7 +94,7 @@ for (const options of [defaults,sample,{...defaults,investigations:'off'}]) {
   assert.deepEqual(JSON.parse(unpacked),entries)
 }
 for(const changes of [{host:''},{host:'https://pip.example.com'},{host:'123.4.5.6'},{host:'pip.example.com:9254'},
-  {host:'bad.com\n  foo: bar'},{host:'bad.example; echo test'},{host:'pip.local'},{port:8081},{total:33},{port:0},{daily:-1},{connectorDaily:-2},{connectorDaily:1},{updates:-1},{zone:'Made/Up'},{quiet:'25:00-07:00'},
+  {host:'bad.com\n  foo: bar'},{host:'bad.example; echo test'},{host:'pip.local'},{port:8081},{total:33},{port:0},{scheduledAI:1},{connectorChecks:'false'},{zone:'Made/Up'},{quiet:'25:00-07:00'},
   {reserved:4},{fast:'bad model'},{servers:[server,server]},{servers:[{...server,tools:['x','x']}]},
   {servers:[{...server,url:'https://example.org/?key=example'}]},{servers:[{...server,url:'http://example.org'}]},
   {servers:[{...server,url:'https://name@example.org'}]},{servers:[{...server,name:'two words'}]}]){
@@ -252,7 +251,7 @@ assert.equal(local.worker.environment.WADDLEBY_TRIAGE_SELF_HOSTED,'true')
 assert.equal(local.triage.environment.WADDLEBY_TRIAGE_MODEL,device.model)
 assert.equal(local.triage.environment.WADDLEBY_TRIAGE_TEMPERATURE,'0.2')
 assert(!local.setup.includes('decisions_key'))
-assert(!compileAgent({screening:device,connectorDaily:0}).triage)
+assert(!compileAgent({screening:device,connectorChecks:false}).triage)
 for(const config of [{models:{pip:{model:'bad name'}}},{models:{robin:{effort:'off'}}},{models:{owl:{speed:'turbo'}}},
  {screening:{...device,temperature:4}},{screening:{...device,endpoint:'http://test.invalid/?key=1'}},{batchSeconds:0}])
  assert.throws(()=>makeSetup(composeProfile,{...defaults,...config}))

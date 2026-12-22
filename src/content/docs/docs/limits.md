@@ -8,11 +8,15 @@ Use these settings for Docker Compose. For Kubernetes, [set the chart limits](/d
 
 After you enable an account, review Activity. Allow only the reads you need and require review before sending messages or making other external changes. Pause background processing before disconnecting a provider during maintenance.
 
-- `WADDLEBY_DAILY_AI_RUNS` defaults to 8 scheduled AI attempts per local day. Set it to zero to pause scheduled inference. Simple reminders can still run.
-- `WADDLEBY_DAILY_UPDATES` defaults to 3 discretionary immediate notifications. This limits interruptions without putting a cap on inference costs.
-- `WADDLEBY_DAILY_CONNECTOR_RUNS` accepts 0 to pause automatic connector wakes or -1 for uncapped wakes. Waddleby treats older positive values as unlimited. The installer flags these values so you can choose the setting you want.
+- `WADDLEBY_SCHEDULED_AI=false` pauses scheduled AI work such as follow-ups, recurring tasks and research. Simple reminders still arrive.
+- `WADDLEBY_CONNECTOR_CHECKS=false` pauses automatic checks of your connected apps.
+- Neither has a daily quota. Pip decides what is worth a notification, and Activity shows how much ran today.
 - Hosted screening has a separate `WADDLEBY_TRIAGE_MONTHLY_TOKENS` allowance, defaulting to 50000000. Once you use up the allowance, Waddleby skips hosted scoring. Ordinary inference may continue. By default, Waddleby groups updates locally.
 - Voice, direct chats, research, onboarding and background memory work can use other provider allowances. Use provider-side spending controls where available. No single Waddleby setting limits all spending.
+
+### Upgrading from v0.1.0-beta.5 or earlier
+
+These versions used `WADDLEBY_DAILY_AI_RUNS`, `WADDLEBY_DAILY_UPDATES` and `WADDLEBY_DAILY_CONNECTOR_RUNS`. Delete those lines from `.env`. If one was set to `0`, `prepare.py` stops and names the replacement, so paused work can’t restart unnoticed. On Kubernetes, remove `usage.dailyAIRuns` and `usage.dailyUpdates` from your values before upgrading.
 
 ## Retention periods
 

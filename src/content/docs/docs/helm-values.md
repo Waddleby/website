@@ -26,7 +26,7 @@ Use the [image selection commands](/docs/helm/#choose-the-images) to check both 
 | Goal | Setting |
 | --- | --- |
 | Use your existing Kubernetes Secret | `existingSecret` |
-| Set the clock for briefs and daily limits | `timezone` (default `Europe/Zurich`) |
+| Set the clock for briefs and quiet hours | `timezone` (default `Europe/Zurich`) |
 | Select shared storage | `storage.content.className` and `storage.content.accessMode` |
 | Use a private proxy | `web.origin`, `web.proxyNamespace` and `web.proxyLabels` together |
 | Limit background work | [Usage settings](/docs/helm-integrations/#usage-settings) |

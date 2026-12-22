@@ -202,7 +202,7 @@ const agentModels = (() => {
     }
   }
   function screenTemplate(template,profiles,config,values) {
-    const screen=config.connectorDaily===0?null:config.screening
+    const screen=config.connectorChecks===false?null:config.screening
     values.WAKE_PATTERNS=config.patterns??'adaptive'
     if(!['adaptive','observe','off'].includes(values.WAKE_PATTERNS))invalid('patterns','Choose one of the options for familiar events.')
     values.TRIAGE_MODE='local'

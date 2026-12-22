@@ -8,6 +8,6 @@ To see the agent, actual model, speed, effort and estimated cost, open **Usage &
 
 ## What counts toward a limit
 
-Scheduled AI work defaults to eight attempts per local day, while connector checks have a separate switch and no daily cap when turned on. Direct chats, onboarding, voice and memory review can use additional provider allowances. The default limit of three proactive updates controls interruptions but doesn't cap spending.
+Scheduled AI work and connector checks each have an off switch and no daily cap. Direct chats, onboarding, voice and memory review can use additional provider allowances. Pip decides what is worth a notification, which doesn't affect spending.
 
 Check [operator limits and retention](/docs/limits/#usage-and-privacy) and [delivery rules](/docs/notifications/#when-updates-arrive).
