@@ -4,6 +4,12 @@ title: "Codex setup"
 
 For the default Compose installation, sign in to ChatGPT on the server to enable replies, planning and follow-ups. The agent keeps this session in a Docker volume, separate from any sign-in on your laptop.
 
+## ChatGPT plans
+
+You need ChatGPT Plus, Pro, Business, Enterprise or Edu. As of December 2026, [OpenAI’s plan overview](https://learn.chatgpt.com/docs/pricing) includes the Codex command line in these plans, along with GPT-6.3 Astra and GPT-6.2 Sol, the two models Waddleby uses by default. For Free and Go it only lists Codex in the ChatGPT desktop app, so don’t count on those plans.
+
+Waddleby signs in with a device code. Turn on device code login in your ChatGPT security settings first. In a work or school workspace, an administrator may have to [allow it](https://learn.chatgpt.com/docs/auth) and give you access to Codex.
+
 ## Sign in
 
 - **Prebuilt or manual source**. `python3 deploy/install.py` prompts for device sign-in on first start. Run subsequent commands from the installation directory with the original `.env`.

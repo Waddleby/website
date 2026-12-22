@@ -24,11 +24,15 @@ docker compose run --rm -T --no-deps archive > "$snapshot/content.tar"
 (cd "$snapshot" && shasum -a 256 workspace.dump content.tar > SHA256SUMS)
 ```
 
-For a routine backup, restart only the services previously running. **Skip this step during an upgrade.** If no services were running, leave the stack stopped.
+The backup starts PostgreSQL to read the database, even if nothing was running before. After a routine backup, run this step to put everything back as it was. It restarts the services that were running, or stops PostgreSQL again if there were none.
+
+**Skip this step during an upgrade.** The writers stay stopped and only PostgreSQL keeps running.
 
 ```sh
 if [ -s "$snapshot/services" ]; then
   docker compose up -d --no-build --wait $(cat "$snapshot/services")
+else
+  docker compose stop postgres
 fi
 ```
 

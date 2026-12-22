@@ -12,13 +12,18 @@ Open **Main Chat → Memory** to see your two most recent memories and learning 
 
 With **Learn my routine** turned on, Dreamer reviews Main Chat and eligible active topics about every two days when you're idle. Suggestions learned in an active topic stay there, and Dreamer can consider turns flagged by a topic agent as well as topics you recently consulted. Archiving a topic queues a separate review of the entire eligible conversation, including earlier messages. Private turns are excluded. Reopening the topic cancels the pending review.
 
-Dreamer can suggest a past experience from one clear report, or a lasting preference from one complete statement. A pattern, correction, opportunity or procedure needs two different supporting messages. Confirm memories in Main Chat and review proposed procedures in Skills. A suggestion never starts a task or grants access. Pip can recall relevant confirmed experiences in Main Chat, and forgetting a note removes its learning entries.
+Dreamer can suggest a past experience from one clear report, or a lasting preference from one complete statement. A pattern, correction, opportunity or procedure needs two different supporting messages. Confirm memories in Main Chat and review suggested procedures under [Personal skills](#personal-skills). A suggestion never starts a task or grants access. Pip can recall relevant confirmed experiences in Main Chat, and forgetting a note removes its learning entries.
 
 For a longer saved memory, a background review may suggest shorter wording. Open the suggestion to compare it with the original. Pip keeps using the original until you accept or edit the change.
 
 ## Personal skills
 
-When you repeat a workflow in one conversation, Pip can suggest a procedure in **For You → Personal skills**. Try summarizing two sets of workshop notes in the same format. Edit the proposed steps before enabling them. A saved procedure can't authorize an action, and you can pause or delete it at any time.
+A personal skill is a procedure Pip follows in one conversation. When you repeat a workflow there, Pip can suggest saving it. You could try this by summarizing two sets of workshop notes in the same format.
+
+- **In your browser**, open **Settings → Skills**. Suggestions waiting for you are at the top.
+- **In the Apple apps**, open **For You → Personal skills**.
+
+Edit the suggested steps before you enable them. You can change, pause or delete a skill in the same place at any time. A skill can’t authorize an action.
 
 ## Review learning history
 

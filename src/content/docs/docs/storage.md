@@ -12,7 +12,7 @@ Files live under `/var/lib/waddleby/content` inside the chat and worker containe
 | --- | --- | --- |
 | identity | Assistant name and color in Markdown | Edit Assistant or [IDENTITY.md](https://github.com/Waddleby/backend/blob/WADDLEBY_SOURCE_REV/deploy/profiles.md) |
 | memory | One Markdown file per distinct note, including voice, background, standing preferences, examples and suggestions | Memory or [a named Markdown checkout](https://github.com/Waddleby/backend/blob/WADDLEBY_SOURCE_REV/deploy/profiles.md) |
-| skills | Personal guides with their titles in Markdown | Review, edit or pause in Memory |
+| skills | Personal guides with their titles in Markdown | [Review, edit or pause](/docs/learning/#personal-skills) in Settings → Skills on the web, or For You in the Apple apps |
 | documents | Current and earlier Markdown editions with titles | Open the document, edit or restore a version |
 | attachments | Exact original uploaded bytes | Attach a new version in chat |
 | excerpts and previews | Extracted text and JPEG previews | Generated during upload |
