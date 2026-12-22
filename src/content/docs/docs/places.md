@@ -6,7 +6,7 @@ Let Pip look up trains, weather, routes and public holidays, and tell you when a
 
 ## Add a profile
 
-These connectors arrive in the release after v0.1.0-beta.1. Open **Settings → Connectors** on the web. Add a profile for each place, region or journey you want to use. These four connectors run in the gateway without an extra Compose service. The name you give a profile helps Pip tell places apart.
+These connectors need v0.1.0-beta.3 or newer. Open **Settings → Connectors** on the web. Add a profile for each place, region or journey you want to use. These four connectors run in the gateway without an extra Compose service. The name you give a profile helps Pip tell places apart.
 
 For automatic updates, open **Permissions**, set the relevant tool to **Always allow**, enable scheduled reads and turn on automatic checks. The first check establishes a baseline. Later changes go through the same notification rules as other connected apps. Editing a profile pauses automatic checks until you enable them again.
 
