@@ -6,7 +6,7 @@ Install one workspace per namespace. The chart runs the API, worker, agent, Post
 
 [Download and verify the latest release](/docs/releases/#verify-the-downloads). Stay in the same shell and run the commands below in the extracted directory. You’ll find the chart archive one directory above it.
 
-The `v0.1.0-beta.1` chart runs connector work in the API. Charts with a separate gateway use different network settings.
+The `v0.1.0-beta.1` chart ran connector work in the API. To upgrade from it, follow [Kubernetes maintenance](/docs/helm-maintenance/) and update your Secret first.
 
 ## Before installation
 

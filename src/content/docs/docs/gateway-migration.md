@@ -6,7 +6,7 @@ title: Move to a separate gateway
 
 ## Upgrading from a combined API and gateway
 
-Use this procedure only when moving to a separate gateway, which requires a build newer than v0.1.0-beta.1. For a routine upgrade, follow [Backups & upgrades](/docs/operations/). If you use Kubernetes, follow the [chart upgrade guide](/docs/helm-maintenance/).
+Use this procedure when upgrading from v0.1.0-beta.1, which ran connectors inside the API. Later versions use a separate gateway. For a routine upgrade, follow [Backups & upgrades](/docs/operations/). If you use Kubernetes, follow the [chart upgrade guide](/docs/helm-maintenance/).
 
 For Compose, keep the same project, private directory, volumes and app selection.
 

@@ -5,7 +5,7 @@ description: Follow a request from your browser through the worker, model and pe
 
 Your server holds one owner’s workspace. The web client comes with the API, and all your paired devices share the same conversations, tasks and approval records.
 
-The `v0.1.0-beta.1` release combines the API and connector gateway in `chat`. The diagram shows the [source build](/docs/source/), which runs them separately. [Check your layout](/docs/readiness/#identify-your-installation) before following service-specific instructions.
+The API and connector gateway run as separate services. If you still run `v0.1.0-beta.1`, which combined them in `chat`, [move to the separate gateway](/docs/gateway-migration/) when you upgrade.
 
 [![Waddleby deployment with the API, worker, MCP gateway, agent, NATS, PostgreSQL and connected services](/assets/architecture.svg)](/assets/architecture.svg)
 
