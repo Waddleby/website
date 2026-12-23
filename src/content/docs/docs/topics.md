@@ -14,7 +14,7 @@ Pip can acknowledge a message with a reaction, though a reaction never grants pe
 
 ## Find a topic again
 
-Search by title or pin a topic from its details. Use the navigation filter to view archived topics. Before archiving a topic, resolve any open tasks, commitments, schedules and requests.
+Search the chat list by title, or pin a topic from its details to keep it on top. To view archived topics, use the filter above the chat list. On the web, it's in the menu beside **Chats**. Before archiving a topic, resolve any open tasks, commitments, schedules and requests.
 
 ## Ask about projects
 

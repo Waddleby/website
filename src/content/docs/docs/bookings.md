@@ -14,7 +14,7 @@ Open the source link under the reply. The budget counts CHF 120 as paid and CHF 
 
 ## Check what changed
 
-Choose **Overview → Planning → Timeline & Changes**. Timeline puts dates in order, while Changes shows what Pip updated alongside the source excerpts. Use Review to resolve a difference or keep the previous version. If you edit a cost while a question is open, choose **Recalculate** to see the updated comparison. Where available, **Undo Update** restores the previous local details.
+In an Apple app, open the topic's details and choose **Documents → Timeline & Changes**. Timeline puts dates in order, while Changes shows what Pip updated alongside the source excerpts. Use Review to resolve a difference or keep the previous version. If you edit a cost while a question is open, choose **Recalculate** to see the updated comparison. Where available, **Undo Update** restores the previous local details.
 
 ## Track a deadline
 

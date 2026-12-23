@@ -8,11 +8,11 @@ When setup finishes, Main Chat opens with an introduction. Your setup answers he
 
 In the browser, your main chat opens first. Pip starts topics from the conversation and links to them in its reply. Open **Chats** at the top left to see them. The **⋯** menu there searches and filters the list and can keep it open. You can also press ⌘F or Ctrl+F to search.
 
-The buttons at the top right open **For You** for decisions and your plan, **Tasks** for open work, and **Artifacts** for documents and shared files. They appear beside the chat, or over the messages on a phone.
+The buttons at the top right open **For You** for decisions and your plan, **Tasks** for open work, and **Artifacts** for documents and shared files. They appear beside the chat. On a phone, they cover the messages, and Tasks and Artifacts are in the **Menu** at the top left.
 
 When you send a message, **Sent** means the server accepted it and **Read** means processing has started. The bird shows what Pip is doing. Three dots appear while Pip writes, and the full reply arrives all at once.
 
-Open **Conversation details** to see running and scheduled work under Tasks, photos and videos under Media, and shared files under Documents. In Main Chat, Memory shows global notes. In a topic, you'll see only that topic's notes there.
+Select the name at the top of a conversation to see running and scheduled work under Tasks, photos and videos under Media, and shared files under Documents. In Main Chat, Memory shows global notes. In a topic, you'll see only that topic's notes there.
 
 ## Personalize Pip
 
@@ -40,7 +40,7 @@ For calendar checks and meeting recaps, see [meeting notes](/docs/meetings/). To
 
 ## Answer a question
 
-When Pip asks a question, select one or more options as indicated. You can add a note or type a different answer. Choose **Send Answer** when you're ready. Until then, your choice stays on this device. Select a saved answer later to see all the original options with your selections marked. That view is read-only and still works after you type your own answer or reopen the chat on another device.
+When Pip asks a question, select one or more options as indicated. You can add a note or type a different answer. Choose **Send answer** on the web or **Send** in the Apple apps when you're ready. Until then, your choice stays on this device. Select a saved answer later to see all the original options with your selections marked. That view is read-only and still works after you type your own answer or reopen the chat on another device.
 
 Answering a question never sends an email or changes a device. A separate approval shows the exact action and lets you accept it once or decline.
 

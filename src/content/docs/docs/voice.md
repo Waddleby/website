@@ -8,6 +8,8 @@ Use the phone button to talk to Pip. Calls require a server with [live voice ena
 
 On Mac and iPhone, the phone button starts a live call with your microphone on, using your saved voice and pace. Live calls use API credits. If you'd rather dictate an editable draft on your device, use the waveform in the message field. The timer starts when the call connects. During a call, Pip hands complex work to GPT-6.3 in the original chat, so you can keep talking or hang up while it runs. External changes still require approval. Pip greets you first unless you choose **Wait for me**. OpenAI processes your microphone audio and returns captions. When the call ends, Waddleby saves the transcript on your server, but it doesn't save raw audio.
 
+On the web, a call stays in the conversation as a card where you can mute, show captions or hang up. It keeps going while you open another chat.
+
 Open **Call ended** on Mac, iPhone or the web to see who said what. The first excerpt updates once the background model finishes the recap, and you can ask Pip about the call in that conversation to look up details. Captions can be incomplete, especially after interruptions. On the web, keep the tab open until the call is saved, and retry any failed upload before leaving.
 
 ## Choose how your assistant sounds

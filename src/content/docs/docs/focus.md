@@ -16,7 +16,7 @@ To reorder a task, name it in Main Chat, or open the menu beside a flexible task
 
 ## Plan focus time
 
-In **For You → Focus plan**, review up to 24 ready tasks during a configured workday. Change a task's minutes with **Estimate**. To complete the task, set the actual time and choose **Finish & log**. After two logged completions, the median for that topic over the last 90 days replaces the 30-minute starting estimate.
+In **For You → Focus plan** on the web, or **For You → Today’s plan → Focus plan** in the Apple apps, review up to 24 ready tasks during a configured workday. Change a task's minutes with **Estimate**. To complete the task, set the actual time and choose **Finish & log** (**Complete and log** on Apple). After two logged completions, the median for that topic over the last 90 days replaces the 30-minute starting estimate.
 
 **Suggested focus** uses your work hours, quiet hours, task dependencies and deadlines. It draws from the same time windows as Focus plan, leaves ten minutes for meeting transitions and checks that the whole task fits. As your calendar changes, the suggestion can shift. If the calendar isn't available, you may see only the task. No time is booked.
 

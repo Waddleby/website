@@ -20,7 +20,7 @@ Open **Memory** from the assistant profile to search a conversation's notes. Cho
 
 Use the Apple app's **Operating Manual** to tell Pip how to compare options, research a question or write for you. Pick Global or a project, then add a preference or a short writing example. Review suggested patterns before confirming them. An example never authorizes a send.
 
-Open the conversation inspector and choose **Memory** (switch to Main Chat for global notes, or open a topic for its own notes). Use the pencil icon to confirm, change or forget a note. When you archive a topic, Owl can spot preferences that may help elsewhere, and you can check their source and expiry here. Suggestions marked for confirmation stay out of recall until you accept them.
+Select the name at the top of the conversation and choose **Memory** (switch to Main Chat for global notes, or open a topic for its own notes). Use the pencil icon to confirm, change or forget a note. When you archive a topic, Owl can spot preferences that may help elsewhere, and you can check their source and expiry here. Suggestions marked for confirmation stay out of recall until you accept them.
 
 Send `/correct I prefer direct trains. => I prefer the cheapest fare.` to replace an exact note. Use `/forget I prefer the cheapest fare.` to remove it along with memories derived from that revision. A partial match can pause use of several notes for review. Original chat messages and backups are separate.
 
