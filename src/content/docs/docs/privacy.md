@@ -9,6 +9,7 @@ Your server stores your chat history. To answer you, OpenAI processes your messa
 | Feature | Recipient and data | What stays and how to control it |
 | --- | --- | --- |
 | Chat | OpenAI receives the prompt and relevant context. | History stays on your server. Start with `/private` to skip history, memory and tools. **The message still goes to OpenAI and remains in chat.** |
+| Questions on the side | OpenAI receives the question and the same context as a chat message. | `/btw` keeps them out of your history. The server deletes them when you close the panel, or an hour after your last question. A copy of the answer can remain in its internal queue for up to ten minutes. |
 | File analysis | OpenAI can receive previews and extracted text. | The original stays in the content volume. Remove sensitive details before attaching a file. |
 | Live calls | OpenAI processes microphone audio for speech and captions. | Waddleby saves the transcript and leaves out the raw audio. Use on-device dictation instead or disable live voice. |
 | Custom voices | OpenAI receives a voice description and stores the generated voice. | Choose a stock voice if you don’t want OpenAI to create a new one. Review [voice settings](/docs/voice/) before generating one. |

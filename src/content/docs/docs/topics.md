@@ -32,6 +32,18 @@ Open the conversation where you made the decision and ask something like “Why 
 
 When a reply cites conversation or project evidence, open **Sources checked** beneath it to see the date, the passage and whether a newer version replaced it. If a source has changed or you've withdrawn it, Waddleby marks it unavailable. A private request skips this lookup.
 
+## Ask on the side
+
+Type `/btw` and your question in the browser, or choose **Ask on the side** next to the message box.
+
+> /btw which platform did we say?
+
+A small panel opens over the conversation. Pip knows what you were talking about and can use memory and any connected read set to **Always allow**. It can’t save, schedule, send or ask for an approval there. You can ask follow-up questions, even while Pip is still working on a message in the conversation.
+
+The panel disappears when you close it, and nothing from it reaches your history or memory. Choose **Keep in chat** under an answer to add that question and answer to the conversation. If you leave the panel open, it expires after an hour without a new question.
+
+The Apple app doesn’t have the panel yet. The server refuses a message that starts with `/btw` instead of saving it. To skip history and memory for a question, use [`/private`](/docs/memory/#keep-details-local-to-a-trip), which stays in the chat.
+
 ## When a reply takes longer
 
 Watch the typing indicator for progress. If the model is busy before it starts, Pip can try once more. For a failed reply, choose **Try Again** on the latest eligible message. That keeps the message in place on both devices and leaves anything you're typing in the box.
