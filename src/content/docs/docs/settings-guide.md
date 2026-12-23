@@ -24,7 +24,7 @@ Booking comparison runs locally. With `WADDLEBY_BOOKING_MODE=shadow`, Pip compar
 
 ## Time and limits
 
-By default, Pip groups routine changes for two minutes after each connector's own timing rules. Adjust the window in **Routine → Advanced**. A short change between Home Assistant snapshots can go unseen.
+By default, Pip groups routine changes for two minutes after each connector's own timing rules. Adjust the window in **Routine → Advanced**.
 
 Connectors can mark a change as critical, sending it straight to Pip for its own check (though your pause and mute choices still apply). Pip separately decides whether it warrants an alert during quiet hours, and every external change still needs your approval.
 
