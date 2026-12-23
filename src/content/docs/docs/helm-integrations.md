@@ -28,13 +28,14 @@ When you rotate credentials, increase `secretRevision`. Updating a Secret doesnâ
 
 ## Usage settings
 
-The API and worker use the same local day and limits. Set these limits in your private values file before installing or upgrading.
+The API and worker use the same settings. Set them in your private values file before installing or upgrading.
 
 | Setting | Default | Scope |
 | --- | --- | --- |
-| `usage.dailyAIRuns` | 8 | Scheduled AI work, from 0 to 1000. Zero pauses scheduled inference. |
-| `usage.dailyUpdates` | 3 | Discretionary immediate notifications, from 0 to 1000. |
-| `usage.connectorChecks` | true | Automatic connector wakes are uncapped when enabled. Set false to pause them. |
+| `usage.scheduledAI` | true | Scheduled AI work such as follow-ups, recurring tasks and research. Set false to pause it. Plain reminders still arrive. |
+| `usage.connectorChecks` | true | Automatic checks when connected apps report changes. Set false to pause them. |
 | `usage.triageMonthlyTokens` | 50000000 | Token allowance for hosted screening, from 0 to 1000000000. Zero skips hosted scoring. |
+
+Charts up to v0.1.0-beta.5 used `usage.dailyAIRuns` and `usage.dailyUpdates`. Remove both keys before upgrading, because the chart rejects unknown values. If `dailyAIRuns` was 0, set `scheduledAI: false` to keep that work paused.
 
 These settings do not cap foreground chat, all model usage or provider charges. Keep `triage: local` and `voice: false` unless you intend to use those services. See [operating checks](/docs/readiness/).

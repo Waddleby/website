@@ -6,7 +6,7 @@ In the project topic, write your question as a public search query and leave out
 
 ## Research a decision
 
-For separate reports, try “Research rail passes and hotel locations independently.” Those checks can run together when capacity and your daily allowance permit.
+For separate reports, try “Research rail passes and hotel locations independently.” Those checks can run together when capacity permits.
 
 > Compare direct trains and flights, find a hotel near the station and put the options in one itinerary.
 

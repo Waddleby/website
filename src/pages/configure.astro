@@ -69,7 +69,7 @@ import {scene} from '../art/bern.js'
     </section>
     <section class="step" aria-labelledby="routine-title" hidden>
       <h2 id="routine-title" tabindex="-1">Set your daily routine</h2>
-      <p>Choose when Pip can message you and how much it may do in the background.</p>
+      <p>Choose when Pip can message you and what it may do in the background.</p>
       <div id="quiet-options">
         <div class="setting-line"><label for="quiet">Quiet hours <small id="quiet-label"></small></label><input type="checkbox" role="switch" id="quiet" checked></div>
         <div class="fields" id="hours">
@@ -82,18 +82,14 @@ import {scene} from '../art/bern.js'
         <summary><i data-icon="tune"></i> Advanced <small id="advanced-counts"></small><i data-icon="drop"></i></summary>
       <div class="routine-group">
         <div class="setting-line">
-          <label for="updates">Updates Pip can send per day<small>Anything over this waits for your brief. Urgent alerts and reminders don’t count.</small></label>
-          <input type="number" id="updates" required min="0" max="1000" value="3" inputmode="numeric">
-        </div>
-        <div class="setting-line">
-          <label for="daily">Scheduled AI checks per day<small>These cover follow-ups, recurring tasks and topic research. Set it to 0 to pause them.</small></label>
-          <input type="number" id="daily" required min="0" max="1000" value="8" inputmode="numeric">
+          <label for="scheduledAI">Scheduled AI checks<small>Pip follows up, runs recurring tasks and researches topics by itself. If you turn this off, plain reminders still arrive.</small></label>
+          <input type="checkbox" id="scheduledAI" role="switch" checked>
         </div>
       </div>
       <div class="routine-group">
         <div class="setting-line">
-          <label for="connectorDaily">Automatic connector checks<small>Pip checks your connected apps by itself, with no daily limit. If you turn this off, you can still ask in chat.</small></label>
-          <input type="checkbox" id="connectorDaily" role="switch" checked>
+          <label for="connectorChecks">Automatic connector checks<small>Pip checks your connected apps by itself. If you turn this off, you can still ask in chat.</small></label>
+          <input type="checkbox" id="connectorChecks" role="switch" checked>
         </div>
         <div id="wake-controls">
           <div class="fields">

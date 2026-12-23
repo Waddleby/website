@@ -1,6 +1,6 @@
 // Browser and test entry point. No form data leaves this page.
 function makeSetup(profiles, config) {
-  const {ha,push,port, zone, quiet, daily, total, reserved, fast="", deep="", servers} = config
+  const {ha,push,port, zone, quiet, total, reserved, fast="", deep="", servers} = config
   const fail = (field, message) => { throw Object.assign(new Error(message), {field}) }
   function integer(key, n, min, max, label) {
     if (!Number.isInteger(n) || n < min || n > max) fail(key, label+' must be a whole number from '+min+' to '+max+'.')
@@ -9,9 +9,8 @@ function makeSetup(profiles, config) {
   if (!/^[a-zA-Z0-9_+/-]+$/.test(zone)) fail('zone','Select a time zone.')
   try { new Intl.DateTimeFormat('en', {timeZone:zone}) }
   catch { fail('zone','Select a valid time zone.') }
-  integer('updates',config.updates??3,0,1000,'Daily proactive updates')
-  integer('daily',daily,0,1000,'Scheduled checks')
-  integer('connectorDaily',config.connectorDaily??-1,-1,0,'Connector wakes')
+  const {scheduledAI=true,connectorChecks=true}=config
+  for(const [key,on] of Object.entries({scheduledAI,connectorChecks})) if(typeof on!=='boolean') fail(key,'Turn this setting on or off.')
   const investigations=config.investigations??'sources'
   if(!['off','sources','history'].includes(investigations)) fail('investigations','Choose how Pip can check related records.')
   if (!/^([01]\d|2[0-3]):[0-5]\d-([01]\d|2[0-3]):[0-5]\d$/.test(quiet))
@@ -51,14 +50,14 @@ function makeSetup(profiles, config) {
   let profile = profiles['codex'+(ha?'-homeassistant':'')+(push?'-push':'')]
   if(typeof profile!=='string') fail('settings','Reload this page to get the matching Compose templates.')
   const values = {
-    ORIGIN:origin, TIMEZONE:zone, QUIET_HOURS:quiet, DAILY_UPDATES:config.updates??3, DAILY_AI_RUNS:daily, DAILY_CONNECTOR_RUNS:config.connectorDaily??-1, BOOKING_MODE:'shadow', INVESTIGATION_MODE:JSON.stringify(investigations),
+    ORIGIN:origin, TIMEZONE:zone, QUIET_HOURS:quiet, SCHEDULED_AI:JSON.stringify(String(scheduledAI)), CONNECTOR_CHECKS:JSON.stringify(String(connectorChecks)), BOOKING_MODE:'shadow', INVESTIGATION_MODE:JSON.stringify(investigations),
     INFERENCE_MAX_CONCURRENT:total, INTERACTIVE_RESERVED:reserved,
     FAST_MODEL:JSON.stringify(fast), DEEP_MODEL:JSON.stringify(deep),
     MCP_SERVERS:"'"+JSON.stringify(mcp).replaceAll("'","''")+"'"
   }
   Object.assign(values,agentModels.environment(config.models),{TRIAGE_WINDOW:window+'s'})
   profile=agentModels.screenTemplate(profile,profiles,config,values)
-  const scorer=config.connectorDaily!==0 && config.screening
+  const scorer=connectorChecks && config.screening
   if(push){
     for(const key of ['team','key','topic']){
       if(!(key==='topic'?/^[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+$/:/^[A-Z0-9]{10}$/).test(push[key]))

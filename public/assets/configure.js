@@ -39,7 +39,7 @@ function initConfigurator() {
     for(const [name,option] of Object.entries({ha,push})){
       get(name+'-options').hidden=!option
     }
-    get('wake-controls').hidden=!get('connectorDaily').checked
+    get('wake-controls').hidden=!get('connectorChecks').checked
     get('investigation-hint').textContent={
       sources:'Pip can look up related records in your connected apps. Critical events aren’t held back for grouping.',
       history:'Pip may also search excerpts from up to 50 recent Main Chat messages. Critical events aren’t held back for grouping.',
@@ -59,8 +59,8 @@ function initConfigurator() {
     const number = id => get(id).valueAsNumber
     const value = id => get(id).value.trim()
     return {
-      host:value('host').toLowerCase(),internalTLS:get('internalTLS').checked,port:number('port'),zone:value('zone'),daily:number('daily'),connectorDaily:get('connectorDaily').checked?-1:0,updates:number('updates'),total:number('total'),reserved:number('reserved'),
-      patterns:get('patterns').value,screening:readScreening(get('connectorDaily').checked),batchSeconds:Number(value('batch')),models:selection.raw,selection,
+      host:value('host').toLowerCase(),internalTLS:get('internalTLS').checked,port:number('port'),zone:value('zone'),scheduledAI:get('scheduledAI').checked,connectorChecks:get('connectorChecks').checked,total:number('total'),reserved:number('reserved'),
+      patterns:get('patterns').value,screening:readScreening(get('connectorChecks').checked),batchSeconds:Number(value('batch')),models:selection.raw,selection,
       quiet:!get('hours').hidden ? value('start')+'-'+value('end') : '00:00-00:00',
       ha,push,voice:get('live-voice').checked,feeds:active,
       investigations:value('investigations'),servers:mcp
@@ -88,7 +88,7 @@ function initConfigurator() {
   }
 
   function describe(config) {
-    const {port,zone,daily,quiet,total,reserved,servers,selection}=config
+    const {port,zone,quiet,total,reserved,servers,selection}=config
     const rows = get('review').querySelectorAll('button > span > span')
     let address = 'No address yet'
     try { address = connectionOptions.origin(config) } catch {}
@@ -100,8 +100,8 @@ function initConfigurator() {
     }
     rows[0].textContent=zone.replaceAll('_',' ')+' · '+address+' · Caddy '+(config.internalTLS?'private certificates':'public certificates')
     const hours=quiet==='00:00-00:00'?'Quiet hours off':'Quiet from '+quiet.replace('-',' to ')
-    const routine=[hours, daily+' scheduled AI checks and '+config.updates+' updates per day']
-    if(config.connectorDaily===0)routine.push('Automatic connector checks paused')
+    const routine=[hours, config.scheduledAI?'Pip follows up by itself':'Scheduled AI checks paused']
+    if(!config.connectorChecks)routine.push('Automatic connector checks paused')
     else if(config.batchSeconds!==120||config.investigations!=='sources')routine.push(get('investigations').selectedOptions[0].textContent+', grouped for '+get('batch').selectedOptions[0].textContent)
     rows[1].textContent=routine.join('\n')
     const capacity=total!==4||reserved!==1?' · '+total+' turns at once, '+reserved+' kept for chat':''
@@ -144,7 +144,7 @@ function initConfigurator() {
       return li
     }))
     get('slots').textContent=selection.summary==='Custom'?'Custom settings':'Each role, and how much runs at once'
-    get('advanced-counts').textContent=config.daily+' checks and '+config.updates+' updates per day'
+    get('advanced-counts').textContent=config.scheduledAI&&config.connectorChecks?'Automatic checks on':config.scheduledAI||config.connectorChecks?'Some checks paused':'Automatic checks paused'
     get('connection-count').textContent=tools.length?tools.length+' selected':'Optional'
     get('reserved').max=String(Math.max(0,total-1))
     get('capacity-note').textContent=total>reserved?('Pip can work on '+(total-reserved===1?'one thing':total-reserved+' things')+' in the background at once. Each conversation takes one turn at a time.'):'Keep fewer turns for chat, so at least one is left for background work.'

@@ -30,6 +30,6 @@ Connectors can mark a change as critical, sending it straight to Pip for its own
 
 Newer readings can replace queued changes from the same device. Open Activity to inspect grouping, screening and delivery. A connector can be online even when a provider read failed, so check the last successful read and any recorded gaps.
 
-Daily proactive updates limit how often Pip interrupts you. The default is three, and extra updates go into your next brief. Reminders, approval requests and qualifying urgent alerts follow their own rules. An event still needs a background check before Pip can judge its urgency.
+Pip has no daily quota for updates. Before it interrupts you, it sees what it already sent today and asks more of each further update. Everything else goes into your next brief. A connected app that keeps failing interrupts you at most once in 24 hours. Reminders, approval requests and qualifying urgent alerts follow their own rules. An event still needs a background check before Pip can judge its urgency.
 
-Scheduled checks default to eight per day and reset at local midnight on the server. Connector wakes have no daily limit and can be paused separately. Quiet hours hold routine updates for the brief while checks continue, and plain reminders cost no AI runs. See how [quiet hours can delay delivery](/docs/notifications/#when-updates-arrive).
+You can pause scheduled AI checks and connector checks separately. Quiet hours hold routine updates for the brief while checks continue, and plain reminders cost no AI runs. See how [quiet hours can delay delivery](/docs/notifications/#when-updates-arrive).

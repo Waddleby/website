@@ -8,11 +8,10 @@ This reference covers the [source installation](/docs/source/) with a separate g
 
 | Setting | Compose expression |
 | --- | --- |
-| `WADDLEBY_DAILY_AI_RUNS` | `${WADDLEBY_DAILY_AI_RUNS:-8}` |
-| `WADDLEBY_DAILY_CONNECTOR_RUNS` | `${WADDLEBY_DAILY_CONNECTOR_RUNS:--1}` |
-| `WADDLEBY_DAILY_UPDATES` | `${WADDLEBY_DAILY_UPDATES:-3}` |
+| `WADDLEBY_CONNECTOR_CHECKS` | `${WADDLEBY_CONNECTOR_CHECKS:-true}` |
 | `WADDLEBY_NATS_URL` | `nats://nats:4222` |
 | `WADDLEBY_QUIET_HOURS` | `${WADDLEBY_QUIET_HOURS:-22:00-07:00}` |
+| `WADDLEBY_SCHEDULED_AI` | `${WADDLEBY_SCHEDULED_AI:-true}` |
 | `WADDLEBY_TIMEZONE` | `${WADDLEBY_TIMEZONE:-Europe/Zurich}` |
 | `WADDLEBY_WEB` | `true` |
 | `WADDLEBY_WEB_ORIGIN` | `https://${WADDLEBY_HOST:?Set the HTTPS hostname}` |
@@ -66,9 +65,7 @@ This reference covers the [source installation](/docs/source/) with a separate g
 | Setting | Compose expression |
 | --- | --- |
 | `WADDLEBY_BOOKING_MODE` | `${WADDLEBY_BOOKING_MODE:-shadow}` |
-| `WADDLEBY_DAILY_AI_RUNS` | `${WADDLEBY_DAILY_AI_RUNS:-8}` |
-| `WADDLEBY_DAILY_CONNECTOR_RUNS` | `${WADDLEBY_DAILY_CONNECTOR_RUNS:--1}` |
-| `WADDLEBY_DAILY_UPDATES` | `${WADDLEBY_DAILY_UPDATES:-3}` |
+| `WADDLEBY_CONNECTOR_CHECKS` | `${WADDLEBY_CONNECTOR_CHECKS:-true}` |
 | `WADDLEBY_DEEP_MODEL` | `${WADDLEBY_DEEP_MODEL:-}` |
 | `WADDLEBY_FAST_MODEL` | `${WADDLEBY_FAST_MODEL:-}` |
 | `WADDLEBY_INFERENCE_MAX_CONCURRENT` | `${WADDLEBY_INFERENCE_MAX_CONCURRENT:-4}` |
@@ -76,6 +73,7 @@ This reference covers the [source installation](/docs/source/) with a separate g
 | `WADDLEBY_INVESTIGATION_MODE` | `${WADDLEBY_INVESTIGATION_MODE:-sources}` |
 | `WADDLEBY_NATS_URL` | `nats://nats:4222` |
 | `WADDLEBY_QUIET_HOURS` | `${WADDLEBY_QUIET_HOURS:-22:00-07:00}` |
+| `WADDLEBY_SCHEDULED_AI` | `${WADDLEBY_SCHEDULED_AI:-true}` |
 | `WADDLEBY_TIMEZONE` | `${WADDLEBY_TIMEZONE:-Europe/Zurich}` |
 | `WADDLEBY_TRIAGE_MODE` | `${WADDLEBY_TRIAGE_MODE:-local}` |
 | `WADDLEBY_TRIAGE_MONTHLY_TOKENS` | `${WADDLEBY_TRIAGE_MONTHLY_TOKENS:-50000000}` |
