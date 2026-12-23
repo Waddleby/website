@@ -65,6 +65,7 @@ This reference covers the [source installation](/docs/source/) with a separate g
 | Setting | Compose expression |
 | --- | --- |
 | `WADDLEBY_BOOKING_MODE` | `${WADDLEBY_BOOKING_MODE:-shadow}` |
+| `WADDLEBY_CALL_PICTURES_GB` | `${WADDLEBY_CALL_PICTURES_GB:-4}` |
 | `WADDLEBY_CONNECTOR_CHECKS` | `${WADDLEBY_CONNECTOR_CHECKS:-true}` |
 | `WADDLEBY_DEEP_MODEL` | `${WADDLEBY_DEEP_MODEL:-}` |
 | `WADDLEBY_FAST_MODEL` | `${WADDLEBY_FAST_MODEL:-}` |
