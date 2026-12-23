@@ -6,7 +6,9 @@ When setup finishes, Main Chat opens with an introduction. Your setup answers he
 
 ## Find your conversations
 
-In the browser, Chat opens by default. Open the menu next to your assistant to create a topic or filter the list. Press ⌘F or Ctrl+F to search. Use For You for decisions and your plan, Tasks for open work, and Artifacts for documents and shared files.
+In the browser, your main chat opens first. Pip starts topics from the conversation and links to them in its reply. Open **Chats** at the top left to see them. The **⋯** menu there searches and filters the list and can keep it open. You can also press ⌘F or Ctrl+F to search.
+
+The buttons at the top right open **For You** for decisions and your plan, **Tasks** for open work, and **Artifacts** for documents and shared files. They appear beside the chat, or over the messages on a phone.
 
 When you send a message, **Sent** means the server accepted it and **Read** means processing has started. The bird shows what Pip is doing. Three dots appear while Pip writes, and the full reply arrives all at once.
 

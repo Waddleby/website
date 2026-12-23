@@ -6,7 +6,7 @@ The web client ships with every server. The Mac, iPhone and iPad apps are in pri
 
 ## Connect to your host
 
-To pair an Apple app, click the phone icon with a plus beside Settings in the sidebar, or open Settings → Devices → Pair device.
+To pair an Apple app, open **Settings → Devices** in the browser.
 
 Select **Pair device → Create setup code**. For mobile pairing, enter an HTTPS address your device can reach, then tap **Scan QR Code** in Waddleby. You can also copy and paste the code on Mac, iPhone or iPad. Verify the address and choose **Connect**. Each code works once and expires in five minutes, so make a separate code for each device.
 

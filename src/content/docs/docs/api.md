@@ -2,7 +2,7 @@
 title: "Owner API v1"
 ---
 
-This table follows the [generator source revision](/configure/). For a packaged server, select its release tag on GitHub. Use the [client contract](https://github.com/Waddleby/backend/tree/71669701e7e04b2486e068b9fcb8c5a4877a8831/contracts/client/v1/) for authentication, WebSocket requests, error handling and test vectors. The [OpenAPI specification](https://github.com/Waddleby/backend/blob/71669701e7e04b2486e068b9fcb8c5a4877a8831/contracts/client/v1/openapi.json) defines the HTTP operations.
+This table follows the [generator source revision](/configure/). For a packaged server, select its release tag on GitHub. Use the [client contract](https://github.com/Waddleby/backend/tree/1de262e72260624991aea5891718ff8eb6fd4f8d/contracts/client/v1/) for authentication, WebSocket requests, error handling and test vectors. The [OpenAPI specification](https://github.com/Waddleby/backend/blob/1de262e72260624991aea5891718ff8eb6fd4f8d/contracts/client/v1/openapi.json) defines the HTTP operations.
 
 | Method | Path | Operation |
 | --- | --- | --- |
@@ -43,6 +43,10 @@ This table follows the [generator source revision](/configure/). For a packaged 
 | `GET` | `/v1/chat` | chatHistory |
 | `POST` | `/v1/chat` | chatSend |
 | `POST` | `/v1/chat/work` | workChange |
+| `GET` | `/v1/chat/side/{panel}` | sidePanel |
+| `POST` | `/v1/chat/side/{panel}` | askSide |
+| `DELETE` | `/v1/chat/side/{panel}` | closeSide |
+| `POST` | `/v1/chat/side/{panel}/keep` | keepSide |
 | `POST` | `/v1/chat/memory` | memoryChange |
 | `GET` | `/v1/chat/today` | planToday |
 | `GET` | `/v1/chat/decisions` | decisionsList |
