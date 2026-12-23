@@ -12,7 +12,9 @@ In Main Chat, say “I work Monday to Friday from 09:00 to 17:00” and “Save 
 
 The brief follows the end of your workday in the server's time zone and appears only when there are updates to share. Quiet hours and existing delivery limits still apply. If you want a separate recurring agenda, ask for a named brief below.
 
-Choose **Project Context → Area → New Area…** to add an area, then set hours and delivery rules in Notifications. Try “I lead Sample Studio at work” or “Save a preference for my Garden club area only. Use metric units in planting plans.” An area note can inform confirmed projects in that area, while notes kept in a single topic stay there. Unclassified items follow normal delivery rules and stay out of area-specific agendas.
+A notification rule sets when updates about one part of your life reach you. New installations start with rules for Work and Personal. In the browser, open **Settings → Your Day** and choose **Add rule** for another area, such as volunteering. To delete one, choose **Edit → Remove rule**. Its updates then follow your usual preferences. The area itself goes too, unless a project, note, brief, correction or account still uses it.
+
+On Apple devices, choose **Project Context → Area → New Area…** to add an area, then set its rule in Notifications. Try “I lead Sample Studio at work” or “Save a preference for my Garden club area only. Use metric units in planting plans.” An area note can inform confirmed projects in that area, while notes kept in a single topic stay there. Unclassified items follow normal delivery rules and stay out of area-specific agendas.
 
 ## Choose your briefs
 

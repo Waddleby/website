@@ -24,7 +24,11 @@ See [Voice mode](/docs/voice/) for previews, voice choices and provider charges.
 
 ## Protect your account
 
-Open Security to change your password or add a passkey on a trusted HTTPS hostname. Changing your password signs out other browsers and cancels unused pairing codes. Remove paired devices separately under Devices. Lock the workspace whenever you leave a shared computer.
+Open **Settings → Security** to change your password. Changing it signs out other browsers and cancels unused pairing codes. Remove paired devices separately under Devices.
+
+To sign in with your device, open Waddleby at its HTTPS address and choose **Add passkey**. The page lists each passkey with where it’s stored and when you added it. **Remove** stops one from signing in here. It stays in your password manager until you delete it there, and your password keeps working.
+
+Lock the workspace whenever you leave a shared computer.
 
 ## Connect an account
 
