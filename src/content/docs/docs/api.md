@@ -2,7 +2,7 @@
 title: "Owner API v1"
 ---
 
-This table follows the [generator source revision](/configure/). For a packaged server, select its release tag on GitHub. Use the [client contract](https://github.com/Waddleby/backend/tree/f1176b30bc279a5ca017351459be13d315d3b3d4/contracts/client/v1/) for authentication, WebSocket requests, error handling and test vectors. The [OpenAPI specification](https://github.com/Waddleby/backend/blob/f1176b30bc279a5ca017351459be13d315d3b3d4/contracts/client/v1/openapi.json) defines the HTTP operations.
+This table follows the [generator source revision](/configure/). For a packaged server, select its release tag on GitHub. Use the [client contract](https://github.com/Waddleby/backend/tree/486577ceef7f1787b403bfe19c357cf0d340cb73/contracts/client/v1/) for authentication, WebSocket requests, error handling and test vectors. The [OpenAPI specification](https://github.com/Waddleby/backend/blob/486577ceef7f1787b403bfe19c357cf0d340cb73/contracts/client/v1/openapi.json) defines the HTTP operations.
 
 | Method | Path | Operation |
 | --- | --- | --- |
