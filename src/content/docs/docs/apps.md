@@ -16,7 +16,9 @@ To switch servers, choose **Settings → Server → Disconnect**. Your conversat
 
 ## Use the Mac sidebar
 
-On Mac, open **Artifacts** in the sidebar to find saved documents and shared files across topics. Open **Apps** to see linked accounts and their permissions, and choose **Manage apps** if you want to make changes in web settings.
+The sidebar lists your chats, with Main Chat and pinned topics on top. The tray above them opens **For You**, **Tasks**, **Activity** and **Artifacts** beside the conversation, and they stay open while you move between chats. Documents, shortlists and research open there too. On iPhone and iPad, the same tray is above the chat list.
+
+Open **Artifacts** to find saved documents and shared files across topics. Open **Linked Apps** at the end of Artifacts to see linked accounts and their permissions, and choose **Manage apps** if you want to make changes in web settings.
 
 ## On this device
 
@@ -28,6 +30,6 @@ To receive alerts outside the app, [set up Apple Push](/docs/push/). To route ro
 
 ## Reply and share photos
 
-Right-click a message on Mac or touch and hold it on iPhone to choose **Reply**. Select the quote to jump back to the original message. Use **Answer in Composer** for a specific question and **Correct Answer** to follow up on an earlier decision. Your original answer stays in history.
+Right-click a message on Mac or touch and hold it on iPhone to choose **Reply**. Select the quote to jump back to the original message. Use **Answer in Message Field** for a specific question and **Correct Answer** to follow up on an earlier decision. Your original answer stays in history.
 
 Photos appear in the message box as soon as an image preview is ready. You can send before local text recognition finishes, though in that case Pip sees the image without extracted text. Open the sent thumbnail for Quick Look or use the menu to save the original. Reply counts jump to quoted or delayed answers in the loaded conversation.

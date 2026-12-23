@@ -10,7 +10,7 @@ Give Pip a goal in a [project topic](/docs/projects/) when you want help breakin
 
 Pip can propose an ordered plan with prerequisites. Independent steps can run together, and Pip can prepare any ready task when it matters most. You can review or adjust the plan in Tasks.
 
-Open the topic inspector and select **Tasks → Set a goal**. In Balanced or Proactive mode, Pip can outline an empty project with up to five tasks, then prepare a draft for a ready step. Review the draft and mark the task complete once you've checked the result. Monitoring prices still requires an approved public scope. Choosing **Stop managing** leaves your tasks in place, and existing schedules and monitors keep their own controls.
+Select the topic's name to open its details, then choose **Tasks → Set a goal**. In Balanced or Proactive mode, Pip can outline an empty project with up to five tasks, then prepare a draft for a ready step. Review the draft and mark the task complete once you've checked the result. Monitoring prices still requires an approved public scope. Choosing **Stop managing** leaves your tasks in place, and existing schedules and monitors keep their own controls.
 
 ## Pause or change a goal
 

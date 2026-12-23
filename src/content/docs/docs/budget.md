@@ -8,13 +8,13 @@ Set a [budget and travel requirements](/docs/projects/#set-project-requirements)
 
 > Compare three hotels near Tokyo Station from 12 to 14 April 2027. Show prices in CHF per night and what I’d give up by choosing the cheapest one.
 
-Once the search finds comparable options, open the shortlist in the reply or Topic Overview. Check the sources and expand a price change to see earlier checks, then choose **Select** to update the project. A priced option can add an estimate to the budget. You can also dismiss an option and restore it later. No choice books, buys or sends anything.
+Once the search finds comparable options, open the shortlist in the reply. It opens beside the conversation. Check the sources and expand a price change to see earlier checks, then choose **Select** to update the project. A priced option can add an estimate to the budget. You can also dismiss an option and restore it later. No choice books, buys or sends anything.
 
-Check **For You → Opportunities** for savings and date changes, and verify the original quote before acting. Flight savings cover the fare alone, and a changed requirement can make an earlier comparison outdated. Dismiss a recommendation to hide that same offer.
+In the Apple apps, check **Activity → Updates** or the topic's details for savings and date changes, and verify the original quote before acting. Flight savings cover the fare alone, and a changed requirement can make an earlier comparison outdated. Dismiss a recommendation to hide that same offer.
 
 ## Track a project budget
 
-Open **Topic Overview → Planning → Budget**, set the group size and add an expense. Choose **Shared by group** for something like a room or rental car, or **Each person** for an individual ticket. Use **Edit Limit** to set a ceiling for the whole group or per person.
+Ask Pip to record your first estimated cost in the topic. Then open the topic's details in an Apple app, choose **••• → View Budget**, set the group size and add an expense. Choose **Shared by group** for something like a room or rental car, or **Each person** for an individual ticket. Use **Edit Limit** to set a ceiling for the whole group or per person.
 
 As costs firm up, move each line from estimated to selected, committed or actual. The forecast counts it only once. Changing the group size scales per-person estimates, while bills and committed amounts keep the original headcount. Different currencies stay separate.
 

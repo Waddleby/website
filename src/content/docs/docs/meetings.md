@@ -14,7 +14,7 @@ For Drive notes, allow **Search files** and **Read file content** for scheduled 
 
 For recurring Calendar meetings with automatic recaps, Pip checks earlier decisions from the same series and flags possible reversals with a quote. The next agenda can include open questions, outstanding commitments and changes to linked work. Any suggested updates to minutes, project plans or follow-up messages stay drafts until you approve them. Standalone transcript uploads remain separate.
 
-Once Pip delivers a recap, the next occurrence of that Calendar series can show the last decisions, agenda questions, open promises and recent progress. Check **For You → Suggested next steps** in the day leading up to the meeting, or look in your meeting brief. Pip uses up to six recaps from the past 90 days. A matching title alone never joins meetings, and changing the connected account or access can start a fresh history.
+Once Pip delivers a recap, the next occurrence of that Calendar series can show the last decisions, agenda questions, open promises and recent progress. Check [**Suggested next steps**](/docs/for-you/#check-a-suggestion) in the day leading up to the meeting, or look in your meeting brief. Pip uses up to six recaps from the past 90 days. A matching title alone never joins meetings, and changing the connected account or access can start a fresh history.
 
 For unscheduled Huddles or an imported transcript, share your reviewed notes in the relevant topic and ask Pip to prepare the next agenda there. Those notes stay with that conversation, and follow-up messages remain drafts until you approve them.
 

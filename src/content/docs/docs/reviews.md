@@ -12,7 +12,7 @@ In **Tasks**, open a group of private reviews to correct a part, prioritize a qu
 
 Ask about an earlier choice inside its topic to compare messages, research and document versions. Main Chat can check a named project's recent decision and document titles. To bring a call back into the conversation, open the call recap and choose **Continue in a Draft**, then review the text before sending it.
 
-Open **Project Review** in the overview, or follow a review in **For You**, to check deadlines, blockers, overruns, outdated facts and better alternatives. Use **Check Now** for a local review, and dismiss findings until they change.
+In the Apple apps, open a project under **Activity → Updates** to check deadlines, blockers, overruns, outdated facts and better alternatives. Use **Check Now** for a local review, and dismiss findings until they change.
 
 Balanced checks every six hours and Proactive checks hourly. When project facts change, a scheduled review can decide whether anything needs your attention. Ordinary updates during quiet hours wait until morning. Quiet mode and Pause All suspend automatic reviews.
 

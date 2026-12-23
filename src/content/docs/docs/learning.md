@@ -21,7 +21,7 @@ For a longer saved memory, a background review may suggest shorter wording. Open
 A personal skill is a procedure Pip follows in one conversation. When you repeat a workflow there, Pip can suggest saving it. You could try this by summarizing two sets of workshop notes in the same format.
 
 - **In your browser**, open **Settings → Skills**. Suggestions waiting for you are at the top.
-- **In the Apple apps**, open **For You → Personal skills**.
+- **In the Apple apps**, open **For You** to review a suggestion. Your saved skills are in **Memory**.
 
 Edit the suggested steps before you enable them. You can change, pause or delete a skill in the same place at any time. A skill can’t authorize an action.
 
