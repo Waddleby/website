@@ -4,6 +4,8 @@ title: "Event-driven Google Meet recaps"
 
 With only [Google OAuth](/docs/google/), Calendar checks for a recap about 20 minutes after an observed meeting ends. To bring that check forward, you can have Google notify Waddleby through Pub/Sub when the transcript is ready. You don’t need a browser extension, public endpoint or inbound port.
 
+[Gmail events](/docs/google-events/#gmail) use the same topic, subscription and key, with one more permission.
+
 These instructions apply to manual Compose installations. The generator doesn’t include the Pub/Sub overlay. Before you start, check [which service handles connectors](/docs/readiness/#identify-your-installation).
 
 ## Prepare Google Cloud

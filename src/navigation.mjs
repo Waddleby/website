@@ -19,7 +19,7 @@ export const sections = [
   ]},
   {label: 'Integrations', items: [
     {label: 'Accounts', items: ['docs/connectors', 'docs/events']},
-    {label: 'Google Workspace', items: ['docs/google', 'docs/google-accounts', 'docs/google-tools', 'docs/meet-events']},
+    {label: 'Google Workspace', items: ['docs/google', 'docs/google-accounts', 'docs/google-tools', 'docs/google-events', 'docs/meet-events']},
     {label: 'Other services', items: ['docs/slack', 'docs/discord', 'docs/github', 'docs/linear', 'docs/notion', 'docs/home', 'docs/places', 'docs/mcp']},
   ]},
   {label: 'Self-hosting', items: [
