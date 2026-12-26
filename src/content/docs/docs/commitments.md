@@ -33,3 +33,11 @@ If an email or comment expects an answer, expand **After delivery** on the appro
 A reply saying “we’ll check” leaves the outcome open because Pip looks for evidence of the actual change. For a booking with a matching reference, the calendar and confirmation need to agree. Open the commitment in **For You** or **Tasks** to stop tracking or change the check-in time.
 
 If a draft is available, edit it and choose **Prepare for Review**, then check the new message in chat before approving it. Each send needs its own approval. When a reply arrives or Waddleby can't verify the conversation, check the source before making another request.
+
+## Emails nobody answered
+
+From v0.1.0-beta.9, **For You** can remind you of an email you sent that got no answer for three working days. Choose the suggestion and Pip drafts a follow-up for you to approve.
+
+To turn it on, open Gmail in **Settings → Connectors**. Set **Search threads** and **Get message** to **Always allow**, and turn on scheduled reads and automatic checks. Turn **Get message** back to **Always ask** to stop it.
+
+Your server looks through emails you sent in the last two weeks and checks whether you asked something. Only the recipient, subject and date are kept. Pip can’t see an answer by phone or in another app, so dismiss the suggestion if you already have one. For an account marked as work, suggestions wait while you’re off or on vacation.

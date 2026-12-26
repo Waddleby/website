@@ -22,6 +22,22 @@ For optional inbox import, select a connected Gmail account in the SBB profile. 
 
 Waddleby does not sign in to SwissPass, purchase tickets or provide a ticket for inspection. Keep your original ticket in SBB Mobile.
 
+## Know when to leave
+
+From v0.1.0-beta.9, Pip can tell you when to leave for an appointment in your calendar.
+
+1. In your SBB profile, enter a **Start address** such as your home, with street, number and town. Leave the OJP key empty.
+2. Turn on **Tell me when to leave for appointments** and save.
+3. Open the profile’s permissions. Set **Find journeys** to **Always allow**, turn on scheduled reads and automatic checks, then save.
+4. Make sure automatic checks are on for your Google Calendar too.
+
+About ten minutes before you have to go, Pip writes something like “Leave at 13:44 for Dentist at 14:15. 101 from Bern, Schanzenstrasse at 13:53. You arrive at 13:59.” It looks at the timetable again right before that. Your arrival buffer is included.
+
+- The appointment needs a time and a full address. Pip skips video calls and room names, and stays silent if the timetable finds a different place.
+- If another appointment with an address ends shortly before, the journey starts there. Otherwise it starts at your start address, wherever you are.
+- During quiet hours the message appears in Chat, but you don’t get a push.
+- This covers public transport in Switzerland. The addresses go to [transport.opendata.ch](https://transport.opendata.ch/). Your model never sees them.
+
 ## Weather
 
 Save coordinates or search for a Swiss place. [Open-Meteo](https://open-meteo.com/) receives the coordinates and returns hourly temperatures, precipitation probabilities and gusts. Use the free service for noncommercial use or supply a customer key. Optional [MeteoAlarm](https://meteoalarm.org/) warnings match published Swiss polygons on your server. Check official warnings directly for safety decisions.
