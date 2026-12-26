@@ -4,13 +4,34 @@ title: Automatic checks and webhooks
 
 [Link an account](/docs/connectors/), then choose what Pip can read on a schedule and whether a service should send updates as they happen.
 
+## How each service reports changes
+
+Some services tell Pip about a change right away. For the others, Pip looks regularly. Items marked with a version need that release or newer.
+
+| Service | Right away? | How it works | Setup |
+| --- | --- | --- | --- |
+| Slack | Yes | Live connection | [Live messages](/docs/slack/) |
+| Discord | Yes | Live connection | [Connect Discord](/docs/discord/) |
+| Home Assistant | Yes | Live connection | [Pick devices](/docs/home/) |
+| Gmail | Yes, v0.1.0-beta.9 | Google Pub/Sub | [Google events](/docs/google-events/#gmail) |
+| Google Calendar and Drive | Yes, v0.1.0-beta.9 | Google calls your server | [Google events](/docs/google-events/#calendar-and-drive) |
+| Google Meet | Yes, for transcripts | Google Pub/Sub | [Event-driven recaps](/docs/meet-events/) |
+| GitHub | Within a minute, v0.1.0-beta.9 | A small check every minute | [Turn on automatic checks](/docs/github/#check-for-changes) |
+| Linear | Yes, with a webhook | Linear calls your server | [Turn on the webhook](/docs/linear/#get-changes-right-away) |
+| Notion | Yes, with a webhook | Notion calls your server | [Create a subscription](/docs/notion/#receive-changes) |
+| Google Tasks | No | Regular checks | [Connect Google](/docs/google/) |
+| Places & Travel | No | Regular checks | [Places & Travel](/docs/places/) |
+| Google Contacts, custom MCP servers | No | Read when needed | None |
+
+Getting an event doesn’t mean getting an alert. Your [notification rules](/docs/notifications/) and quiet hours still apply.
+
 ## Choose an event source
 
 [Discord](/docs/discord/) and [Slack](/docs/slack/) receive live events over outbound connections. The polling intervals below don’t apply to them.
 
 A scheduled task can read from an account only if you’ve allowed that read and turned on scheduled access for the account. A separate checkbox turns on periodic checks. Scheduled tasks can also query generic MCP servers.
 
-Calendar uses the Google Calendar API to check the next 48 hours on your primary calendar. Drive samples the 20 most recently modified files. GitHub checks your notifications and needs a [classic token](/docs/github/#1-create-a-token) for that. Linear checks issues assigned to you. [Home Assistant](/docs/home/) sends changes of your shared devices as they happen. Notion has no automatic check, so set up a [webhook](/docs/notion/#receive-changes) to hear about changes.
+Calendar uses the Google Calendar API to check the next 48 hours on your primary calendar. Drive samples the 20 most recently modified files. GitHub looks at your notifications and needs a [classic token](/docs/github/#1-create-a-token) for that. Linear checks issues assigned to you. [Home Assistant](/docs/home/) sends changes of your shared devices as they happen. Notion has no automatic check, so set up a [webhook](/docs/notion/#receive-changes) to hear about changes.
 
 For Gmail, set **Search threads** to **Always allow** and enable scheduled reads. Automatic checks use the Gmail API with the same sign-in. Automatic checks start with new mail in your inbox and look only at the sender and subject, skipping message bodies and attachments. Each reply counts separately. A message archived before the check may be missed. During setup, accounts with automatic checks enabled may also contribute up to ten recent inbox headers from the last 48 hours.
 
@@ -24,14 +45,35 @@ If you’re waiting for a reply, choose **Check every minute for one hour**. You
 
 Waddleby resumes where it left off after a restart and checks additional pages when available. It can still miss transient changes, archived mail or cancellations.
 
+## Let services reach your server
+
+Linear, Notion, Google Calendar and Google Drive send events to an address on your server that starts with `/v1/hooks/`. If Waddleby is already reachable from the internet over HTTPS, skip this step. Every other service works without it.
+
+If you keep Waddleby private, publish only that path. In Caddy, for example, add a second host.
+
+```caddyfile
+hooks.example.com {
+    @events {
+        method POST
+        path /v1/hooks/*
+    }
+    handle @events {
+        reverse_proxy chat:8080
+    }
+    respond 404
+}
+```
+
+Use a certificate from a public authority. Each address contains a random key, and Waddleby checks a signature or token on every call. Calendar, Drive and an automatically created Linear webhook always use the host of your sign-in callback. If your public host is a different one, add the Linear webhook by hand and rely on regular checks for Calendar and Drive.
+
 ## Optional webhooks
 
-In **Settings → Connectors**, open the linked account. Allow scheduled reads and set the tool listed in the service guide to **Always allow**. For GitHub and Linear, enable automatic checks too.
+Linear and Notion need a webhook to report changes right away. For GitHub it’s an extra that you rarely need.
 
-Expand **Webhook**, turn it on and save. Copy the callback path and ask your server administrator to publish only that path over HTTPS. Your local web client can stay private.
+In **Settings → Connectors**, open the linked account. Allow scheduled reads and set the tool listed in the service guide to **Always allow**. For GitHub and Linear, turn on automatic checks too.
 
-Follow the delivery instructions for [GitHub](/docs/github/#speed-up-checks-with-a-webhook), [Linear](/docs/linear/#speed-up-checks-with-a-webhook) or [Notion](/docs/notion/#receive-changes).
+Expand **Webhook**, turn it on and save. Copy the callback path and put your public host in front of it, for example `https://pip.example.com/v1/hooks/…`. Then follow the steps for [Linear](/docs/linear/#get-changes-right-away), [Notion](/docs/notion/#receive-changes) or [GitHub](/docs/github/#add-a-repository-webhook).
 
-After you enter the secret, save permissions. Look for **Enabled**, then test delivery from the provider. GitHub and Linear continue normal checks if a webhook is missed.
+When you’re done, look for **Enabled**, then make a change in the service to test it. GitHub and Linear keep their regular checks if a webhook is missed.
 
-To revoke the path, turn the webhook off and save. Remove the subscription at the provider too.
+To stop, turn the webhook off and save. Remove a webhook you added by hand at the service too.

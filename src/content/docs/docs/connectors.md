@@ -10,7 +10,7 @@ A connector links an account to your server. You choose which tools Pip can use 
 | --- | --- |
 | [Google Workspace](/docs/google/) | Gmail, Calendar, Contacts, Tasks, Drive, Docs, Sheets, Slides and Meet via OAuth |
 | [Slack](/docs/slack/) | Workspace app and optional live messages |
-| [GitHub](/docs/github/), [Linear](/docs/linear/), [Notion](/docs/notion/) | Account access and optional webhooks |
+| [GitHub](/docs/github/), [Linear](/docs/linear/), [Notion](/docs/notion/) | Account access, change notices and optional webhooks |
 | [Places & Travel](/docs/places/) | SBB journeys and tickets, weather, maps and public holidays |
 | [Home Assistant](/docs/home/) | Live changes, history and approved actions for the devices you pick |
 | [Discord](/docs/discord/) | Unofficial personal account access with risk of account termination |
@@ -46,4 +46,4 @@ When learning is on, Pip can use consistent project links and corrections to ass
 
 Under **Settings → Skills**, you’ll find procedures Pip can follow. Open a [personal skill](/docs/learning/#personal-skills) to see its instructions and the conversation it belongs to. You can edit, enable, pause or delete it here. If you often repeat a task, ask Pip to suggest a skill for it. Built-in skills and guides installed by the server operator are read-only here. A skill can’t grant tool access.
 
-To receive updates, [choose automatic checks or webhooks](/docs/events/).
+To receive updates, see [how each service reports changes](/docs/events/#how-each-service-reports-changes).

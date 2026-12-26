@@ -34,12 +34,12 @@ Waddleby can send anything Pip reads to your configured model. You can’t set t
 
 ## Receive changes
 
-Pip can’t check Notion for changes automatically, so you need a webhook to hear about them. Without one, Pip can still read Notion when you ask or on a schedule.
+Pip can’t check Notion for changes automatically, so you need a webhook to hear about them. Notion only lets you create one in its own settings, so Waddleby can’t do it for you. Without one, Pip can still read Notion when you ask or on a schedule.
 
 The webhook needs its own [Notion connection](https://app.notion.com/developers/connections), separate from the sign-in above. You only get notices for pages you share with that connection.
 
 1. In Waddleby, open the account’s permissions. Set **Notion fetch** to **Always allow** and turn on **Let scheduled tasks use allowed reads**.
-2. Expand **Webhook**, turn it on and save. Copy the callback path and [publish only that path](/docs/events/#optional-webhooks) over HTTPS.
+2. Expand **Webhook**, turn it on and save. Copy the callback path, put your public host in front of it and make sure [Notion can reach it](/docs/events/#let-services-reach-your-server).
 3. In Notion, create or open a connection for the same workspace. On the **Webhooks** tab choose **Create a subscription**, enter the public URL and select page, data source or comment events. Comment events also need the connection’s permission to read comments.
 4. Back in Waddleby, choose **Get verification token**. In Notion choose **Verify** and paste it.
 5. Save permissions in Waddleby within ten minutes of Notion sending the token. If it expired, choose **Resend token** in Notion.
