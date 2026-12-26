@@ -40,11 +40,27 @@ About ten minutes before you have to go, Pip writes something like “Leave at 1
 
 ## Weather
 
-Save coordinates or search for a Swiss place. [Open-Meteo](https://open-meteo.com/) receives the coordinates and returns hourly temperatures, precipitation probabilities and gusts. Use the free service for noncommercial use or supply a customer key. Optional [MeteoAlarm](https://meteoalarm.org/) warnings match published Swiss polygons on your server. Check official warnings directly for safety decisions.
+From v0.1.0-beta.9, ask “What’s the weather in Lucerne tomorrow?” and the reply comes with a card: the current weather, the next hours, the week and any warnings. You can ask about any place. Your saved place is used when you don’t name one.
+
+The data comes from Open-Meteo, or from [Apple Weather](https://weatherkit.apple.com/legal-attribution.html) if your server has an [Apple key](#use-apple-weather-and-apple-maps).
+
+To save a place, enter coordinates or search for one. [Open-Meteo](https://open-meteo.com/) receives the coordinates and returns hourly temperatures, precipitation probabilities and gusts. Use the free service for noncommercial use or supply a customer key. Optional [MeteoAlarm](https://meteoalarm.org/) warnings match published Swiss polygons on your server. Check official warnings directly for safety decisions.
 
 ## Maps
 
+From v0.1.0-beta.9, ask “How do I walk from the station to the Lion Monument?” and the reply shows the way on a map, with time and distance. **Open in Apple Maps** continues there with the same start, destination and travel mode. In the Apple apps you can move the map in the chat. In the browser you can do that if your server has an Apple key. Otherwise the card draws the shape of the way.
+
 Use [Swiss federal map search](https://map.geo.admin.ch/) to choose a location. Only submitting a search sends the query. You can also enter latitude and longitude directly. For travel times, add an [openrouteservice key](https://openrouteservice.org/) and destination. Walking, cycling and driving estimates use OpenStreetMap data without live traffic. Both endpoints go to the routing provider.
+
+## Use Apple Weather and Apple Maps
+
+With a key from a paid Apple developer account, the Weather and Maps connectors use Apple. This adds places and routes outside Switzerland and an estimated time for public transport. Apple shares no trains, stops or delays with other apps, so journeys still need the SBB connector.
+
+1. In [Identifiers](https://developer.apple.com/account/resources/identifiers/list), register a **Maps ID** such as `maps.com.example.pip` and a **Services ID** such as `com.example.pip.weather`.
+2. In [Keys](https://developer.apple.com/account/resources/authkeys/list), create a key with **Maps** and **WeatherKit**. For Maps, choose **Configure** and select your Maps ID. Download the `.p8` file. You can also add both to a key you already use for push.
+3. With Docker Compose, save the file as `private/apple_maps_key` and set `WADDLEBY_APPLE_TEAM`, `WADDLEBY_APPLE_KEY_ID` and `WADDLEBY_APPLE_WEATHER_SERVICE` (the Services ID). Then add `apple` to your [enabled apps](/docs/connectors/). With Helm, set `connectors.apple` and add the file to the Secret as `apple_maps_key`.
+
+The key stays on your server. Apple receives the places you ask about. If Apple Weather answers `NOT_ENABLED`, check that the Services ID exists and that WeatherKit is turned on for the key.
 
 ## Public holidays
 

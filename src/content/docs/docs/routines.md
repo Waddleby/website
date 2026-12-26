@@ -2,7 +2,7 @@
 title: "Routines and briefs"
 ---
 
-Use Your Day to check work hours and notification rules (on Apple devices, open Notifications). Choose Morning and lunch briefs to batch routine work updates at the start of work and at noon. If noon falls outside your work window, the second batch comes halfway through your shift. Important alerts still respect quiet hours. After work holds routine personal updates until your workday ends.
+Use Your Day to check work hours and notification rules (on Apple devices before v0.1.0-beta.9, open Notifications). Choose Morning and lunch briefs to batch routine work updates at the start of work and at noon. If noon falls outside your work window, the second batch comes halfway through your shift. Important alerts still respect quiet hours. After work holds routine personal updates until your workday ends.
 
 Open **What I learned** to see why a schedule or priority changed, and undo a change there or tell Pip what to do instead in Main Chat. Under **Your day**, you can preview the morning brief. On Mac, iPhone or iPad, select a suggestion to review a draft before sending.
 

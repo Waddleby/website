@@ -18,6 +18,12 @@ Related events can be grouped into one check, and local filtering can dismiss ro
 
 To set a delivery rule, ask in Main Chat for important alerts only, the morning brief or the Sunday brief. You can also say “Tell me about important changes now and save the rest for Sunday.” Set separate rules for software updates and repairs. Change or remove a rule in **Tasks**. Device feedback and watches you set up take precedence, and urgent exceptions still apply.
 
+## See what Pip has linked
+
+From v0.1.0-beta.9, **Settings → Linked** shows what Pip filed for you, in the browser and in the Apple apps: today’s kind of day, whether an account belongs to work or personal life, senders you corrected, delivery rules and topic links. Each entry says whether you or Pip decided it. Change or remove anything that’s wrong.
+
+A vacation in your calendar always counts, even if you marked that calendar as work.
+
 ## Give feedback
 
 Ask “Why did you alert me about this?” inside the conversation with the update, and Pip can check the decision recorded at the time, including quiet hours and delivery rules. That record can't tell you whether the notification reached your phone.
