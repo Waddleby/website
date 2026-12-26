@@ -18,7 +18,7 @@ For automatic updates, open **Permissions**, set the relevant tool to **Always a
 
 To save a purchase, choose a text receipt or a PDF with selectable text. Your device extracts the text and sends it to your own server for a preview. Check the details before saving. **Clear manual imports** removes the saved ticket summaries for that profile. Layout support is limited, especially outside German. A day pass or an EasyRide receipt never starts a watch.
 
-For optional inbox import, select a connected Gmail account in the SBB profile. Allow **Search threads** and **Get message** on that mailbox, and **List tickets** on SBB. Background import also requires scheduled reads on both accounts. Pip checks up to ten matching messages from the last 90 days and extracts supported plain-text receipts. This is a rolling view. You can unlink the mailbox at any time.
+To find tickets in your email, open **Settings → Places & Travel** on the web, pick your SBB profile and choose a mailbox under **Find tickets in my email**. It lists your connected Gmail accounts. Changing the mailbox pauses automatic checks for this profile until you turn them on again. Allow **Search threads** and **Get message** on that mailbox, and **List tickets** on SBB. Background import also requires scheduled reads on both accounts. Pip checks up to ten matching messages from the last 90 days and extracts supported plain-text receipts. This is a rolling view. Choose **Off** to stop at any time.
 
 Waddleby does not sign in to SwissPass, purchase tickets or provide a ticket for inspection. Keep your original ticket in SBB Mobile.
 
