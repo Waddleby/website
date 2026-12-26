@@ -28,13 +28,13 @@ A vacation in your calendar always counts, even if you marked that calendar as w
 
 From v0.1.0-beta.9, Waddleby removes login codes, password reset links and sign-in links from your Gmail before Pip reads it. It recognizes common wording in English, German, French, Italian and Spanish, so an unusual message can still get through. Open the message in Gmail to use a code. Codes for bookings, parcels and vouchers stay visible.
 
-When an email reports a new sign-in or a changed password, Pip asks “Was this you?” in Main Chat, even during quiet hours. The push notification waits until they end. Choose **Yes** to close it or **No** for the steps to secure the account. The question names the sender but leaves out the email’s text and links, because these emails are often fake.
+From v0.1.0-beta.10, **Settings → Your Day → Login codes** lets you choose:
 
-Tell Pip in Main Chat if you want this differently, for example “Don’t show me sign-in questions at night” or “Stop asking about sign-ins.” You need automatic Gmail checks for these questions.
+- **Hide** is the default. Open the email to use the code.
+- **Hide and notify me** shows the code in Main Chat for 10 minutes, even in quiet hours. Pip can’t read it, and the notification only says that a code arrived. You need automatic Gmail checks. Set up [events](/docs/google-events/) too, or the code may arrive too late.
+- **Don’t hide** lets Pip and its AI provider read codes. Reset and sign-in links stay hidden.
 
-## Sign-in emails
-
-From v0.1.0-beta.9, Waddleby removes login codes, password reset links and sign-in links from your Gmail before Pip reads it. It recognizes common wording in English, German, French, Italian and Spanish, so an unusual message can still get through. Open the message in Gmail to use a code. Codes for bookings, parcels and vouchers stay visible.
+Pip can’t change this setting for you.
 
 When an email reports a new sign-in or a changed password, Pip asks “Was this you?” in Main Chat, even during quiet hours. The push notification waits until they end. Choose **Yes** to close it or **No** for the steps to secure the account. The question names the sender but leaves out the email’s text and links, because these emails are often fake.
 
