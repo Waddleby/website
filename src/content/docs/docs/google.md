@@ -4,7 +4,7 @@ title: Google Workspace setup
 
 Use one Google Cloud project for the whole installation. If Google Workspace is already configured on your server, you can [link your Google account](/docs/google-accounts/) now.
 
-Waddleby talks directly to Google APIs. A personal account can own the project and invite other accounts, including work accounts if their administrators allow it. You’ll need a web client for standard setup. Only [event-driven Meet recaps](/docs/meet-events/) need a separate service account.
+Waddleby talks directly to Google APIs. A personal account can own the project and invite other accounts, including work accounts if their administrators allow it. You’ll need a web client for standard setup. Only [Gmail events](/docs/google-events/#gmail) and [event-driven Meet recaps](/docs/meet-events/) need a separate service account.
 
 ## Create a Google Cloud project
 
@@ -63,4 +63,4 @@ chmod 444 private/google_oauth.json
 
 If Waddleby is already installed, run `docker compose config --quiet`, then `docker compose up -d --wait`. Add `--build` for a source build.
 
-When the server is ready, [link the first account](/docs/google-accounts/).
+When the server is ready, [link the first account](/docs/google-accounts/). Then set up [Google events](/docs/google-events/) if you want Pip to notice changes right away.

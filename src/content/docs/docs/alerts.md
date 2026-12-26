@@ -16,13 +16,21 @@ Related events can be grouped into one check, and local filtering can dismiss ro
 
 > Save routine Home Assistant changes for my Sunday brief.
 
-To set a delivery rule, ask in Main Chat for important alerts only, the morning brief or the Sunday brief. You can also say “Tell me about important changes now and save the rest for Sunday.” Set separate rules for software updates and repairs. Change or remove a rule in **Tasks**. Device feedback and watches you set up take precedence, and urgent exceptions still apply.
+To set a delivery rule, ask in Main Chat for important alerts only, the morning brief or the Sunday brief. You can also say “Tell me about important changes now and save the rest for Sunday.” Set separate rules for software updates and repairs. Change or remove a rule in **Tasks** or, from v0.1.0-beta.9, in **Settings → Linked**. Device feedback and watches you set up take precedence, and urgent exceptions still apply.
 
 ## See what Pip has linked
 
 From v0.1.0-beta.9, **Settings → Linked** shows what Pip filed for you, in the browser and in the Apple apps: today’s kind of day, whether an account belongs to work or personal life, senders you corrected, delivery rules and topic links. Each entry says whether you or Pip decided it. Change or remove anything that’s wrong.
 
 A vacation in your calendar always counts, even if you marked that calendar as work.
+
+## Sign-in emails
+
+From v0.1.0-beta.9, Waddleby removes login codes, password reset links and sign-in links from your Gmail before Pip reads it. It recognizes common wording in English, German, French, Italian and Spanish, so an unusual message can still get through. Open the message in Gmail to use a code. Codes for bookings, parcels and vouchers stay visible.
+
+When an email reports a new sign-in or a changed password, Pip asks “Was this you?” in Main Chat, even during quiet hours. The push notification waits until they end. Choose **Yes** to close it or **No** for the steps to secure the account. The question names the sender but leaves out the email’s text and links, because these emails are often fake.
+
+Tell Pip in Main Chat if you want this differently, for example “Don’t show me sign-in questions at night” or “Stop asking about sign-ins.” You need automatic Gmail checks for these questions.
 
 ## Give feedback
 

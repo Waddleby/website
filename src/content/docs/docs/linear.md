@@ -43,13 +43,19 @@ Pip checks for recent changes to issues assigned to you. It doesn’t import oth
 
 Your assignments, with due dates, also appear in **Tasks → From connected apps**. See [how often Pip checks](/docs/events/#set-the-check-frequency).
 
-### Speed up checks with a webhook
+### Get changes right away
 
-With a webhook, Pip checks your assigned issues sooner. Only a workspace admin can create one.
+With a webhook, Pip checks your assigned issues as soon as something changes. Only a workspace admin can create one, and [Linear has to reach your server](/docs/events/#let-services-reach-your-server).
 
-1. Turn on automatic checks, then expand **Webhook**, turn it on and save. Copy the callback path and [publish only that path](/docs/events/#optional-webhooks) over HTTPS.
-2. In Linear, open **Settings → Administration → API** and create a webhook with the public URL. Select **Issues** and **Comments**.
-3. Copy the webhook’s signing secret into Waddleby and save permissions.
+First turn on automatic checks, then expand **Webhook**, turn it on and save. How you continue depends on your API key.
+
+**With a read-only key**, which we recommend, add the webhook by hand.
+
+1. Copy the callback path from Waddleby and put your public host in front of it.
+2. In Linear, open **Settings → Administration → API** and create a webhook with that URL. Select **Issues** and **Comments**. If you’re not an admin, ask one to do this and send you the signing secret.
+3. Paste the signing secret into Waddleby and save permissions.
+
+**With a key that has admin permission**, wait a minute and reopen the account. From v0.1.0-beta.9, Waddleby creates a webhook called “Waddleby” for all public teams and shows **Enabled**. It deletes that webhook when you turn the switch off. An admin key can change your whole workspace, so only use one if you already need it. For private teams, add a webhook by hand.
 
 Linear puts a timestamp on each delivery. If Waddleby refuses deliveries, check that your server’s clock is correct.
 
@@ -60,4 +66,4 @@ Linear puts a timestamp on each delivery. If Waddleby refuses deliveries, check 
 - **Pip can’t find a team or issue.** Check the key’s team limits, then try to open the issue in Linear yourself.
 - **Sign in again.** Someone revoked the key. Create a new one, then edit the account and paste it.
 
-To disconnect, remove the account in Waddleby and revoke the key in Linear.
+To disconnect, turn the webhook off first, then remove the account in Waddleby and revoke the key in Linear.
