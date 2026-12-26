@@ -32,6 +32,14 @@ When an email reports a new sign-in or a changed password, Pip asks “Was this 
 
 Tell Pip in Main Chat if you want this differently, for example “Don’t show me sign-in questions at night” or “Stop asking about sign-ins.” You need automatic Gmail checks for these questions.
 
+## Sign-in emails
+
+From v0.1.0-beta.9, Waddleby removes login codes, password reset links and sign-in links from your Gmail before Pip reads it. It recognizes common wording in English, German, French, Italian and Spanish, so an unusual message can still get through. Open the message in Gmail to use a code. Codes for bookings, parcels and vouchers stay visible.
+
+When an email reports a new sign-in or a changed password, Pip asks “Was this you?” in Main Chat, even during quiet hours. The push notification waits until they end. Choose **Yes** to close it or **No** for the steps to secure the account. The question names the sender but leaves out the email’s text and links, because these emails are often fake.
+
+Tell Pip in Main Chat if you want this differently, for example “Don’t show me sign-in questions at night” or “Stop asking about sign-ins.” You need automatic Gmail checks for these questions.
+
 ## Give feedback
 
 Ask “Why did you alert me about this?” inside the conversation with the update, and Pip can check the decision recorded at the time, including quiet hours and delivery rules. That record can't tell you whether the notification reached your phone.

@@ -12,6 +12,8 @@ In Chat, ask Pip to remember a specific preference you use often.
 
 Under a reply, **1 memory saved** means Pip added a note, and **1 memory suggested** means one is waiting for your review in Memory. Select the count to read the exact notes from that reply and see whether each is global or belongs to the topic. Choose **Review** to confirm a suggestion or **Edit** to change or forget a note. The count stays in chat after a change, though the original text is no longer available once you edit or forget it. Reading a note stays silent.
 
+From v0.1.0-beta.9, Pip keeps the part of a message that will still hold later. If you add a remark about particular updates, such as “only the invoice one was useful”, Pip rates those updates instead of turning the remark into a rule. A rule for a limited time gets an end date, which you can see on the note. Before saving, Pip also compares the note with what it already knows, so it can replace an outdated note or skip a duplicate.
+
 A standing preference you mention in a project, such as your usual flight choices, can be saved in Global. When you give a trip-specific answer and a lasting preference together, Pip can suggest the preference separately. For example, a departure time can stay with the trip while your preference for trains goes to **Global → Needs review**. Open the memory indicator below the reply to check the exact wording before confirming.
 
 Open **Memory** from the assistant profile to search a conversation's notes. Choose **Needs review** for assumptions and conflicts, and expand supporting messages where available before confirming, changing the category or forgetting a note. Suggested skills have [their own page](/docs/learning/#personal-skills).
