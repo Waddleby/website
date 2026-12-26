@@ -34,10 +34,19 @@ A reply saying “we’ll check” leaves the outcome open because Pip looks for
 
 If a draft is available, edit it and choose **Prepare for Review**, then check the new message in chat before approving it. Each send needs its own approval. When a reply arrives or Waddleby can't verify the conversation, check the source before making another request.
 
-## Emails nobody answered
+## Questions nobody answered
 
-From v0.1.0-beta.9, **For You** can remind you of an email you sent that got no answer for three working days. Choose the suggestion and Pip drafts a follow-up for you to approve.
+From v0.1.0-beta.9, **For You** can remind you of something you asked that got no answer for three working days. Choose the suggestion and Pip drafts a follow-up for you to approve.
 
-To turn it on, open Gmail in **Settings → Connectors**. Set **Search threads** and **Get message** to **Always allow**, and turn on scheduled reads and automatic checks. Turn **Get message** back to **Always ask** to stop it.
+| Service | What Pip looks for | Set to **Always allow** |
+| --- | --- | --- |
+| Gmail | An email where you asked something and had the last word | **Search threads** and **Get message** |
+| Slack | Your question in a direct message, in a thread or to someone you mentioned | **Read channel** and **Read thread**, with live messages on |
+| GitHub | Your pull request waiting for a requested review, or your question as the last comment | **Search pull requests** and **Issue read** |
+| Linear | Your question as the last comment on an open issue | **List issues** and **Query issue activity** |
 
-Your server looks through emails you sent in the last two weeks and checks whether you asked something. Only the recipient, subject and date are kept. Pip can’t see an answer by phone or in another app, so dismiss the suggestion if you already have one. For an account marked as work, suggestions wait while you’re off or on vacation.
+Change these in **Settings → Connectors** for each account, and turn on scheduled reads. Gmail, GitHub and Linear also need automatic checks. To stop, set one of the two reads back to **Always ask**.
+
+Pip only suggests what really needs an answer. It skips thanks, “let me know if you have questions” and plans that have passed, and stays quiet when it isn’t sure. For that, your model sees who you asked, the subject and a few sentences you wrote. Waddleby deletes those sentences afterwards.
+
+Pip can’t see an answer by phone or in another app, so dismiss the suggestion if you already have one. For an account marked as work, suggestions wait while you’re off or on vacation. Discord isn’t included, because reading more with a personal account raises the risk of Discord closing it.
