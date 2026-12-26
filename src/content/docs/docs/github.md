@@ -40,18 +40,20 @@ Pip may see code changes when it reads a pull request. Waddleby can send anythin
 
 ## Check for changes
 
-Automatic checks and webhooks need v0.1.0-beta.4 or newer. Pip reads your GitHub notifications. To change what it notices, change your [notification settings](https://github.com/settings/notifications) on GitHub.
+Automatic checks need v0.1.0-beta.4 or newer. Pip reads your GitHub notifications. To change what it notices, change your [notification settings](https://github.com/settings/notifications) on GitHub.
 
 1. Open the account’s permissions and turn on **Let scheduled tasks use allowed reads**.
 2. Turn on **Check for changes automatically** and save. Pip records the current state on the first check and only tells you about changes after that.
 
 Assignments and review requests also appear in **Tasks → From connected apps**. See [how often Pip checks](/docs/events/#set-the-check-frequency).
 
-### Speed up checks with a webhook
+From v0.1.0-beta.9, Pip notices a new notification within about a minute, day and night, with no extra setup. GitHub can’t push personal notifications, so Waddleby asks once a minute whether anything is new. GitHub made this request for frequent use and doesn’t count it against your limit while nothing has changed. Pip only runs the full check when there’s something to read.
 
-With a webhook, Pip checks your notifications sooner. You still only hear about events that GitHub notifies you about.
+### Add a repository webhook
 
-1. Turn on automatic checks, then expand **Webhook**, turn it on and save. Copy the callback path and [publish only that path](/docs/events/#optional-webhooks) over HTTPS.
+You rarely need this. A webhook can start the check a little sooner for one repository, and you need admin rights there. You still only hear about events that GitHub notifies you about.
+
+1. Turn on automatic checks, then expand **Webhook**, turn it on and save. Copy the callback path and make sure [GitHub can reach it](/docs/events/#let-services-reach-your-server).
 2. In the repository, open **Settings → Webhooks → Add webhook**. Enter the public URL and choose **application/json**.
 3. Enter the same unique random secret of at least 16 characters in GitHub and Waddleby.
 4. Select events such as issues, issue comments, pull requests and pull request reviews. Save in both places.
@@ -61,6 +63,7 @@ GitHub sends a test ping when you save. Look for it under **Recent Deliveries**.
 ## If something is missing
 
 - **Automatic checks aren’t offered or keep failing.** The token can’t read notifications. Use a classic token with `notifications`, then choose **Refresh tools**.
+- **New notifications take longer than a minute.** Check the gateway’s log for a message about the token. After an error, Waddleby waits longer before it asks again. Your own actions don’t create notifications, so ask someone to mention you when you test.
 - **Pip can’t find a private repository.** Check the token’s repository access or `repo` scope, and SSO authorization for the organization.
 - **Pip can’t comment or edit.** Turn on the read/write endpoint for the account, choose **Refresh tools** and set the tool to **Always ask**. A classic token also needs `repo`.
 - **Sign in again.** The token has expired or someone revoked it. Edit the account and paste a new one.
