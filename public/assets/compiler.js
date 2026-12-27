@@ -1,6 +1,6 @@
 // Browser and test entry point. No form data leaves this page.
 function makeSetup(profiles, config) {
-  const {ha,push,port, zone, quiet, total, reserved, fast="", deep="", servers} = config
+  const {ha,push,port, zone, quiet, total, reserved, servers} = config
   const fail = (field, message) => { throw Object.assign(new Error(message), {field}) }
   function integer(key, n, min, max, label) {
     if (!Number.isInteger(n) || n < min || n > max) fail(key, label+' must be a whole number from '+min+' to '+max+'.')
@@ -20,9 +20,6 @@ function makeSetup(profiles, config) {
   const window = config.batchSeconds??120
   integer('batch',window,1,3600,'Grouping interval')
   if (reserved >= total) fail('reserved','Reserve fewer turns than the total so background work can run.')
-  for (const [field,id] of Object.entries({fast,deep})) {
-    if (!/^[a-zA-Z0-9._-]{0,96}$/.test(id)) fail(field,'Use a model ID with letters, numbers, periods, underscores or hyphens.')
-  }
   const names = new Set(), keys = new Set(), secrets = []
   if (servers.length>8) fail('add','Add up to eight servers.')
   const mcp = servers.map(({name,url,tools,bearer},i)=>{
@@ -52,7 +49,6 @@ function makeSetup(profiles, config) {
   const values = {
     ORIGIN:origin, TIMEZONE:zone, QUIET_HOURS:quiet, SCHEDULED_AI:JSON.stringify(String(scheduledAI)), CONNECTOR_CHECKS:JSON.stringify(String(connectorChecks)), BOOKING_MODE:'shadow', INVESTIGATION_MODE:JSON.stringify(investigations),
     INFERENCE_MAX_CONCURRENT:total, INTERACTIVE_RESERVED:reserved,
-    FAST_MODEL:JSON.stringify(fast), DEEP_MODEL:JSON.stringify(deep),
     MCP_SERVERS:"'"+JSON.stringify(mcp).replaceAll("'","''")+"'"
   }
   Object.assign(values,agentModels.environment(config.models),{TRIAGE_WINDOW:window+'s'})

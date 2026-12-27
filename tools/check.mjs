@@ -14,10 +14,10 @@ const {composeProfile,makeSetup,setupBundle} = runInNewContext(
 assert.equal(composeProfile.commit,backend.commit)
 assert.equal(composeProfile.tag,backend.tag)
 const defaults = {host:'pip.example.com',port:443,zone:'Europe/Zurich',quiet:'22:00-07:00',total:4,reserved:1,
-  fast:'',deep:'',servers:[]}
+  servers:[]}
 const server = {name:'library',url:'https://example.org/mcp',tools:['search','read_item'],bearer:true}
 const sample = {host:'pip.test',internalTLS:true,port:18387,zone:'America/New_York',quiet:'00:00-00:00',scheduledAI:false,connectorChecks:false,total:8,reserved:3,
-  investigations:'history',fast:'model-fast',deep:'model-deep',servers:[server,{...server,name:'help',bearer:false}]}
+  investigations:'history',servers:[server,{...server,name:'help',bearer:false}]}
 assert.throws(()=>makeSetup(composeProfile,{...defaults,investigations:'all'}),/related records/)
 // Exercise only the version guard. Never run setup or contact a model.
 const checkout=mkdtempSync(join(tmpdir(),'waddleby-guard-'))
@@ -74,8 +74,6 @@ for (const options of [defaults,sample,{...defaults,investigations:'off'}]) {
   assert.equal(worker.environment.WADDLEBY_INTERACTIVE_RESERVED,String(options.reserved))
   assert.equal(worker.environment.WADDLEBY_BOOKING_MODE,'shadow')
   assert.equal(worker.environment.WADDLEBY_INVESTIGATION_MODE,options.investigations??'sources')
-  assert.equal(worker.environment.WADDLEBY_FAST_MODEL,options.fast)
-  assert.equal(worker.environment.WADDLEBY_DEEP_MODEL,options.deep)
   assert(!gateway.ports && !gateway.networks.db)
   assert.equal(gateway.environment.WADDLEBY_TIMEZONE,options.zone)
   assert(!chat.secrets.some(s=>s.source.startsWith('mcp_')||s.source==='bus_gateway'))
@@ -95,7 +93,7 @@ for (const options of [defaults,sample,{...defaults,investigations:'off'}]) {
 }
 for(const changes of [{host:''},{host:'https://pip.example.com'},{host:'123.4.5.6'},{host:'pip.example.com:9254'},
   {host:'bad.com\n  foo: bar'},{host:'bad.example; echo test'},{host:'pip.local'},{port:8081},{total:33},{port:0},{scheduledAI:1},{connectorChecks:'false'},{zone:'Made/Up'},{quiet:'25:00-07:00'},
-  {reserved:4},{fast:'bad model'},{servers:[server,server]},{servers:[{...server,tools:['x','x']}]},
+  {reserved:4},{servers:[server,server]},{servers:[{...server,tools:['x','x']}]},
   {servers:[{...server,url:'https://example.org/?key=example'}]},{servers:[{...server,url:'http://example.org'}]},
   {servers:[{...server,url:'https://name@example.org'}]},{servers:[{...server,name:'two words'}]}]){
   assert.throws(()=>makeSetup(composeProfile,{...defaults,...changes}))
