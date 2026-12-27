@@ -8,7 +8,7 @@ Open **What I learned** to see why a schedule or priority changed, and undo a ch
 
 ## Set work hours and personal boundaries
 
-In Main Chat, say “I work Monday to Friday from 09:00 to 17:00” and “Save routine personal updates for a brief called After work. Let important ones through.” Pip keeps working in the background. Work updates and questions wait for work hours unless critical, while important and critical personal updates can still reach you during work.
+In Main Chat, say “I work Monday to Friday from 09:00 to 17:00” and “Save routine personal updates for a brief called After work. Let important ones through.” Pip keeps working in the background. Routine work updates, reminders and questions wait for work hours. If something at work is important, Pip tells you right away, even on a weekend or on vacation, unless it’s during quiet hours. Critical alerts come through in quiet hours too, and important personal updates can still reach you while you work.
 
 The brief follows the end of your workday in the server's time zone and appears only when there are updates to share. Quiet hours and existing delivery limits still apply. If you want a separate recurring agenda, ask for a named brief below.
 
