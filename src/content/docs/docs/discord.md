@@ -24,6 +24,6 @@ To connect another account, choose **Add another profile** from the profile menu
 
 Under **Advanced settings**, leave **Only follow these conversations** blank to follow every conversation that would notify you, or enter channel links or DM IDs separated by commas. To include a thread, add its own link.
 
-**Let Pip propose messages** is on by default. Pip can suggest a message in any channel or DM your account can open, and sends it only after you approve the exact account, destination and text. The request names the server and channel, or the people in the DM. Pip can reply where it received an update. For any other conversation, paste its Discord link in chat.
+**Let Pip propose messages** is on by default. Pip can suggest a message in any channel or DM your account can open, and sends it only after you approve the exact account, destination and text. The request names the server and channel, or the people in the DM. Name the channel, thread or person in chat, for example “Send ‘See you at 8’ to #general in Garden club”. Pip looks the name up in your open Discord session and asks if several match. Matching names can reach your configured model. If Pip can’t find a conversation, paste its Discord link.
 
 To narrow this, list conversations under **Where Pip can propose messages**. If you filled in **Only follow these conversations**, choose destinations from that list. To block sending, turn **Let Pip propose messages** off. Sharing the list of conversations you entered is a separate setting and off by default.
