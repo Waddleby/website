@@ -24,15 +24,15 @@ To keep one reminder for two similar promises, open the one with the deadline yo
 
 > Watch Gmail and Linear for NORTH-714. By Friday at noon I need confirmation that the final figures arrived. A draft doesn’t count.
 
-Name both connected services, one shared reference and what counts as proof, then open the commitment to see the watches. Either original account can supply evidence, though changing accounts won't transfer the watch. This works with Google, GitHub, Linear and Notion when the reference and proof are visible in an update. A follow-up tied to a sent message stays with the original conversation.
+Name both connected services, one shared reference and what counts as proof, then open the commitment to see the watches. Either original account can supply evidence, though changing accounts won't transfer the watch. This works with Google, GitHub, Linear and Notion when the reference and proof are visible in an update.
 
 ## Follow a reply after sending
 
-If an email or comment expects an answer, expand **After delivery** on the approval card to review the goal and the unsent follow-up. The 48-hour check starts only after the connector confirms the send.
+> Tell me on Thursday if Lake Hotel hasn’t confirmed the room.
 
-A reply saying “we’ll check” leaves the outcome open because Pip looks for evidence of the actual change. For a booking with a matching reference, the calendar and confirmation need to agree. Open the commitment in **For You** or **Tasks** to stop tracking or change the check-in time.
+After you approve an email or a comment, ask Pip to track the answer. A reply saying “we’ll check” leaves the outcome open because Pip looks for evidence of the actual change. Open the commitment in **For You** or **Tasks** to stop tracking or change the check-in time.
 
-If a draft is available, edit it and choose **Prepare for Review**, then check the new message in chat before approving it. Each send needs its own approval. When a reply arrives or Waddleby can't verify the conversation, check the source before making another request.
+If nothing arrives, Pip asks you. It can then prepare another message. Each send needs its own approval.
 
 ## Questions nobody answered
 
