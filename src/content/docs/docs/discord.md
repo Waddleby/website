@@ -22,6 +22,8 @@ To connect another account, choose **Add another profile** from the profile menu
 
 **Follow Discord notifications** is on by default. It uses live events for unmuted direct messages and eligible server messages. Discord’s channel overrides and mention rules apply. Selected text can reach your configured model. Pip applies your Waddleby delivery rules separately. Pip doesn’t go back for messages it missed during an interruption.
 
-Under **Advanced settings**, leave **Only follow these conversations** blank to follow every eligible conversation, or enter channel links or DM IDs separated by commas. To include a thread, add its own link.
+Under **Advanced settings**, leave **Only follow these conversations** blank to follow every conversation that would notify you, or enter channel links or DM IDs separated by commas. To include a thread, add its own link.
 
-Channel listing and sending are off by default. To allow drafts for review, specify destinations under **Where Pip can propose messages**. If you filled in **Only follow these conversations**, choose destinations from that list. Each send requires your approval of the exact account, destination and text.
+**Let Pip propose messages** is on by default. Pip can suggest a message in any channel or DM your account can open, and sends it only after you approve the exact account, destination and text. The request names the server and channel, or the people in the DM. Pip can reply where it received an update. For any other conversation, paste its Discord link in chat.
+
+To narrow this, list conversations under **Where Pip can propose messages**. If you filled in **Only follow these conversations**, choose destinations from that list. To block sending, turn **Let Pip propose messages** off. Sharing the list of conversations you entered is a separate setting and off by default.
