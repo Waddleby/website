@@ -34,7 +34,7 @@
   "topics/start-a-topic": "/docs/topics/#start-a-topic",
   "topics/delegate-a-project-goal": "/docs/goals/#delegate-a-project-goal",
   "topics/run-a-workflow-across-apps": "/docs/workflows/#run-a-workflow-across-apps",
-  "topics/build-a-tool-with-pip": "/docs/artifacts/#build-a-tool-with-pip",
+  "topics/build-a-tool-with-pip": "/docs/artifacts/",
   "topics/explore-a-table": "/docs/artifacts/#explore-a-table",
   "topics/overview": "/docs/projects/#see-the-whole-project",
   "topics/requirements": "/docs/projects/#set-project-requirements",

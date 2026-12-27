@@ -10,14 +10,14 @@ Slack, Google and Discord come with built-in tools. You can manage [Discord perm
 
 ## Review the request
 
-Check each account and destination. You can edit Gmail, Slack and Discord message text before approving. A different recipient requires a new request. Open it in the original conversation, **For You** or web Settings.
+Check each account and destination. You can edit Gmail, Slack and Discord message text before approving. A different recipient requires a new request. An email shows the address it’s sent from. Open the request in the original conversation or **For You**, in the app or on the web.
 
-For a Calendar RSVP, **Decline invitation** sends a negative response while **Don’t send** leaves the invitation unchanged. Expand Technical details to inspect the exact arguments. With **Notify when I’m needed** turned on, a push opens the review on your paired Apple device. Opening a notification never authorizes an action. Pip reports the outcome in the original conversation.
+For a Calendar RSVP, **Decline invitation** sends a negative response while **Don’t send** leaves the invitation unchanged. Expand **Exact request** to inspect the exact arguments. Hidden characters are written out, so the text you see is the text that is sent. With **Notify when I’m needed** turned on, a push opens the review on your paired Apple device. Opening a notification never authorizes an action. Pip reports the outcome in the original conversation.
 
-Pending requests survive a server restart and expire ten minutes after they're created. If the server restarts while submitting an action, you may not know whether it went through. Whenever you're unsure, check the provider before trying again. Blocking a tool stops future calls, but it can't undo completed actions or erase earlier messages and observations.
+Pending requests survive a server restart and expire ten minutes after they're created. If the server restarts while submitting an action, you may not know whether it went through. The card then says **Couldn’t confirm** and links to the app. Check there before trying again. Blocking a tool stops future calls, but it can't undo completed actions or erase earlier messages and observations.
 
 ## Review several actions
 
-When a reply asks for several approvals, open the group and select the actions you want. The button shows how many will run and how many will be skipped. You can close the sheet to decide later. Pip returns to that conversation once they all settle and reports what happened. Any further change requires a new approval. If a result is uncertain, check the original app before trying again.
+When a reply asks for several approvals, they share one card. Open it and decide each action, or choose **Later** to leave it open. Closing the review decides nothing. Pip returns to that conversation once they all settle and reports what happened. Any further change requires a new approval. If a result is uncertain, check the original app before trying again.
 
 To change what Pip can request, see [connector permissions](/docs/connectors/).
