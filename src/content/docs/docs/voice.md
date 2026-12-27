@@ -6,11 +6,15 @@ Use the phone button to talk to Pip. Calls require a server with [live voice ena
 
 ## Make a call
 
-On Mac and iPhone, the phone button starts a live call with your microphone on, using your saved voice and pace. Live calls use API credits. If you'd rather dictate an editable draft on your device, use the waveform in the message field. The timer starts when the call connects. During a call, Pip hands complex work to GPT-6.3 in the original chat, so you can keep talking or hang up while it runs. External changes still require approval. Pip greets you first unless you choose **Wait for me**. OpenAI processes your microphone audio and returns captions. When the call ends, Waddleby saves the transcript on your server, but it doesn't save raw audio.
+On Mac and iPhone, the phone button starts a live call with your microphone on, using your saved voice and pace. Live calls use API credits. If you'd rather dictate an editable draft on your device, use the waveform in the message field. The timer starts when the call connects. During a call, Pip hands complex work to GPT-6.3, so you can keep talking or hang up while it runs. External changes still require approval. Pip greets you by name first unless you choose **Wait for me**. If the chat has something unfinished from the last two hours, Pip can ask about that. OpenAI processes your microphone audio and returns captions. When the call ends, Waddleby saves the transcript on your server, but it doesn't save raw audio.
 
-On the web, a call stays in the conversation as a card where you can mute, show captions or hang up. It keeps going while you open another chat.
+What you say and what Pip answers stays with the call. The chat gets one **Call ended** card with the topics, documents and work that came out of it. If Pip asks you something, just say your answer or choose it on the screen. Approvals always need a click. A question you leave open moves to the chat when you hang up, and so does an answer that arrives later.
 
-Open **Call ended** on Mac, iPhone or the web to see who said what. The first excerpt updates once the background model finishes the recap, and you can ask Pip about the call in that conversation to look up details. Captions can be incomplete, especially after interruptions. On the web, keep the tab open until the call is saved, and retry any failed upload before leaving.
+On a phone, a call fills the screen, both in the iPhone app and on the web. Minimize it to use the app while you talk. The call then stays on screen as a small bar with Mute and End. On a computer, the call is that bar from the start, in the Mac app and on the web. It takes the place of Pip’s picture at the top. Open it to read what was said. If Pip asks something, the bar shows the question with an **Answer** button.
+
+**Stop speaking** interrupts Pip and turns its voice off until you choose **Turn voice on**. Captions keep running.
+
+Open **Call ended** on Mac, iPhone or the web to see who said what. The first excerpt updates once the background model finishes the recap, and you can ask Pip about the call in that conversation to look up details. Captions can be incomplete, especially after interruptions. On the web, keep the tab open until the call is saved. Waddleby tries again by itself and shows **Retry saving transcript** if that doesn't work.
 
 ## Choose how your assistant sounds
 
