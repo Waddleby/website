@@ -10,7 +10,7 @@ In the [generator](/configure/), select **Tools → Discord**. The ZIP enables D
 
 ## Manage a profile
 
-Open **Settings → Connectors → Discord → Configure** on your own HTTPS server. Read and acknowledge the warning, give the profile a distinct label and review its access. **Save profile** opens QR sign-in. To return later, open the saved profile and choose **Sign in with Discord**. On Mac, open **Apps**, or on iPhone, open **Settings → Connections → Apps**. Both take you to web settings for sign-in.
+Open **Settings → Connectors → Discord → Configure** on your own HTTPS server. Give the profile a distinct label, review its access, then read and acknowledge the warning. **Save and sign in** opens QR sign-in. To return later, open the saved profile and choose **Sign in with Discord**. On Mac, open **Apps**, or on iPhone, open **Settings → Connections → Apps**. Both take you to web settings for sign-in.
 
 QR sign-in grants your server a **full Discord session**. Only approve a login you initiated on a server you control. Never share a login code or screenshot. If you see an unexpected request, cancel it. Read [Discord’s QR safety advice](https://support.discord.com/hc/en-us/articles/360039213771-QR-Code-Login-FAQ).
 
@@ -22,6 +22,6 @@ To connect another account, choose **Add another profile** from the profile menu
 
 **Follow Discord notifications** is on by default. It uses live events for unmuted direct messages and eligible server messages. Discord’s channel overrides and mention rules apply. Selected text can reach your configured model. Pip applies your Waddleby delivery rules separately. Pip doesn’t go back for messages it missed during an interruption.
 
-Under **Advanced settings**, leave the conversation filter blank to follow Discord or narrow it with comma-separated channel links or DM IDs. Include a thread’s own link to select it.
+Under **Advanced settings**, leave **Only follow these conversations** blank to follow every eligible conversation, or enter channel links or DM IDs separated by commas. To include a thread, add its own link.
 
-Channel listing and sending are off by default. To allow drafts for review, specify destinations under **Where Pip can propose messages**. If you limit monitoring, choose destinations from that same list. Each send requires your approval of the exact account, destination and text.
+Channel listing and sending are off by default. To allow drafts for review, specify destinations under **Where Pip can propose messages**. If you filled in **Only follow these conversations**, choose destinations from that list. Each send requires your approval of the exact account, destination and text.
