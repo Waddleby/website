@@ -69,45 +69,27 @@ import {scene} from '../art/bern.js'
     </section>
     <section class="step" aria-labelledby="routine-title" hidden>
       <h2 id="routine-title" tabindex="-1">Set your daily routine</h2>
-      <p>Choose when Pip can message you and what it may do in the background.</p>
-      <div id="quiet-options">
-        <div class="setting-line"><label for="quiet">Quiet hours <small id="quiet-label"></small></label><input type="checkbox" role="switch" id="quiet" checked></div>
-        <div class="fields" id="hours">
-          <label>From<input id="start" type="time" value="22:00" required></label>
-          <label>Until<input id="end" type="time" value="07:00" required></label>
-        </div>
-        <div id="brief-time"><i data-icon="moon"></i><span></span></div>
+      <p>Choose what Pip may do in the background.</p>
+      <div class="setting-line">
+        <label for="scheduledAI">Scheduled AI checks<small>Pip follows up, runs recurring tasks and researches topics by itself. If you turn this off, plain reminders still arrive.</small></label>
+        <input type="checkbox" id="scheduledAI" role="switch" checked>
       </div>
+      <div class="setting-line">
+        <label for="connectorChecks">Automatic connector checks<small>Pip checks your connected apps by itself. If you turn this off, you can still ask in chat.</small></label>
+        <input type="checkbox" id="connectorChecks" role="switch" checked>
+      </div>
+      <div class="tip"><i data-icon="moon"></i><p>Quiet hours start as 22:00 to 07:00. After setup, choose your own under <strong>Settings → Your Day</strong>.</p></div>
       <details class="extra advanced" id="routine-advanced">
-        <summary><i data-icon="tune"></i> Advanced <small id="advanced-counts"></small><i data-icon="drop"></i></summary>
-      <div class="routine-group">
-        <div class="setting-line">
-          <label for="scheduledAI">Scheduled AI checks<small>Pip follows up, runs recurring tasks and researches topics by itself. If you turn this off, plain reminders still arrive.</small></label>
-          <input type="checkbox" id="scheduledAI" role="switch" checked>
-        </div>
-      </div>
-      <div class="routine-group">
-        <div class="setting-line">
-          <label for="connectorChecks">Automatic connector checks<small>Pip checks your connected apps by itself. If you turn this off, you can still ask in chat.</small></label>
-          <input type="checkbox" id="connectorChecks" role="switch" checked>
-        </div>
+        <summary><i data-icon="tune"></i> Advanced <small>Grouping and screening</small><i data-icon="drop"></i></summary>
         <div id="wake-controls">
-          <div class="fields">
-            <label>Collect related updates for<select id="batch">
-              <option value="30">30 seconds</option><option value="60">1 minute</option>
-              <option value="120" selected>2 minutes</option><option value="300">5 minutes</option>
-              <option value="600">10 minutes</option><option value="900">15 minutes</option>
-            </select></label>
-            <label>Where Pip can look<select id="investigations" aria-describedby="investigation-hint">
-              <option value="sources">Connected apps</option>
-              <option value="history">Connected apps and recent Main Chat</option>
-              <option value="off">One check only</option>
-            </select></label>
-          </div>
-          <p id="investigation-hint" class="field-text"></p>
+          <label>Collect related updates for<select id="batch">
+            <option value="30">30 seconds</option><option value="60">1 minute</option>
+            <option value="120">2 minutes</option><option value="180" selected>3 minutes</option>
+            <option value="300">5 minutes</option><option value="600">10 minutes</option><option value="900">15 minutes</option>
+          </select></label>
           <div class="screen-settings" id="screen-settings"></div>
         </div>
-      </div>
+        <p class="field-text" id="wake-off" hidden>Turn on automatic connector checks to change how updates are grouped and sorted.</p>
       </details>
     </section>
     <section class="step" aria-labelledby="models-title" hidden>
@@ -117,7 +99,7 @@ import {scene} from '../art/bern.js'
       <details class="extra advanced" id="capacity">
         <summary><i data-icon="tune"></i> Advanced <small id="slots"></small><i data-icon="drop"></i></summary>
         <div class="model-setup" id="role-controls"></div>
-      <p class="field-text">Which models and speeds you get depends on your <a href="/docs/codex/#chatgpt-plans" target="_blank" rel="noopener">ChatGPT plan</a>. See <a href="/docs/codex/#choose-a-model" target="_blank" rel="noopener">how models are chosen</a>.</p>
+      <p class="field-text">Which models you get depends on your <a href="/docs/codex/#chatgpt-plans" target="_blank" rel="noopener">ChatGPT plan</a>. See <a href="/docs/codex/#choose-a-model" target="_blank" rel="noopener">how models are chosen</a>.</p>
         <h3>How much can run at once</h3>
         <div class="fields">
           <label>Turns at the same time<input type="number" id="total" required min="1" max="32" value="4"></label>
@@ -155,13 +137,7 @@ import {scene} from '../art/bern.js'
           <p>Keep the private key on the host. <a href="/docs/push/#set-up-apple-push" target="_blank" rel="noopener">Apple Push setup</a></p>
         </div>
       </div>
-      <details class="extra advanced" id="tools-advanced">
-        <summary><i data-icon="tune"></i> Advanced <small>MCP servers</small><i data-icon="drop"></i></summary>
-        <h3>MCP servers <span id="mcp-count"></span></h3>
-        <p>Let Pip read from another service you trust. You’ll need its HTTPS address and the exact names of the tools to allow. Keep tokens on your server.</p>
-        <div id="servers"></div>
-        <button id="add" type="button"><i data-icon="plus"></i>Add MCP server</button>
-      </details>
+      <p class="field-text">You can add <a href="/docs/mcp/" target="_blank" rel="noopener">your own MCP servers</a> after setup under <strong>Settings → Connectors</strong>.</p>
     </section>
     <section class="step" aria-labelledby="review-title" hidden>
       <h2 id="review-title" tabindex="-1">Review your setup</h2>
@@ -224,16 +200,6 @@ git checkout --detach ${backend.commit}`}</code></pre>
     </form>
   </dialog>
 </main>
-<template id="server-row">
-  <fieldset>
-    <div class="section-line"><strong>MCP server</strong><button type="button">Remove server</button></div>
-    <label>Server name<input data-field="name" placeholder="library" maxlength="24" required></label>
-    <label>HTTPS endpoint<input data-field="url" type="url" placeholder="https://example.org/mcp" maxlength="300" required></label>
-    <label>Tools to allow, separated by commas<input data-field="tools" placeholder="search, get_document" required></label>
-    <label class="use-token"><input type="checkbox" data-field="bearer">Read a token from a file on the server</label>
-    <p hidden></p>
-  </fieldset>
-</template>
 
 </body>
 </html>

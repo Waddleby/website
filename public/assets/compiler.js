@@ -1,6 +1,6 @@
 // Browser and test entry point. No form data leaves this page.
 function makeSetup(profiles, config) {
-  const {ha,push,port, zone, quiet, total, reserved, servers} = config
+  const {ha,push,zone,total,reserved} = config
   const fail = (field, message) => { throw Object.assign(new Error(message), {field}) }
   function integer(key, n, min, max, label) {
     if (!Number.isInteger(n) || n < min || n > max) fail(key, label+' must be a whole number from '+min+' to '+max+'.')
@@ -11,45 +11,19 @@ function makeSetup(profiles, config) {
   catch { fail('zone','Select a valid time zone.') }
   const {scheduledAI=true,connectorChecks=true}=config
   for(const [key,on] of Object.entries({scheduledAI,connectorChecks})) if(typeof on!=='boolean') fail(key,'Turn this setting on or off.')
-  const investigations=config.investigations??'sources'
-  if(!['off','sources','history'].includes(investigations)) fail('investigations','Choose how Pip can check related records.')
-  if (!/^([01]\d|2[0-3]):[0-5]\d-([01]\d|2[0-3]):[0-5]\d$/.test(quiet))
-    fail('start','Set a start and end time for quiet hours.')
   integer('total',total,1,32,'Concurrent turns')
   integer('reserved',reserved,0,31,'Reserved turns')
-  const window = config.batchSeconds??120
+  const window = config.batchSeconds??180
   integer('batch',window,1,3600,'Grouping interval')
   if (reserved >= total) fail('reserved','Reserve fewer turns than the total so background work can run.')
-  const names = new Set(), keys = new Set(), secrets = []
-  if (servers.length>8) fail('add','Add up to eight servers.')
-  const mcp = servers.map(({name,url,tools,bearer},i)=>{
-    const prefix = 'mcp'+i+'-'
-    if (!/^[a-z][a-z0-9_]{0,23}$/.test(name) || names.has(name))
-      fail(prefix+'name','Choose a unique name, starting with a lowercase letter. Use up to 24 lowercase letters, numbers or underscores.')
-    names.add(name)
-    let address
-    try { address = new URL(url) } catch {}
-    if (!address || !/^https:\/\/[^/]/i.test(url) || address.username || address.password || /[?#$@\\\s]/.test(url))
-      fail(prefix+'url','Enter an HTTPS endpoint without credentials, parameters or fragments.')
-    if (!tools.length || tools.length>8) fail(prefix+'tools','List one to eight tool names.')
-    for (const tool of tools) {
-      const key = name+'_'+tool
-      if (!/^[a-zA-Z0-9_-]{1,32}$/.test(tool) || keys.has(key))
-        fail(prefix+'tools','Use unique tool names with up to 32 letters, numbers, underscores or hyphens.')
-      keys.add(key)
-    }
-    if (bearer) secrets.push('mcp_'+name)
-    return {name,url:address.href,tools,bearer}
-  })
   const feeds=config.feeds??[]
   const ids=feeds.map(f=>f.id)
   if(new Set(ids).size!==ids.length||ids.some(id=>!connectionOptions.ids.includes(id))) fail('settings','Invalid connector selection.')
-  let profile = profiles['codex'+(ha?'-homeassistant':'')+(push?'-push':'')]
+  let profile = profiles['base'+(ha?'-homeassistant':'')+(push?'-push':'')]
   if(typeof profile!=='string') fail('settings','Reload this page to get the matching Compose templates.')
   const values = {
-    ORIGIN:origin, TIMEZONE:zone, QUIET_HOURS:quiet, SCHEDULED_AI:JSON.stringify(String(scheduledAI)), CONNECTOR_CHECKS:JSON.stringify(String(connectorChecks)), BOOKING_MODE:'shadow', INVESTIGATION_MODE:JSON.stringify(investigations),
-    INFERENCE_MAX_CONCURRENT:total, INTERACTIVE_RESERVED:reserved,
-    MCP_SERVERS:"'"+JSON.stringify(mcp).replaceAll("'","''")+"'"
+    TIMEZONE:zone, SCHEDULED_AI:JSON.stringify(String(scheduledAI)), CONNECTOR_CHECKS:JSON.stringify(String(connectorChecks)),
+    INFERENCE_MAX_CONCURRENT:total, INTERACTIVE_RESERVED:reserved
   }
   Object.assign(values,agentModels.environment(config.models),{TRIAGE_WINDOW:window+'s'})
   profile=agentModels.screenTemplate(profile,profiles,config,values)
@@ -62,16 +36,13 @@ function makeSetup(profiles, config) {
     Object.assign(values,{APNS_TEAM:push.team,APNS_KEY_ID:push.key,APNS_TOPIC:push.topic,APNS_SANDBOX:String(push.sandbox)})
   }
   profile=connectionOptions.https(profile,config,values)
-  profile=connectionOptions.apply(profiles,profile,feeds,values)
-  let compose = profile.replace(/\$\{WADDLEBY_([A-Z_]+):[-?].*?\}/g,(token,key)=>values[key]??token)
+  profile=connectionOptions.apply(profiles,profile,feeds,origin)
+  // An expression can hold another one as its fallback.
+  let compose = profile.replace(/\$\{WADDLEBY_([A-Z_]+):[-?](?:[^{}]|\$\{[^{}]*\})*\}/g,(token,key)=>values[key]??token)
   if (config.voice) {
     if (!compose.includes('      - source: bus_api\n') || !compose.includes('\nsecrets:\n'))
       fail('live-voice','Reload the page for the matching voice template.')
-    compose = compose.replace(/(\n  chat:\n(?:    [^\n]*\n)*?    environment:\n)/,'$1      WADDLEBY_LIVE_VOICE: "true"\n      WADDLEBY_LIVE_VOICE_API_KEY: ${WADDLEBY_LIVE_VOICE_API_KEY:-}\n')
-  }
-  if (secrets.length) {
-    compose = compose.replace('\nsecrets:\n','\nsecrets:\n'+secrets.map(s=>'  '+s+': {file: ./private/'+s+'}\n').join(''))
-      .replace('      - source: bus_gateway\n',secrets.map(s=>'      - source: '+s+'\n').join('')+'      - source: bus_gateway\n')
+    compose = compose.replace(/(\n  chat:\n(?:    [^\n]*\n)*?    environment:\n)/,'$1'+(profiles.codex?'      WADDLEBY_LIVE_VOICE: "true"\n':'')+'      WADDLEBY_LIVE_VOICE_API_KEY: ${WADDLEBY_LIVE_VOICE_API_KEY:?Set the OpenAI key for calls}\n')
   }
   let slack
   if (ids.includes('slack')) {
@@ -80,6 +51,22 @@ function makeSetup(profiles, config) {
     slack = JSON.stringify({...manifest,oauth_config:{...manifest.oauth_config,
       redirect_urls:[origin+'/oauth/slack/callback']}},null,2)+'\n'
   }
+  // OpenAI returns the sign-in to 127.0.0.1 only, never through the HTTPS address.
+  const connectPlan = [
+    '# Check one live reply. Without a connected ChatGPT plan, open a temporary local address first.',
+    'verify() { waddleby_compose run --rm -T --no-deps worker verify-agent; }',
+    'if ! verify 2>/dev/null; then',
+    '  relay=$(waddleby_compose run -d --rm --no-deps -p 127.0.0.1:8080:8080 caddy caddy reverse-proxy --from :8080 --to chat:8080)',
+    '  trap \'docker rm -f "$relay" >/dev/null\' EXIT',
+    '  trap "exit 1" INT TERM',
+    '  echo "Connect your ChatGPT plan at http://127.0.0.1:8080 in a browser on this host."',
+    '  echo "From another computer, run this there first: ssh -L 8080:127.0.0.1:8080 your-server"',
+    '  echo "The first sign-in needs the password from: docker compose -f compose.waddleby.yaml logs chat"',
+    '  printf "Press Enter once ChatGPT is connected. "',
+    '  read -r answer',
+    '  verify',
+    'fi'
+  ]
   const setup = [
     '# Backend '+(profiles.tag ? profiles.tag+' ' : '')+'https://github.com/Waddleby/backend/tree/'+profiles.commit,
     '# In a fresh backend clone, run git checkout --detach '+profiles.commit,
@@ -97,20 +84,23 @@ function makeSetup(profiles, config) {
     ...(ids.includes('google') ? ['# Register '+origin+'/oauth/google/callback before downloading the Web client JSON.'] : []),
     ...(config.voice ? ['# Set WADDLEBY_LIVE_VOICE_API_KEY in the private Compose environment.'] : []),
     ...(scorer?.kind==='triage' ? ['# Set WADDLEBY_DECISIONS_API_KEY in the private Compose environment.'] : []),
-    ...secrets.concat(ids.includes('google')?['google_oauth.json']:[],push?['apns_key']:[]).flatMap(s=>[
+    ...(scorer?.kind==='provider' ? ['# Set WADDLEBY_TRIAGE_API_KEY in the private Compose environment.'] : []),
+    ...[ids.includes('google')&&'google_oauth.json',push&&'apns_key'].filter(Boolean).flatMap(s=>[
       'test -f private/'+s+' && test ! -L private/'+s+' && test -s private/'+s+' || { echo "Provide private/'+s+' on the host first." >&2; exit 1; }',
       'chmod 0444 private/'+s
     ]),
     'waddleby_compose config --quiet &&',
     'waddleby_compose build &&',
-
     'waddleby_compose up -d --wait --force-recreate nats &&',
-    'waddleby_compose up -d --wait agent &&',
-    '(waddleby_compose exec -T agent codex login status || waddleby_compose exec agent codex login --device-auth) &&',
-    '# Check one live reply using your account',
-    'waddleby_compose run --rm -T --no-deps worker verify-agent &&',
+    ...(profiles.codex ? [
+      'waddleby_compose up -d --wait agent &&',
+      '(waddleby_compose exec -T agent codex login status || waddleby_compose exec agent codex login --device-auth) &&',
+      '# Check one live reply using your account',
+      'waddleby_compose run --rm -T --no-deps worker verify-agent &&'
+    ] : []),
     'waddleby_compose up -d --wait chat worker gateway caddy'+(scorer?' triage':'')+' &&',
     'waddleby_compose ps',
+    ...(profiles.codex ? [] : connectPlan),
     ...connectionOptions.health(config,'waddleby_compose')
   ]
   return {

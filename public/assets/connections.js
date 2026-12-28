@@ -25,7 +25,7 @@ const connectionOptions = (() => {
     if (!template.includes('  caddy:\n') || !template.includes('published: "443"'))
       throw Object.assign(new Error('The Caddy template is out of date. Reload this page and try again.'), {field:'settings'})
     return template
-      .replace(/WADDLEBY_WEB_ORIGIN: .*/, 'WADDLEBY_WEB_ORIGIN: '+address)
+      .replace(/WADDLEBY_WEB_ORIGIN: .*/g, 'WADDLEBY_WEB_ORIGIN: '+address)
       .replace('published: "443"', 'published: "'+config.port+'"')
   }
   function health(config, cmd) {
@@ -39,26 +39,24 @@ const connectionOptions = (() => {
       (config.internalTLS?'--cacert ./Waddleby-root.crt ':'')+address+'/readyz')
     return lines
   }
-  function apply(profiles, template, feeds, values) {
+  function apply(profiles, template, feeds, address) {
     const seen = new Set()
     for (const {id} of feeds) {
       if (!ids.includes(id) || seen.has(id)) throw new Error('Check the apps you selected under Tools.')
       seen.add(id)
       const google = id === 'google'
-      const callback = values.ORIGIN+'/oauth/'+id+'/callback'
       const flags = google ? [] : ['WADDLEBY_CONNECTIONS_'+id.toUpperCase()+': "true"']
-      if (google || id === 'slack') {
-        const key = 'WADDLEBY_'+id.toUpperCase()+'_REDIRECT_URI'
-        flags.push(key+': '+callback)
-      }
+      // Later versions derive the callback from the web address.
+      if (profiles.codex && (google || id === 'slack'))
+        flags.push('WADDLEBY_'+id.toUpperCase()+'_REDIRECT_URI: '+address+'/oauth/'+id+'/callback')
       if (id === 'slack') flags.push(
         'WADDLEBY_SLACK_CLIENT_ID: "${WADDLEBY_SLACK_CLIENT_ID:?Set the Slack client ID}"',
         'WADDLEBY_SLACK_CLIENT_SECRET: "${WADDLEBY_SLACK_CLIENT_SECRET:?Set the Slack client secret}"',
         'WADDLEBY_SLACK_APP_TOKEN: "${WADDLEBY_SLACK_APP_TOKEN:-}"'
       )
-      const flag = flags.join('\n      ')
+      const flag = flags.map(line => '      '+line+'\n').join('')
       template = template
-        .replace(/(\n  gateway:\n(?:    [^\n]*\n)*?    environment:\n)/,'$1      '+flag+'\n')
+        .replace(/(\n  gateway:\n(?:    [^\n]*\n)*?    environment:\n)/,'$1'+flag)
         .replace(/(\n  gateway:\n(?:    [^\n]*\n)*?    volumes:\n)/,'$1      - accounts_'+id+':/var/lib/waddleby/settings/'+id+'\n')
         .replace('\nvolumes:\n','\nvolumes:\n  accounts_'+id+': {}\n')
       if (google) template = template

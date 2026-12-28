@@ -29,7 +29,7 @@
 #steps button:hover{color:var(--blue)}
 #steps button:disabled{cursor:default;color:var(--muted)}
 .builder a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
-.section-line,.section-line button,.extra summary,.setting-line,.filebar,.file-list,.filebar button,#status,#add,.use-token{display:flex;align-items:center;gap:9px}
+.section-line,.section-line button,.extra summary,.setting-line,.filebar,.file-list,.filebar button,#status,.use-token{display:flex;align-items:center;gap:9px}
 .extra summary .icon:last-child{margin-left:auto}
 .wizard-actions,.wizard-actions button,.wizard-tools,.wizard-tools button,#review button,.tip{display:flex;align-items:center}
 .wizard-tools,.section-line,.setting-line,.filebar{justify-content:space-between}
@@ -38,8 +38,8 @@
 .builder h2,.extra summary{font:800 30px/1.12 var(--font);letter-spacing:-.022em}
 .step h2:focus,#files:focus{outline:none}
 .step>p:first-of-type{margin-bottom:22px}
-.section-line button,#add,.builder p a{font-size:16px;font-weight:700;color:var(--blue)}
-.builder a:hover,.section-line button:hover,#add:hover,.wizard-actions button:not(.btn):hover,.wizard-tools button:hover{color:var(--blue);text-decoration:underline}
+.section-line button,.builder p a{font-size:16px;font-weight:700;color:var(--blue)}
+.builder a:hover,.section-line button:hover,.wizard-actions button:not(.btn):hover,.wizard-tools button:hover{color:var(--blue);text-decoration:underline}
 .zone-line{position:relative}
 .zone-line>.icon{position:absolute;left:16px;top:15px;color:var(--blue);pointer-events:none}
 #zone{padding-left:48px;height:50px;font-size:16px}
@@ -62,7 +62,6 @@
 .builder code{font-size:.94em;white-space:nowrap}
 #settings label small{display:block;color:var(--muted);font-size:16px;font-weight:450;margin-top:2px}
 #settings .setting-line{gap:12px}
-#quiet-options{border-top:1px solid var(--line);margin-top:20px}
 #settings :is(#daily,#updates){flex:none}
 #settings .field{margin:20px 0}
 #settings #investigations{margin-top:7px}
@@ -101,13 +100,8 @@
 #settings input[role=switch]:after{content:"";position:absolute;inset:3px auto auto 3px;width:18px;height:18px;background:white;border-radius:50%;box-shadow:0 1px 3px #12234440}
 #settings input[role=switch]:checked{background:var(--blue)}
 #settings input[role=switch]:checked:after{left:19px}
-#hours{margin-top:9px}
-#hours label{color:var(--muted);font-size:15px}
 .extra summary small{letter-spacing:0}
-#add{margin-top:14px;border:1px solid #8fb0a2;border-radius:20px;padding:8px 14px}
 .builder button:disabled{cursor:default;opacity:.55;box-shadow:none;transform:none}
-.builder fieldset{border:0;border-radius:16px;margin:12px 0;padding:18px;background:var(--ice);min-width:0}
-.builder fieldset label{margin-top:12px}
 .builder .use-token{display:flex;align-items:center;gap:8px}
 .use-token input{width:17px;height:17px;margin:0;accent-color:var(--blue)}
 #status{font-size:15px;gap:6px;color:#1b7858;font-weight:600}
@@ -161,7 +155,6 @@
   .file-list{gap:8px}
   .filebar button{font-size:15px}
   #download .icon{display:none}
-  #hours input{padding-right:4px}
 }
 @media(max-width:355px){
   .wizard-actions button,.wizard-tools button{font-size:15px}
@@ -185,9 +178,6 @@
 
 /* Compact first choices and readable, editable summaries. */
 .builder .field-text{font-size:15px;line-height:1.5}
-#settings .routine-group{margin-top:22px;border-top:1px solid var(--line)}
-#brief-time{display:flex;gap:9px;align-items:center;background:var(--ice);border-radius:12px;padding:12px 14px;margin:15px 0 0;color:var(--ink);font-size:16px}
-#brief-time .icon{width:18px;color:var(--blue)}
 #slots{font-family:var(--font);font-size:16px;font-weight:500;color:var(--muted);margin-left:auto}
 #capacity summary .icon:last-child{margin:0}
 #review span span{white-space:pre-line;font-weight:450;line-height:1.55}
@@ -224,8 +214,6 @@
 #settings .model-setup :is(label,input,select){min-width:0}
 #settings .model-setup .roles-heading{margin-top:4px}
 #settings #capacity .icon:last-child{margin:0}
-#settings .routine-group:first-of-type{margin-top:0;border:0}
-#settings .routine-group:first-of-type>.setting-line:first-child{margin-top:3px}
 #settings .tools-description{margin-top:8px}
 #connection-count{font-size:15px;font-weight:600;color:var(--muted);flex:none}
 #settings .integrations>.setting-line{margin:0;border-top:1px solid var(--line);padding:14px 0}
@@ -239,7 +227,6 @@
 #settings .nested>summary{min-height:48px}
 #settings .nested+.nested{border-top:none}
 #settings .integration-options .use-token{margin-top:13px}
-#tools-advanced{margin-top:4px}
 #settings .integration-options button[id^=save-]{justify-self:start;background:none;border:1px solid currentColor;border-radius:22px;font-size:16px;font-weight:600;min-height:42px;padding:8px 14px;color:var(--blue)}
 #settings .integration-options button[id^=save-]:disabled{color:var(--muted);cursor:default;opacity:.72}
 #settings .model-presets button{font-family:var(--font)}
@@ -255,7 +242,6 @@
 #settings #port-options[open] summary{margin-bottom:4px}
 #settings .role-editor .role-reset{padding-block:9px;min-height:40px}
 @media(max-width:520px){
- #settings #hours{gap:10px}
  #settings .advanced>summary{gap:7px}
  #settings .advanced>summary small{max-width:53%}
  #settings .advanced>summary>.icon:first-child{display:none}

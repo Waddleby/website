@@ -2,18 +2,15 @@
 title: "Compose environment"
 ---
 
-This reference covers the [source installation](/docs/source/) with a separate gateway. For the combined beta, connector settings belong to chat. See [booking comparison and screening modes](/docs/settings-guide/#how-pip-investigates-a-change). These are the base Compose and Caddy settings before the [generator](/configure/) applies your choices. Optional overlays add their own settings. Expressions of the form `${NAME:-value}` use the fallback when the variable is empty or unset.
+This reference covers the [source installation](/docs/source/) with a separate gateway. See [how screening works](/docs/settings-guide/#screen-routine-changes). These are the base Compose and Caddy settings before the [generator](/configure/) applies your choices. Optional overlays add their own settings. Expressions of the form `${NAME:-value}` use the fallback when the variable is empty or unset.
 
 ## chat
 
 | Setting | Compose expression |
 | --- | --- |
 | `WADDLEBY_CONNECTOR_CHECKS` | `${WADDLEBY_CONNECTOR_CHECKS:-true}` |
-| `WADDLEBY_NATS_URL` | `nats://nats:4222` |
-| `WADDLEBY_QUIET_HOURS` | `${WADDLEBY_QUIET_HOURS:-22:00-07:00}` |
 | `WADDLEBY_SCHEDULED_AI` | `${WADDLEBY_SCHEDULED_AI:-true}` |
 | `WADDLEBY_TIMEZONE` | `${WADDLEBY_TIMEZONE:-Europe/Zurich}` |
-| `WADDLEBY_WEB` | `true` |
 | `WADDLEBY_WEB_ORIGIN` | `https://${WADDLEBY_HOST:?Set the HTTPS hostname}` |
 
 ## agent
@@ -21,29 +18,23 @@ This reference covers the [source installation](/docs/source/) with a separate g
 | Setting | Compose expression |
 | --- | --- |
 | `WADDLEBY_INFERENCE_MAX_CONCURRENT` | `${WADDLEBY_INFERENCE_MAX_CONCURRENT:-4}` |
+| `WADDLEBY_MODELS_JAY_EFFORT` | `${WADDLEBY_MODELS_JAY_EFFORT:-}` |
+| `WADDLEBY_MODELS_JAY_MODEL` | `${WADDLEBY_MODELS_JAY_MODEL:-}` |
 | `WADDLEBY_MODELS_KITE_COMPLEX_EFFORT` | `${WADDLEBY_MODELS_KITE_COMPLEX_EFFORT:-}` |
 | `WADDLEBY_MODELS_KITE_COMPLEX_MODEL` | `${WADDLEBY_MODELS_KITE_COMPLEX_MODEL:-}` |
-| `WADDLEBY_MODELS_KITE_COMPLEX_SPEED` | `${WADDLEBY_MODELS_KITE_COMPLEX_SPEED:-}` |
 | `WADDLEBY_MODELS_KITE_EFFORT` | `${WADDLEBY_MODELS_KITE_EFFORT:-}` |
 | `WADDLEBY_MODELS_KITE_MODEL` | `${WADDLEBY_MODELS_KITE_MODEL:-}` |
-| `WADDLEBY_MODELS_KITE_SPEED` | `${WADDLEBY_MODELS_KITE_SPEED:-}` |
 | `WADDLEBY_MODELS_LARK_EFFORT` | `${WADDLEBY_MODELS_LARK_EFFORT:-}` |
 | `WADDLEBY_MODELS_LARK_MODEL` | `${WADDLEBY_MODELS_LARK_MODEL:-}` |
-| `WADDLEBY_MODELS_LARK_SPEED` | `${WADDLEBY_MODELS_LARK_SPEED:-}` |
 | `WADDLEBY_MODELS_OWL_EFFORT` | `${WADDLEBY_MODELS_OWL_EFFORT:-}` |
 | `WADDLEBY_MODELS_OWL_MODEL` | `${WADDLEBY_MODELS_OWL_MODEL:-}` |
-| `WADDLEBY_MODELS_OWL_SPEED` | `${WADDLEBY_MODELS_OWL_SPEED:-}` |
 | `WADDLEBY_MODELS_PIP_EFFORT` | `${WADDLEBY_MODELS_PIP_EFFORT:-}` |
 | `WADDLEBY_MODELS_PIP_MODEL` | `${WADDLEBY_MODELS_PIP_MODEL:-}` |
-| `WADDLEBY_MODELS_PIP_SPEED` | `${WADDLEBY_MODELS_PIP_SPEED:-}` |
 | `WADDLEBY_MODELS_ROBIN_EFFORT` | `${WADDLEBY_MODELS_ROBIN_EFFORT:-}` |
 | `WADDLEBY_MODELS_ROBIN_MODEL` | `${WADDLEBY_MODELS_ROBIN_MODEL:-}` |
-| `WADDLEBY_MODELS_ROBIN_SPEED` | `${WADDLEBY_MODELS_ROBIN_SPEED:-}` |
 | `WADDLEBY_MODELS_WREN_EFFORT` | `${WADDLEBY_MODELS_WREN_EFFORT:-}` |
-| `WADDLEBY_MODELS_WREN_MODEL` | `${WADDLEBY_MODELS_WREN_MODEL:-gpt-6.2-sol}` |
-| `WADDLEBY_MODELS_WREN_SPEED` | `${WADDLEBY_MODELS_WREN_SPEED:-}` |
-| `WADDLEBY_NATS_URL` | `nats://nats:4222` |
-| `WADDLEBY_SKILLS_DIR` | `/opt/waddleby/skills` |
+| `WADDLEBY_MODELS_WREN_MODEL` | `${WADDLEBY_MODELS_WREN_MODEL:-}` |
+| `WADDLEBY_RESEARCH_PARALLEL` | `${WADDLEBY_RESEARCH_PARALLEL:-3}` |
 
 ## caddy
 
@@ -56,27 +47,22 @@ This reference covers the [source installation](/docs/source/) with a separate g
 
 | Setting | Compose expression |
 | --- | --- |
-| `WADDLEBY_MCP_SERVERS` | `${WADDLEBY_MCP_SERVERS:-[]}` |
-| `WADDLEBY_NATS_URL` | `nats://nats:4222` |
 | `WADDLEBY_TIMEZONE` | `${WADDLEBY_TIMEZONE:-Europe/Zurich}` |
+| `WADDLEBY_WEB_ORIGIN` | `https://${WADDLEBY_HOST:?Set the HTTPS hostname}` |
 
 ## worker
 
 | Setting | Compose expression |
 | --- | --- |
-| `WADDLEBY_BOOKING_MODE` | `${WADDLEBY_BOOKING_MODE:-shadow}` |
 | `WADDLEBY_CALL_PICTURES_GB` | `${WADDLEBY_CALL_PICTURES_GB:-4}` |
 | `WADDLEBY_CONNECTOR_CHECKS` | `${WADDLEBY_CONNECTOR_CHECKS:-true}` |
-| `WADDLEBY_DEEP_MODEL` | `${WADDLEBY_DEEP_MODEL:-}` |
-| `WADDLEBY_FAST_MODEL` | `${WADDLEBY_FAST_MODEL:-}` |
 | `WADDLEBY_INFERENCE_MAX_CONCURRENT` | `${WADDLEBY_INFERENCE_MAX_CONCURRENT:-4}` |
 | `WADDLEBY_INTERACTIVE_RESERVED` | `${WADDLEBY_INTERACTIVE_RESERVED:-1}` |
-| `WADDLEBY_INVESTIGATION_MODE` | `${WADDLEBY_INVESTIGATION_MODE:-sources}` |
-| `WADDLEBY_NATS_URL` | `nats://nats:4222` |
-| `WADDLEBY_QUIET_HOURS` | `${WADDLEBY_QUIET_HOURS:-22:00-07:00}` |
+| `WADDLEBY_RESEARCH_PARALLEL` | `${WADDLEBY_RESEARCH_PARALLEL:-3}` |
 | `WADDLEBY_SCHEDULED_AI` | `${WADDLEBY_SCHEDULED_AI:-true}` |
 | `WADDLEBY_TIMEZONE` | `${WADDLEBY_TIMEZONE:-Europe/Zurich}` |
+| `WADDLEBY_TRIAGE_CONFIDENCE` | `${WADDLEBY_TRIAGE_CONFIDENCE:-0.99}` |
 | `WADDLEBY_TRIAGE_MODE` | `${WADDLEBY_TRIAGE_MODE:-local}` |
 | `WADDLEBY_TRIAGE_MONTHLY_TOKENS` | `${WADDLEBY_TRIAGE_MONTHLY_TOKENS:-50000000}` |
-| `WADDLEBY_TRIAGE_WINDOW` | `${WADDLEBY_TRIAGE_WINDOW:-2m}` |
-| `WADDLEBY_WAKE_PATTERNS` | `${WADDLEBY_WAKE_PATTERNS:-adaptive}` |
+| `WADDLEBY_TRIAGE_WINDOW` | `${WADDLEBY_TRIAGE_WINDOW:-3m}` |
+| `WADDLEBY_UPDATE_TIMING` | `${WADDLEBY_UPDATE_TIMING:-observe}` |

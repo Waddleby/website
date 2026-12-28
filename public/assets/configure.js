@@ -1,14 +1,13 @@
 function initConfigurator() {
   const get = id => document.getElementById(id)
   const form = get('settings')
-  const servers = get('servers')
   const tabs = [...document.querySelectorAll('[data-output]')]
   const feeds=connectionOptions.ids
   const names = {compose:'compose.waddleby.yaml',setup:'setup.sh',slack:'slack-manifest.json'}
   const help = {
     compose:'Extract the ZIP into your backend folder. If you already use a proxy, check deploy/Caddyfile before you replace its configuration.',
     slack:'Import this file when creating your Slack app. Keep the client ID and secret in your server’s private .env file.',
-    setup:'Read through the script, then run sh setup.sh in the backend folder. It uses your account to test one live Codex reply.',
+    setup:'Read through the script, then run sh setup.sh in the backend folder. It uses your account to test one live reply.',
   }
   let selected = 'compose', files, copyTimer
   const panels = [...form.querySelectorAll('.step')]
@@ -17,7 +16,7 @@ function initConfigurator() {
   let current = 0, editing = false
   let touched = new WeakSet()
   const toolsStep=panels.indexOf(get("tools-title").closest(".step"))
-  const readScreening=agentModels.screeningForm(get('screen-settings'))
+  const readScreening=agentModels.screeningForm(get('screen-settings'),composeProfile)
   const readModels=agentModels.attach(get('model-settings'),()=>refresh(),get('role-controls'))
   const localZone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Europe/Zurich'
   for (const zone of new Set([localZone,'Europe/Zurich','UTC',...(Intl.supportedValuesOf?.('timeZone')||[])])) {
@@ -32,7 +31,6 @@ function initConfigurator() {
       const settings=connectionOptions.read(id)
       if(enabled)active.push(settings)
     }
-    get('hours').hidden=!get('quiet').checked
     const ha=get('ha').checked
     const push=get('push').checked && {team:get('push-team').value.trim(),key:get('push-key').value.trim(),
       topic:get('push-topic').value.trim(),sandbox:get('push-sandbox').checked}
@@ -40,30 +38,14 @@ function initConfigurator() {
       get(name+'-options').hidden=!option
     }
     get('wake-controls').hidden=!get('connectorChecks').checked
-    get('investigation-hint').textContent={
-      sources:'Pip can look up related records in your connected apps. Critical events aren’t held back for grouping.',
-      history:'Pip may also search excerpts from up to 50 recent Main Chat messages. Critical events aren’t held back for grouping.',
-      off:'Pip doesn’t search any further, and meeting reminders use only the calendar details. Critical events aren’t held back for grouping.'
-    }[get('investigations').value]
+    get('wake-off').hidden=get('connectorChecks').checked
     const selection=readModels()
-    const mcp = Array.from(servers.children).map((row,i)=>{
-      const [name,endpoint,tools,bearer]=row.querySelectorAll('input')
-      for(const el of [name,endpoint,tools]) el.id='mcp'+i+'-'+el.dataset.field
-      const note=row.querySelector('p')
-      note.hidden=!bearer.checked || !/^[a-z][a-z0-9_]{0,23}$/.test(name.value.trim())
-      note.textContent='Before you run setup, save the token on your server in private/mcp_'+name.value.trim()+'.'
-      return {name:name.value.trim(),url:endpoint.value.trim(),tools:tools.value.split(',').map(s=>s.trim()),bearer:bearer.checked}
-    })
-    get('mcp-count').textContent=mcp.length?'('+mcp.length+')':''
-    get('add').disabled=mcp.length>=8
     const number = id => get(id).valueAsNumber
     const value = id => get(id).value.trim()
     return {
       host:value('host').toLowerCase(),internalTLS:get('internalTLS').checked,port:number('port'),zone:value('zone'),scheduledAI:get('scheduledAI').checked,connectorChecks:get('connectorChecks').checked,total:number('total'),reserved:number('reserved'),
-      patterns:get('patterns').value,screening:readScreening(get('connectorChecks').checked),batchSeconds:Number(value('batch')),models:selection.raw,selection,
-      quiet:!get('hours').hidden ? value('start')+'-'+value('end') : '00:00-00:00',
-      ha,push,voice:get('live-voice').checked,feeds:active,
-      investigations:value('investigations'),servers:mcp
+      screening:readScreening(get('connectorChecks').checked),batchSeconds:Number(value('batch')),models:selection.raw,selection,
+      ha,push,voice:get('live-voice').checked,feeds:active
     }
   }
 
@@ -88,7 +70,7 @@ function initConfigurator() {
   }
 
   function describe(config) {
-    const {port,zone,quiet,total,reserved,servers,selection}=config
+    const {port,zone,total,reserved,selection}=config
     const rows = get('review').querySelectorAll('button > span > span')
     let address = 'No address yet'
     try { address = connectionOptions.origin(config) } catch {}
@@ -99,10 +81,9 @@ function initConfigurator() {
       get(id+'-callback').textContent=known ? address+'/oauth/'+id+'/callback' : ''
     }
     rows[0].textContent=zone.replaceAll('_',' ')+' · '+address+' · Caddy '+(config.internalTLS?'private certificates':'public certificates')
-    const hours=quiet==='00:00-00:00'?'Quiet hours off':'Quiet from '+quiet.replace('-',' to ')
-    const routine=[hours, config.scheduledAI?'Pip follows up by itself':'Scheduled AI checks paused']
+    const routine=[config.scheduledAI?'Pip follows up by itself':'Scheduled AI checks paused']
     if(!config.connectorChecks)routine.push('Automatic connector checks paused')
-    else if(config.batchSeconds!==120||config.investigations!=='sources')routine.push(get('investigations').selectedOptions[0].textContent+', grouped for '+get('batch').selectedOptions[0].textContent)
+    else routine.push('Updates grouped for '+get('batch').selectedOptions[0].textContent)
     rows[1].textContent=routine.join('\n')
     const capacity=total!==4||reserved!==1?' · '+total+' turns at once, '+reserved+' kept for chat':''
     rows[2].textContent=selection.summary+capacity
@@ -114,8 +95,12 @@ function initConfigurator() {
     }
     const tools=[], notes=[], required=[]
     if(config.screening){
-      const hosted=config.screening.kind==='triage'
-      rows[1].textContent+='\n'+(hosted?'OpenAI Decisions · Set WADDLEBY_DECISIONS_API_KEY on the server':'Self-hosted screening')+' · '+config.screening.model+' · '+get('screen-mode').selectedOptions[0].textContent
+      const {kind,model,endpoint}=config.screening
+      let host=endpoint
+      try { host=new URL(endpoint).host } catch {}
+      const target=kind==='triage'?'OpenAI Decisions · Set WADDLEBY_DECISIONS_API_KEY on the server':
+        kind==='provider'?host+' · Set WADDLEBY_TRIAGE_API_KEY on the server':host
+      rows[1].textContent+='\nRoutine events go to '+target+' · '+model+' · '+get('screen-mode').selectedOptions[0].textContent
     }
     if(config.ha) tools.push('Home Assistant · Connect it in Settings after setup')
     for(const f of config.feeds){
@@ -131,10 +116,6 @@ function initConfigurator() {
       tools.push('Apple Push · '+(config.push.sandbox?'sandbox':'production'))
       required.push('apns_key')
     }
-    for(const server of servers){
-      tools.push('MCP · '+server.name+' · '+server.tools.length+(server.tools.length===1?' read-only tool':' read-only tools'))
-      if(server.bearer) required.push('mcp_'+server.name)
-    }
     rows[3].textContent=[...tools,...notes].join('\n')||'Built-in tools only'
     get('host-files').hidden=!required.length
     get('host-files').querySelector('ul').replaceChildren(...required.map(file=>{
@@ -144,17 +125,14 @@ function initConfigurator() {
       return li
     }))
     get('slots').textContent=selection.summary==='Custom'?'Custom settings':'Each role, and how much runs at once'
-    get('advanced-counts').textContent=config.scheduledAI&&config.connectorChecks?'Automatic checks on':config.scheduledAI||config.connectorChecks?'Some checks paused':'Automatic checks paused'
     get('connection-count').textContent=tools.length?tools.length+' selected':'Optional'
     get('reserved').max=String(Math.max(0,total-1))
     get('capacity-note').textContent=total>reserved?('Pip can work on '+(total-reserved===1?'one thing':total-reserved+' things')+' in the background at once. Each conversation takes one turn at a time.'):'Keep fewer turns for chat, so at least one is left for background work.'
-    get('brief-time').querySelector('span').textContent='Morning brief around '+(get('quiet').checked?get('end').value||'…':'08:00')+' · '+zone.replaceAll('_',' ')
     get('bundle-contents').textContent='Your ZIP includes compose.waddleby.yaml, deploy/Caddyfile and setup.sh'+
       (config.feeds.some(f=>f.id==='slack')?', plus slack-manifest.json.':'.')
     get('port-label').textContent=port||'Check port'
-    get('quiet-label').textContent=get('quiet').checked?'Routine updates wait until quiet hours end.':'Pip can send updates at any time.'
     get('advance').querySelector('span').textContent=editing?'Return to review':
-      current===toolsStep ? (servers.length||config.feeds.length||config.ha||config.push||config.voice?'Review setup':'Skip to review'):'Continue'
+      current===toolsStep ? (config.feeds.length||config.ha||config.push||config.voice?'Review setup':'Skip to review'):'Continue'
   }
 
   function refresh(through=0) {
@@ -171,8 +149,6 @@ function initConfigurator() {
     form.querySelector('.issue')?.remove()
     let error
     try {
-      if (!get('hours').hidden && get('start').value===get('end').value)
-        throw Object.assign(new Error('Choose a different start or end time, or turn quiet hours off.'),{field:'end'})
       files=makeSetup(composeProfile,config)
     } catch(e) {
       files=null
@@ -199,7 +175,7 @@ function initConfigurator() {
     get('copy-file').innerHTML=icon('copy')
     get('save-file').title='Download '+names[selected]
     get('save-file').setAttribute('aria-label',get('save-file').title)
-    get('note').textContent=help[selected]+(config.servers.some(server=>server.bearer)?' Save the token files on your server before you run it.':'')
+    get('note').textContent=help[selected]
     if(!get('files').hidden) paint(files?.[selected]||'# Finish the settings above to preview this file.')
     return config
   }
@@ -252,17 +228,6 @@ function initConfigurator() {
       filesPanel.scrollIntoView({block:'nearest'})
     }
   }
-  get('add').onclick=()=>{
-    const row=get('server-row').content.firstElementChild.cloneNode(true)
-    row.querySelector('button').onclick=()=>{
-      row.remove()
-      refresh()
-      get('add').focus()
-    }
-    servers.append(row)
-    row.querySelector('input').focus()
-    refresh()
-  }
   for (const tab of tabs) tab.onclick=()=>{
     selected=tab.dataset.output
     refresh()
@@ -279,7 +244,6 @@ function initConfigurator() {
     touched=new WeakSet()
     form.querySelectorAll('details').forEach(panel=>panel.open=false)
     if(!get('files').hidden) get('show-files').click()
-    servers.replaceChildren()
     selected='compose'
     navigate(0)
     get('preview').scrollTo(0,0)

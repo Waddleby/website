@@ -1,4 +1,3 @@
-// Shared with the public setup wizard by tools/sync-compose.mjs.
 // This is a static catalog for explaining choices. The agent checks the
 // signed-in account before every turn and never sends credentials here.
 const agentModels = (() => {
@@ -15,21 +14,18 @@ const agentModels = (() => {
   const entries=[...roles,[complex,'Complex Kite','Complex investigations and research synthesis',astra]]
   const models={[sol]:'GPT-6.2 Sol',[astra]:'GPT-6.3 Astra',[luna]:'GPT-6 Luna',default:'Account default'}
   const effort={low:'Low',medium:'Medium',high:'High',xhigh:'Extra high',max:'Max',ultra:'Ultra',persistent:'Persistent',minimal:'Minimal',none:'None',default:'Account default'}
-  const speed={standard:'Standard',priority:'Priority',ultrafast:'Ultrafast'}
-  const fields=['model','effort','speed']
+  const fields=['model','effort']
   const presets=[
     ['balanced','Recommended','Sol checks incoming updates first. Astra handles chat, research, planning and briefs.'],
-    ['light','Lightweight','Use Sol at standard speed for every role.'],
+    ['light','Lightweight','Use Sol with low reasoning for every role.'],
     ['thorough','Thorough','Give research, project planning and briefs more reasoning.']
   ]
   function preset(id) {
-    if(id==='light') return {...Object.fromEntries(roles.map(([role])=>[role,{model:sol,effort:'low',speed:'standard'}])),[complex]:{effort:'off'}}
+    if(id==='light') return {...Object.fromEntries(roles.map(([role])=>[role,{model:sol,effort:'low'}])),[complex]:{effort:'off'}}
     if(id==='thorough') return {robin:{effort:'high'},kite:{effort:'high'},lark:{effort:'high'},[complex]:{effort:'max'}}
     return {}
   }
   const defaultEffort=id=>id===complex?'high':['robin','kite','lark'].includes(id)?'medium':'low'
-  const direct=id=>id==='pip'||id==='robin'
-  const speedLabel=(id,value,raw)=>direct(id)&&!raw[id]?.speed?'Priority in chat':speed[value]
   function resolve(raw) {
     const result={}
     for(const [id,,,model] of entries) {
@@ -37,8 +33,7 @@ const agentModels = (() => {
       const inherits=id===complex
       result[id]={
         model:value.model || (inherits ? parent.model : model),
-        effort:value.effort || defaultEffort(id),
-        speed:value.speed || (inherits?parent.speed:direct(id)?'priority':'standard')
+        effort:value.effort || defaultEffort(id)
       }
     }
     return result
@@ -57,11 +52,9 @@ const agentModels = (() => {
         invalid(prefix+'custom','Enter a model ID without spaces, for example gpt-6.3-astra.')
       if(p.effort && (typeof p.effort!=='string'||!Object.hasOwn(effort,p.effort)) && !(id===complex&&p.effort==='off'))
         invalid(prefix+'effort','Choose a reasoning level.')
-      if(p.speed && (typeof p.speed!=='string'|| !Object.hasOwn(speed,p.speed))) invalid(prefix+'speed','Choose a speed.')
-      for(const field of fields) {
-        const key='MODELS_'+id.replace('-','_').toUpperCase()+'_'+field.toUpperCase()
-        values[key]=JSON.stringify(p[field]||'auto')
-      }
+      // Compose holds the recommended model, so only write what was chosen.
+      for(const field of fields) if(p[field])
+        values['MODELS_'+id.replace('-','_').toUpperCase()+'_'+field.toUpperCase()]=JSON.stringify(p[field])
     }
     return values
   }
@@ -75,8 +68,7 @@ const agentModels = (() => {
       return '<div class="model-grid">'+
         '<label>Model<select aria-label="'+name+' model" id="'+prefix+'model"><option value=""></option>'+
         options(models)+'<option value="custom">Custom ID…</option></select></label>'+
-        '<label>Reasoning<select aria-label="'+name+' reasoning" id="'+prefix+'effort"><option value=""></option>'+options(effort)+'</select></label>'+
-        '<label>Speed<select aria-label="'+name+' speed" id="'+prefix+'speed"><option value=""></option>'+options(speed)+'</select></label></div>'+
+        '<label>Reasoning<select aria-label="'+name+' reasoning" id="'+prefix+'effort"><option value=""></option>'+options(effort)+'</select></label></div>'+
         '<label class="role-custom" hidden>Custom model ID<input id="'+prefix+'custom" aria-label="'+name+' custom model ID" autocomplete="off" autocapitalize="none" placeholder="vendor/model-id" maxlength="128" spellcheck="false" pattern="[A-Za-z0-9][A-Za-z0-9._:/\\-]{0,127}"></label>'+
         '<small class="role-hint" id="'+prefix+'hint" hidden></small>'+
         (inherited?'':'<button type="button" class="role-reset" data-reset="'+id+'">Restore '+name+' defaults</button>')
@@ -94,14 +86,13 @@ const agentModels = (() => {
     if(advanced!==host) advanced.append(...host.querySelectorAll('.roles-heading,.role-row'))
     for(const [id] of entries) {
       const get=what=>byID('agent-'+id+'-'+what)
-      rows[id]={model:get('model'),effort:get('effort'),speed:get('speed'),custom:get('custom'),hint:get('hint')}
+      rows[id]={model:get('model'),effort:get('effort'),custom:get('custom'),hint:get('hint')}
     }
     function set(id,p={}) {
       const row=rows[id]
       row.model.value=p.model||''
       row.custom.value=''
       row.effort.value=p.effort==='off'?'':p.effort||''
-      row.speed.value=p.speed||''
       if(id===complex) byID('kite-escalate').checked=p.effort!=='off'
     }
     function read() {
@@ -119,7 +110,6 @@ const agentModels = (() => {
         else {
           if(choice) p.model=custom?(row.custom.value.trim()||' '):choice
           if(row.effort.value) p.effort=row.effort.value
-          if(row.speed.value) p.speed=row.speed.value
         }
         if(Object.keys(p).length)raw[id]=p
       }
@@ -133,24 +123,22 @@ const agentModels = (() => {
         const join=id===complex
         row.model.options[0].textContent=join?'Same as Kite':models[model]+' · default'
         row.effort.options[0].textContent=effort[defaultEffort(id)]+' · default'
-        row.speed.options[0].textContent=join?'Same as Kite':(direct(id)?'Priority in chat, standard otherwise':'Standard')+' · default'
         if(!join) {
           const summary=byID('role-'+id)
           const overrides=raw[id]||id==='kite'&&raw[complex]
-          summary.textContent=[compact(p.model),effort[p.effort],speedLabel(id,p.speed,raw)].join(' · ')
+          summary.textContent=[compact(p.model),effort[p.effort]].join(' · ')
           summary.classList.toggle('changed',!!overrides)
           const reset=advanced.querySelector('[data-reset="'+id+'"]')
           reset.hidden=!overrides
         }
-        const limited=p.speed==='ultrafast' && [astra,luna].includes(p.model)
-        const limitedEffort=(p.effort==='persistent' && [luna,sol].includes(p.model)) || (p.effort==='ultra' && p.model===luna)
-        row.hint.hidden=!limited&&!limitedEffort
-        row.hint.textContent=[limited?'Ultrafast may fall back to Priority or Standard.':'',limitedEffort?'If this level isn’t available, reasoning falls back to Low or your account default.':''].filter(Boolean).join(' ')
+        const limited=(p.effort==='persistent' && [luna,sol].includes(p.model)) || (p.effort==='ultra' && p.model===luna)
+        row.hint.hidden=!limited
+        row.hint.textContent=limited?'This model may not offer that level. Pip can’t answer if your account lacks it.':''
       }
       const summary=match?match[1]:'Custom'
-      const brief=roles.map(([id,name])=>name+' · '+compact(current[id].model)+' / '+effort[current[id].effort]+' / '+speedLabel(id,current[id].speed,raw))
+      const brief=roles.map(([id,name])=>name+' · '+compact(current[id].model)+' / '+effort[current[id].effort])
       const c=current[complex]
-      brief.push(c.effort==='off'?'Kite uses one model for everything':'Kite, when sources disagree · '+compact(c.model)+' / '+effort[c.effort]+' / '+speed[c.speed])
+      brief.push(c.effort==='off'?'Kite uses one model for everything':'Kite, when sources disagree · '+compact(c.model)+' / '+effort[c.effort])
       return {raw,summary,brief}
     }
     for(const btn of host.querySelectorAll('[data-preset]')) btn.onclick=()=>{
@@ -170,68 +158,94 @@ const agentModels = (() => {
   }
   // Optional scorer is a separate process. Preserve the normal local
   // path unless the owner explicitly selects a destination for event data.
-  function screeningForm(host) {
-    host.innerHTML='<label>Home Assistant patterns<select id="patterns"><option value="adaptive">Learn and filter</option><option value="observe">Compare only</option><option value="off">Off</option></select></label>'+
-      '<small>Waddleby can recognize familiar readings and light changes on your server. With Compare only, it still sends them for review. Critical events always go straight to Pip.</small>'+
-      '<label>How to sort out routine changes<select id="screening">'+
-      '<option value="rules">Local rules</option><option value="triage">OpenAI Decisions</option><option value="model">Self-hosted model</option></select></label>'+
+  const hostedModel=/^[a-zA-Z0-9][a-zA-Z0-9._:/-]{0,127}$/
+  const supportsProvider=profiles=>!!profiles.scorers?.triage?.service.includes('WADDLEBY_TRIAGE_API_KEY')
+  function screeningForm(host,profiles) {
+    const provider=supportsProvider(profiles)
+    host.innerHTML='<label>How to sort out routine changes<select id="screening">'+
+      '<option value="rules">Local rules</option><option value="triage">OpenAI Decisions</option>'+
+      (provider?'<option value="provider">Another provider</option>':'')+'<option value="model">Your own server</option></select></label>'+
       '<small id="screen-info"></small><div id="screen-options" hidden>'+
       '<label>What to do with the result<select id="screen-mode"><option value="shadow">Compare only</option><option value="filter">Skip what’s clearly routine</option></select></label>'+
-      '<div id="screen-hosted" class="fields">'+
-      '<label>Decisions model<input id="decisions-model" value="gpt-6-luna" autocomplete="off" spellcheck="false" maxlength="128"></label>'+
-      '<label>Monthly limit for input tokens<input id="screen-budget" type="number" min="0" max="1000000000" value="50000000"></label></div>'+
-      '<div id="screen-local"><label>Chat completions URL<input type="url" autocomplete="off" spellcheck="false" id="screen-endpoint" placeholder="http://host.docker.internal:11434/v1/chat/completions"></label>'+
-      '<div class="fields"><label>Model ID<input id="screen-model" placeholder="Local model name" spellcheck="false" maxlength="128"></label>'+
-      '<label>Temperature<input type="number" id="screen-temp" value="0" min="0" max="2" step="any"></label></div></div></div>'
+      '<small id="screen-warning">Models differ a lot, and a small one can drop events that matter. Stay with Compare only until its votes in Activity hold up.</small>'+
+      '<div id="screen-hosted"><label>Decisions model<input id="decisions-model" value="gpt-6-luna" autocomplete="off" spellcheck="false" maxlength="128"></label></div>'+
+      '<div id="screen-chat"><label>API address<input type="url" autocomplete="off" spellcheck="false" id="screen-endpoint"></label>'+
+      '<div class="fields"><label>Model ID<input id="screen-model" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="128"></label>'+
+      '<label>Temperature<input type="number" id="screen-temp" value="0" min="0" max="2" step="any"></label></div></div>'+
+      '<div id="screen-allowance"><label>Monthly token limit<input id="screen-budget" type="number" min="0" max="1000000000" value="50000000"></label></div>'+
+      '<small id="screen-key"></small></div>'
     const get=id=>host.querySelector('#'+id)
+    const shared='event text, source and resource IDs, matching rules and feedback, your local time and up to 12 topic names'
+    const info={
+      rules:'This doesn’t call another model. Critical events always skip this step.',
+      triage:'Sends '+shared+' to OpenAI’s Decisions API. This can include private data from every connected app, and OpenAI bills it separately from your plan.',
+      provider:'Sends '+shared+' to the provider you enter. This can include private data from every connected app, so choose one you trust with it. OpenAI Decisions isn’t used then.',
+      model:'Sends '+shared+' to the address you enter. This can include private data from every connected app. Plain http:// is only for private addresses.'
+    }
+    const keys={
+      triage:'Set WADDLEBY_DECISIONS_API_KEY in .env on your server. Never enter a key here.',
+      provider:'Set WADDLEBY_TRIAGE_API_KEY in .env on your server. Never enter a key here. The limit counts input and output tokens.',
+      model:provider?'If your server needs a key, set WADDLEBY_TRIAGE_API_KEY in .env there. Never enter a key here.':'There’s no token limit for your own server.'
+    }
     return enabled=>{
       const kind=enabled?get('screening').value:'rules'
-      const hosted=kind==='triage',local=kind==='model'
-      get('screen-options').hidden=!hosted&&!local
+      const hosted=kind==='triage',chat=kind==='provider'||kind==='model'
+      get('screen-options').hidden=kind==='rules'
       get('screen-hosted').hidden=!hosted
-      get('screen-local').hidden=!local
+      get('screen-chat').hidden=get('screen-warning').hidden=!chat
+      get('screen-allowance').hidden=kind==='model'
       for(const element of host.querySelectorAll('input'))element.disabled=!!element.closest('[hidden]:not(.step)')
-      get('screen-info').textContent=hosted?
-        'Sends excerpts from routine events to OpenAI’s Decisions API. You need a separate API key in WADDLEBY_DECISIONS_API_KEY, and it can cost money. Compare only doesn’t change what reaches you.':
-        local?'Sends excerpts from routine events to this address. Use a server you trust that Docker can reach. Compare only doesn’t change what reaches you.':
-        'This doesn’t call another model. Critical events always skip this step.'
+      get('screen-endpoint').placeholder=kind==='provider'?'https://openrouter.ai/api/v1':'http://host.docker.internal:11434/v1'
+      get('screen-model').placeholder=kind==='provider'?'vendor/model':'Local model name'
+      get('screen-info').textContent=info[kind]
+      get('screen-key').textContent=keys[kind]??''
       if(kind==='rules')return null
-      const mode=get('screen-mode').value
-      if(hosted)return {kind,mode,model:get('decisions-model').value.trim(),budget:get('screen-budget').valueAsNumber}
-      return {kind,mode,model:get('screen-model').value.trim(),endpoint:get('screen-endpoint').value.trim(),temperature:get('screen-temp').valueAsNumber}
+      const mode=get('screen-mode').value, budget=get('screen-budget').valueAsNumber
+      if(hosted)return {kind,mode,model:get('decisions-model').value.trim(),budget}
+      return {kind,mode,model:get('screen-model').value.trim(),endpoint:get('screen-endpoint').value.trim(),temperature:get('screen-temp').valueAsNumber,...kind==='provider'&&{budget}}
     }
   }
   function screenTemplate(template,profiles,config,values) {
     const screen=config.connectorChecks===false?null:config.screening
-    values.WAKE_PATTERNS=config.patterns??'adaptive'
-    if(!['adaptive','observe','off'].includes(values.WAKE_PATTERNS))invalid('patterns','Choose one of the options for familiar events.')
     values.TRIAGE_MODE='local'
     values.TRIAGE_MONTHLY_TOKENS=50000000
     if(!screen)return template
     function invalid(field,message){throw Object.assign(new Error(message),{field})}
     const {kind,mode,model,budget,endpoint,temperature}=screen
-    if(!['model','triage'].includes(kind)||!profiles.scorers?.[kind])invalid('screening','Choose one of the listed ways to sort routine changes.')
+    const hosted=kind==='triage'
+    // Another provider shares the overlay of Decisions, which applies the token allowance.
+    const part=profiles.scorers?.[kind==='provider'?'triage':kind]
+    if(!['model','provider','triage'].includes(kind)||!part||kind==='provider'&&!supportsProvider(profiles))
+      invalid('screening','Choose one of the listed ways to sort routine changes.')
     if(!['filter','shadow'].includes(mode))invalid('screen-mode','Choose what to do with the result.')
-    const local=kind==='model'
-    if(typeof model!=='string'||!/^[a-zA-Z0-9][a-zA-Z0-9._:/-]{0,127}$/.test(model))invalid(local?'screen-model':'decisions-model','Start the model ID with a letter or number, and leave out spaces.')
+    if(typeof model!=='string'||!hostedModel.test(model))invalid(hosted?'decisions-model':'screen-model','Start the model ID with a letter or number, and leave out spaces.')
     values.TRIAGE_MODE=mode
-    if(local){
+    let {service}=part
+    if(hosted){
+      values.DECISIONS_MODEL=JSON.stringify(model)
+      service=service.replace(/^ +(?:#|WADDLEBY_TRIAGE_).*\n/gm,'')
+    } else {
       let url
       try{url=new URL(endpoint)}catch{}
       if(!url||!/^https?:\/\/[^/]+/i.test(endpoint)||/[\s\\?#$@]/.test(endpoint)||url.username||url.password)
         invalid('screen-endpoint','Enter a full http:// or https:// address, without a username, password, ? or #.')
+      if(kind==='provider'&&url.protocol!=='https:')invalid('screen-endpoint','Use the https:// address of your provider.')
       if(!Number.isFinite(temperature)||temperature<0||temperature>2)invalid('screen-temp','Use a temperature from 0 to 2.')
-      values.TRIAGE_ENDPOINT=JSON.stringify(url.href)
+      // Older versions need the full address.
+      values.TRIAGE_ENDPOINT=JSON.stringify(url.href.replace(/\/v1\/?$/,'/v1/chat/completions'))
       values.TRIAGE_MODEL=JSON.stringify(model)
       values.TRIAGE_TEMPERATURE=JSON.stringify(String(temperature))
+    }
+    if(kind==='provider')service=service.replace(/^ +(?:#|WADDLEBY_DECISIONS_).*\n/gm,'')
+      .replace(/\$\{WADDLEBY_TRIAGE_API_KEY:\+(.*)\}$/gm,'$1')
+      .replace('${WADDLEBY_TRIAGE_API_KEY:-}','${WADDLEBY_TRIAGE_API_KEY:?Set the key of your screening provider}')
+    if(kind==='model')
       template=template.replace('      WADDLEBY_TRIAGE_MODE:', '      WADDLEBY_TRIAGE_SELF_HOSTED: "true"\n      WADDLEBY_TRIAGE_MODE:')
-    } else {
+    else {
       if(!Number.isInteger(budget)||budget<0||budget>1000000000)invalid('screen-budget','Enter a whole number from 0 to 1,000,000,000.')
       values.TRIAGE_MONTHLY_TOKENS=budget
-      values.DECISIONS_MODEL=JSON.stringify(model)
     }
-    const part=profiles.scorers[kind]
-    return template.replace('\nservices:\n',()=>'\nservices:\n'+part.service)
+    return template.replace('\nservices:\n',()=>'\nservices:\n'+service)
       .replace('\nsecrets:\n',()=>'\nsecrets:\n'+part.secrets)
   }
   return {attach,environment,resolve,preset,screeningForm,screenTemplate}
