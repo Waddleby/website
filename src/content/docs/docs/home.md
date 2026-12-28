@@ -35,6 +35,47 @@ Technical entities such as signal strength appear when you search for them. Wadd
 
 New devices in Home Assistant start as not shared.
 
+:::plan
+## More from Home Assistant
+
+Pip can also help with statistics, automations, logs and updates. All of this is **off** until you turn it on, also after an upgrade. Open **Settings → Connectors → Home Assistant → Choose devices → More from Home Assistant** and choose **Save access**.
+
+**View** only reads. **Manage** also lets Pip prepare changes, and you approve each one.
+
+| Feature | View | Manage | Token it needs |
+| --- | --- | --- | --- |
+| **Long-term statistics** | Years of averages, lows, highs and meter readings of shared devices | – | Any user |
+| **Automation runs** | What recent runs of shared automations and scripts decided | – | **Administrator** |
+| **Logs** | About 50 recent warnings and errors of the whole home | – | **Administrator** |
+| **Repairs** | Open and ignored issues of the whole home | Ignore an issue or show it again. You fix issues in Home Assistant | Any user |
+| **Areas and devices** | All area names, and where shared devices are | Create, rename and delete areas. Rename or move shared devices | View: any user. Manage: **administrator** |
+| **Updates** | All updates, with versions and release notes | Install one update, with a backup first if it offers one | View: any user, but full release notes need an administrator. Manage: **administrator** |
+
+### Do you need an administrator’s token?
+
+Only for the features marked above. Keep the restricted user from step 1 otherwise. Everything else works with it, and Settings tells you when Home Assistant refuses a feature.
+
+**An administrator’s token can do everything in Home Assistant.** Your choices in Waddleby are then the only limit, and anyone who gets hold of the token controls your home. If you need one, create a separate administrator for Pip and replace the token under **Manage account**. Your device choice stays.
+
+### What Pip can still see
+
+What Pip reads goes to your configured model. Waddleby removes the IDs of devices you don’t share, and passwords, tokens, keys and email addresses where it recognizes them. Some things can still get through.
+
+- **Logs, repairs and release notes** are free text about the whole home. They can contain names, places, addresses and unusual secrets.
+- **Automation runs** leave out states of devices you don’t share. Whether a step passed, and the names and texts you wrote, can still hint at them. If a step called “Only if the alarm is on” passed, Pip can tell that the alarm was on.
+- **Updates** name devices you don’t share. **Areas** name every room.
+
+Leave a feature off if that’s too much. Turning it off also ends its open approvals.
+
+### Before you approve an update
+
+Home Assistant itself and its operating system install exactly the version you see. Apps, the Supervisor and many devices install whatever is newest at that moment, and the approval says so. Pip reports a long installation as started, so check Home Assistant for the result.
+
+### Scheduled tasks
+
+Scheduled tasks can’t use these features, even if you already allowed them other reads. Turn on **Let scheduled tasks read these too** if you want that. It covers only the features that are on at that moment.
+:::
+
 ## Ask about your home
 
 - **Now:** “Are any windows open?”

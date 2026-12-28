@@ -19,6 +19,20 @@ python3 deploy/slack-manifest.py --origin https://pip.example.com > slack-manife
 
 Edit the private `.env` beside your Compose file. For a manual installation, include `slack` in the [app list](/docs/connectors/#manual-installations) and keep existing overlays. For a generated installation, add only the two client credentials and the optional live token. The generated Compose file already includes the HTTPS callback.
 
+:::plan
+```dotenv
+COMPOSE_FILE=compose.yaml:private/apps.json:deploy/compose/caddy.yaml
+WADDLEBY_HOST=pip.example.com
+WADDLEBY_SLACK_CLIENT_ID=replace-with-client-id
+WADDLEBY_SLACK_CLIENT_SECRET=replace-with-client-secret
+# Optional live events
+# WADDLEBY_SLACK_APP_TOKEN=xapp-replace-with-app-level-token
+```
+
+The callback follows from `WADDLEBY_HOST`. With a proxy other than Caddy, set `WADDLEBY_WEB_ORIGIN` to your HTTPS address.
+:::
+
+:::codex
 ```dotenv
 COMPOSE_FILE=compose.yaml:private/apps.json:deploy/compose/caddy.yaml
 WADDLEBY_HOST=pip.example.com
@@ -28,6 +42,7 @@ WADDLEBY_SLACK_CLIENT_SECRET=replace-with-client-secret
 # Optional live events
 # WADDLEBY_SLACK_APP_TOKEN=xapp-replace-with-app-level-token
 ```
+:::
 
 For live events, verify [Socket Mode](https://docs.slack.dev/apis/events-api/using-socket-mode/) is on. Under **Basic Information → App-Level Tokens**, generate a token with `connections:write` and use it for the last variable in the example. Keep secrets out of the public generator and manifest.
 

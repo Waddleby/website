@@ -47,11 +47,22 @@ If you’re using the generator, select **Tools → Google Workspace**. Once the
 
 For manual installs, use the following example in the backend’s private `.env`. Keep existing overlays and include `google` in your [app list](/docs/connectors/#manual-installations).
 
+:::plan
+```dotenv
+COMPOSE_FILE=compose.yaml:private/apps.json:deploy/compose/caddy.yaml
+WADDLEBY_HOST=pip.example.com
+```
+
+The callback follows from `WADDLEBY_HOST`. With a proxy other than Caddy, set `WADDLEBY_WEB_ORIGIN` to your HTTPS address.
+:::
+
+:::codex
 ```dotenv
 COMPOSE_FILE=compose.yaml:private/apps.json:deploy/compose/caddy.yaml
 WADDLEBY_HOST=pip.example.com
 WADDLEBY_GOOGLE_REDIRECT_URI=https://pip.example.com/oauth/google/callback
 ```
+:::
 
 Run these commands to set file permissions. If this is a new server, continue with [Quickstart](/docs/) afterwards.
 

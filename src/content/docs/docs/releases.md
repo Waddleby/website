@@ -2,7 +2,7 @@
 title: "Install the latest release"
 ---
 
-The latest [Waddleby release](https://github.com/Waddleby/backend/releases/tag/WADDLEBY_RELEASE_TAG) includes the web client and Codex. You can run it with Docker Compose on a Linux AMD64 or ARM64 server, or install the packaged Helm chart. Both options use the same backend and agent images.
+The latest [Waddleby release](https://github.com/Waddleby/backend/releases/tag/WADDLEBY_RELEASE_TAG) includes the web client. You can run it with Docker Compose on a Linux AMD64 or ARM64 server, or install the packaged Helm chart. Both options use the same backend and agent images.
 
 The image names for the latest channel are `ghcr.io/waddleby/backend:latest` and `ghcr.io/waddleby/agent:latest`, though the public beta publishes versioned tags only. The Compose installer requires digests and pulls both images from the latest verified archive. Leave those references intact. For a custom build, follow [the source guide](/docs/source/).
 
@@ -28,7 +28,13 @@ Stop if verification fails. The signed checksum file covers both archives and al
 
 ## Docker Compose
 
+:::plan
+Stay in the extracted directory and choose either [local access](/docs/#on-the-docker-host) or [HTTPS](/docs/server/#https-with-caddy). Both use `python3 deploy/install.py`, which pulls the verified images. [Connect ChatGPT](/docs/codex/#sign-in) afterwards. Keep the original directory, project name and overlays, as you'll need them for upgrades.
+:::
+
+:::codex
 Stay in the extracted directory and choose either [local access](/docs/#on-the-docker-host) or [HTTPS](/docs/server/#https-with-caddy). Both use `python3 deploy/install.py`, which pulls the verified images and prompts for Codex sign-in. Keep the original directory, project name and overlays, as you'll need them for upgrades.
+:::
 
 ## Kubernetes
 
@@ -39,6 +45,10 @@ helm pull oci://ghcr.io/waddleby/charts/waddleby --version "${tag#v}"
 ```
 
 ## Upgrade and rollback
+
+:::plan
+**Coming from v0.1.0-beta.11 or earlier?** Several settings are gone. If your `.env` or values still ask for something that no longer exists, the start stops before the database changes and names the setting. See [removed settings](/docs/limits/#upgrading-from-v010-beta11-or-earlier) first. Afterwards, [connect ChatGPT](/docs/codex/#sign-in) once.
+:::
 
 1. Read the release notes and [migration requirements](https://github.com/Waddleby/backend/blob/WADDLEBY_RELEASE_TAG/deploy/README.md). Download and verify the next version in a separate directory. Keep the previous archives, configuration and image digests, then schedule downtime.
 2. Stop writers. For Compose, follow the [paired backup procedure](/docs/content/#paired-backup) and omit its final restart so writers stay stopped. Preserve PostgreSQL, content, broker state, credentials, custom skills, provider registration and settings volumes together, and rehearse restoring them in isolation.
