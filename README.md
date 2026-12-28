@@ -18,6 +18,7 @@ Use `npm run dev` for local authoring. To check the static output, run `docker c
 - Edit the landing page and wizard in `src/pages/`. Scripts and local assets live in `public/assets/`. The landing page uses `home.css` and `home.js`, the wizard uses `site.css`, `configure.css` and `site.js`. Both share `scene.css`. The guides are themed in `src/styles/docs.css`. The text of the landing page demos is in `home.js`.
 - `src/art/bern.svg` is the scene on the landing page and the wizard. Its colours come from the CSS variables in `scene.css`, so one drawing covers every hour. `public/assets/social.jpg` is a 1200 × 630 screenshot of the opening. Replace it when the opening changes.
 - `npm run check` exercises setup combinations, credentials isolation, Compose parsing, shell syntax and ZIP contents. It never starts the assistant. The downloaded setup script helps the owner connect ChatGPT and checks a live reply when they run it.
+- `src/analytics.js` counts visits with [Plausible](https://plausible.io/docs/events-api) at `analytics.infinytum.co`. Only the Pages workflow on `main` sets `WADDLEBY_ANALYTICS=true`, which adds it to every page. It sends fixed values and never reads the setup form. When you change what it sends, update [the privacy note](src/content/docs/docs/privacy.md).
 - The build checks local links, bookmarks, guide navigation, pinned backend versions, search output and the exported file hashes.
 
 ## Follow backend releases

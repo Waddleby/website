@@ -1,0 +1,9 @@
+---
+import backend from '../../backend.lock.json'
+import code from '../analytics.js?raw'
+
+// Only the published build counts visits. Local, preview and pull request builds leave this out.
+const enabled = process.env.WADDLEBY_ANALYTICS === 'true'
+const missing = /^\/404(?:\.html|\/)?$/.test(Astro.url.pathname)
+---
+{enabled && <script is:inline data-version={backend.tag ?? backend.commit.slice(0,7)} data-missing={missing ? '' : undefined} set:html={code} />}
