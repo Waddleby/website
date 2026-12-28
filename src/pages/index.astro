@@ -1,6 +1,7 @@
 ---
 import {download} from '../../backend.lock.json'
 import {scene} from '../art/bern.js'
+import Analytics from '../components/Analytics.astro'
 ---
 <!doctype html>
 <html lang="en">
@@ -25,6 +26,7 @@ import {scene} from '../art/bern.js'
 <link is:inline rel="stylesheet" href="/assets/scene.css">
 <link is:inline rel="stylesheet" href="/assets/home.css">
 <script is:inline src="/assets/home.js" defer></script>
+<Analytics />
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -292,6 +294,7 @@ import {scene} from '../art/bern.js'
       <a href="/configure/">Configuration generator</a>
       <a href="https://github.com/Waddleby/backend">GitHub</a>
       <a href="/docs/help/">Troubleshooting</a>
+      <a href="/docs/privacy/#this-website">Privacy</a>
     </nav>
   </div></div>
 </footer>

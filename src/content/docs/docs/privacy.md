@@ -2,6 +2,8 @@
 title: "Data & privacy"
 ---
 
+This page is about your own Waddleby server. For waddleby.app, see [this website](#this-website).
+
 Your server stores your chat history. To answer you, OpenAI processes your message and the context Pip needs for the reply.
 
 ## What leaves your server
@@ -46,3 +48,21 @@ Keep your password, setup codes and files under `private/` out of logs and messa
 ## Drafts and approvals
 
 The [approval card](/docs/approvals/) controls external changes such as switching on a light. A saved draft stays in Waddleby. To send a message through Gmail, enable sending in the Google connector and review a separate request showing the exact recipient, subject and body. Waddleby cannot make purchases or book trips.
+
+## This website
+
+We count visits to waddleby.app with [Plausible](https://plausible.io/data-policy) on a server we run ourselves. It sets no cookies, and no other trackers run here. Your own Waddleby server is not part of this.
+
+**What you enter in the [setup generator](/configure/) stays in your browser.** Your hostname, choices and generated files are never sent.
+
+| When | What is sent |
+| --- | --- |
+| You open a page | The page address, without anything after `?` or `#`. Campaign tags of a link stay, such as `utm_source`. If you come from a well-known search engine or public site, its name is sent too. Any other referring site is left out, because it could be your own server. |
+| You start the generator | That it was started |
+| You download a setup | That it was downloaded, and for which Waddleby version |
+| You open our GitHub page | That a link was used, and on which page |
+| A page doesn’t exist | That it was missing. The address is included only if it looks like one of these guides |
+
+As with any website, the server also sees your IP address and browser type. Plausible uses them to estimate your location and to count you once a day, and doesn’t save the IP address.
+
+To opt out in this browser, open its developer console on this website and run `localStorage.plausible_ignore = 'true'`. Content blockers work too, and the website doesn’t need Plausible.

@@ -43,6 +43,8 @@ jobs:
         if: steps.release.outputs.skip != 'true'
         env:
           RELEASE_TAG: ${{ steps.release.outputs.tag }}
+          # Count visits in the published site only.
+          WADDLEBY_ANALYTICS: ${{ github.repository == 'Waddleby/website' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
         run: |
           npm ci --ignore-scripts --no-fund --no-audit
           if [[ -n "$RELEASE_TAG" ]]; then

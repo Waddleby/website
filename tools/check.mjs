@@ -172,3 +172,29 @@ const wizard = readFileSync(new URL('../public/assets/configure.js',import.meta.
 for (const id of [...connectionOptions.ids.flatMap(id=>[id,id+'-options']),...[...wizard.matchAll(/get\('([\w-]+)'\)/g)].map(([,id])=>id)])
   assert((page+script).includes('id="'+id+'"'),id)
 console.log('PASS setup form references')
+
+// Runs the visit counter with private values everywhere it could pick one up. The payloads are complete.
+const counter = readFileSync(new URL('../src/analytics.js',import.meta.url),'utf8')
+function visit({url,referrer='',missing}) {
+  const sent=[], listeners={}, {hostname,pathname,search,hash,href} = new URL(url)
+  runInNewContext(counter,{URL,URLSearchParams,localStorage:{},location:{hostname,pathname,search,hash,href},
+    document:{currentScript:{dataset:{version:'v1.2.3',missing}},referrer,title:'pip.private.example',addEventListener:(type,run)=>{listeners[type]=run}},
+    fetch:async (address,options)=>{ sent.push({address,...JSON.parse(options.body)}) }})
+  return {sent,emit:(type,...matches)=>listeners[type]({target:{value:'pip.private.example',href:'https://pip.private.example/',closest:selector=>matches.includes(selector)}})}
+}
+const event = {address:'https://analytics.infinytum.co/api/event',d:'waddleby.app',r:null}
+const setup = visit({url:'https://waddleby.app/configure/?host=pip.private.example&utm_source=pip.private.example#pip.private.example',referrer:'https://pip.private.example/chat'})
+setup.emit('input','#settings')
+setup.emit('input','#settings')
+setup.emit('click')
+setup.emit('click','#download')
+assert.deepEqual(setup.sent,[
+  {...event,n:'pageview',u:'https://waddleby.app/configure/'},
+  {...event,n:'Setup started',u:'https://waddleby.app/configure/'},
+  {...event,n:'Setup downloaded',u:'https://waddleby.app/configure/',p:{version:'v1.2.3'}}
+])
+assert.deepEqual(visit({url:'https://waddleby.app/docs/?utm_source=newsletter&q=private',referrer:'https://www.google.com/search?q=private'}).sent,
+  [{...event,n:'pageview',u:'https://waddleby.app/docs/?utm_source=newsletter',r:'https://www.google.com'}])
+assert.deepEqual(visit({url:'https://waddleby.app/pip.private.example/',missing:''}).sent,[{...event,n:'404',u:'https://waddleby.app/404/'}])
+assert.deepEqual(visit({url:'http://127.0.0.1:4321/configure/'}).sent,[])
+console.log('PASS visit counter sends no entered values')

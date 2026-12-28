@@ -1,6 +1,7 @@
 ---
 import backend from '../../backend.lock.json'
 import {scene} from '../art/bern.js'
+import Analytics from '../components/Analytics.astro'
 ---
 <!doctype html>
 <html lang="en">
@@ -24,6 +25,7 @@ import {scene} from '../art/bern.js'
 <script is:inline src="/assets/compiler.js" defer></script>
 <script is:inline src="/assets/bundle.js" defer></script>
 <script is:inline src="/assets/configure.js" defer></script>
+<Analytics />
 </head>
 <body class="configuring">
 <a class="skip" href="#configure">Skip to generator</a>
@@ -175,6 +177,7 @@ git checkout --detach ${backend.commit}`}</code></pre>
     <button type="button" id="reset-config"><i data-icon="refresh"></i>Start over</button>
     <button type="button" id="show-files" aria-expanded="false" aria-controls="files"><i data-icon="terminal"></i><span>Preview files</span><i data-icon="drop"></i></button>
   </div>
+  <p class="field-text">What you enter stays in this browser. We count visits and downloads without cookies. <a href="/docs/privacy/#this-website">Privacy on this website</a></p>
   <section id="files" tabindex="-1" aria-label="Generated files" hidden>
       <div class="section-line"><h2>Your files</h2><span id="status" role="status"></span></div>
       <div class="editor">

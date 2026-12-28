@@ -31,6 +31,8 @@ for (const file of readdirSync('dist',{recursive:true})) {
   const page = {path, ids:new Set()}
   const html = readFileSync('dist/'+file,'utf8')
   assert.doesNotMatch(html, /WADDLEBY_(RELEASE_TAG|SOURCE_REV)/, 'Unresolved backend version in '+path)
+  // Pull requests and previews must not count visits, and the published site must not miss a page.
+  assert.equal(html.includes('analytics.infinytum.co/api/event'),process.env.WADDLEBY_ANALYTICS === 'true','Visit counter in '+path)
   inspect(parse(html),page)
   pages.set(path,page)
 }
