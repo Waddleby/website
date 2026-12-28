@@ -18,7 +18,7 @@ Use `npm run dev` for local authoring. To check the static output, run `docker c
 - Edit the landing page and wizard in `src/pages/`. Scripts and local assets live in `public/assets/`. The landing page uses `home.css` and `home.js`, the wizard uses `site.css`, `configure.css` and `site.js`. Both share `scene.css`. The guides are themed in `src/styles/docs.css`. The text of the landing page demos is in `home.js`.
 - `src/art/bern.svg` is the scene on the landing page and the wizard. Its colours come from the CSS variables in `scene.css`, so one drawing covers every hour. `public/assets/social.jpg` is a 1200 × 630 screenshot of the opening. Replace it when the opening changes.
 - `npm run check` exercises setup combinations, credentials isolation, Compose parsing, shell syntax and ZIP contents. It never starts the assistant. The downloaded setup script signs in to Codex and checks a live reply when the owner runs it.
-- The build checks generated HTML, local links, headings, canonical URLs, bookmarks, search output and the exported file hashes.
+- The build checks local links, bookmarks, guide navigation, pinned backend versions, search output and the exported file hashes.
 
 ## Follow backend releases
 
