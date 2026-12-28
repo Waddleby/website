@@ -17,7 +17,7 @@ Use `npm run dev` for local authoring. To check the static output, run `docker c
 - Write guides in `src/content/docs/docs/` and add each page to one sidebar group in `src/navigation.mjs`. Each tab opens its first guide. Previous and next links stay in that tab and skip the setup generator. Record section moves in `src/moved.json` and update historic single-page bookmarks in `src/legacy.json`.
 - Edit the landing page and wizard in `src/pages/`. Scripts and local assets live in `public/assets/`. The landing page uses `home.css` and `home.js`, the wizard uses `site.css`, `configure.css` and `site.js`. Both share `scene.css`. The guides are themed in `src/styles/docs.css`. The text of the landing page demos is in `home.js`.
 - `src/art/bern.svg` is the scene on the landing page and the wizard. Its colours come from the CSS variables in `scene.css`, so one drawing covers every hour. `public/assets/social.jpg` is a 1200 × 630 screenshot of the opening. Replace it when the opening changes.
-- `npm run check` exercises setup combinations, credentials isolation, Compose parsing, shell syntax and ZIP contents. It never starts the assistant. The downloaded setup script signs in to Codex and checks a live reply when the owner runs it.
+- `npm run check` exercises setup combinations, credentials isolation, Compose parsing, shell syntax and ZIP contents. It never starts the assistant. The downloaded setup script helps the owner connect ChatGPT and checks a live reply when they run it.
 - The build checks local links, bookmarks, guide navigation, pinned backend versions, search output and the exported file hashes.
 
 ## Follow backend releases
@@ -26,7 +26,11 @@ The Pages workflow checks [backend releases](https://github.com/Waddleby/backend
 
 A scheduled run compares the website revision and immutable tag with [the deployed versions](https://waddleby.app/versions.json). Unchanged runs skip installation and publishing. A new release refreshes source profiles, API and environment references, download links and architecture assets. The website owns the installation and operating guides. Markdown links and code blocks resolve `WADDLEBY_RELEASE_TAG` to the latest download and `WADDLEBY_SOURCE_REV` to the generator commit at build time. The generator stamps each bundle with its exact source commit. Lookup, export or validation failures stop publication and leave the previous deployment in place. Re-run the Website workflow on main to retry.
 
-Pull requests and merge groups test the checked-in snapshot without a release lookup. To reproduce a release build, fetch the published tag in a trusted backend checkout, run `npm run sync -- ../backend "refs/tags/$tag"` and run the checks above.
+Pull requests and merge groups test the checked-in snapshot without a release lookup. It can be newer than the latest release, so a change for the next one can merge early.
+
+The site supports the latest release and the next one. Up to v0.1.0-beta.11 the agent ran Codex, later versions use the ChatGPT plan. The sync script records this as `codex` in `backend.lock.json`. The generator reads it, and guides put text for one side in a `:::codex` or `:::plan` block. Once a release without Codex is published, delete the `:::codex` blocks and everything that checks `codex`.
+
+To reproduce a release build, fetch the published tag in a trusted backend checkout, run `npm run sync -- ../backend "refs/tags/$tag"` and run the checks above.
 
 ## Update the checked-in backend snapshot
 

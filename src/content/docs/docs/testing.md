@@ -2,7 +2,13 @@
 title: "Local testing"
 ---
 
+:::plan
+Try the whole setup on your Mac with Docker Desktop, or on a Linux host. Connect ChatGPT when setup asks you to. It uses port 8080 on your computer for a moment, so keep that port free.
+:::
+
+:::codex
 Try the whole setup on your Mac with Docker Desktop, or on a Linux host. Sign in to ChatGPT when setup prompts you.
+:::
 
 ## Keep your existing server separate
 
@@ -36,7 +42,7 @@ Once you see HTTP 204, trust the [public root](/docs/server/#https-with-caddy). 
 
 ## Check AI and delivery
 
-Set a short quiet window when generating your test bundle. Check that Pip’s reply appears in the conversation.
+Under **Settings → Your Day**, set quiet hours that end in a few minutes. Check that Pip’s reply appears in the conversation.
 
 > Remind me in two minutes to pack my tram pass.
 

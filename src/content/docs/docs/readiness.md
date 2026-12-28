@@ -18,9 +18,17 @@ To build from source you need Git, Python 3 and Docker with Compose v2.24.4 or n
 python3 deploy/install.py
 ```
 
+:::plan
+The installer validates the selected services and mounts, prepares credentials, builds or pulls images and starts the stack. It doesn’t send a test prompt, but finishing onboarding and enabling integrations can use your provider quota.
+
+For a local test without a ChatGPT plan, set the owner password in the browser and stop at the ChatGPT step. You can [connect it later](/docs/codex/#sign-in).
+:::
+
+:::codex
 The installer validates the selected services and mounts, prepares credentials, builds or pulls images, prompts for Codex device sign-in and starts the stack. Never share the device code. The installer doesn’t send a test prompt, but finishing onboarding and enabling integrations can use your provider quota.
 
 For a local test without provider sign-in use `python3 deploy/install.py --skip-login`. Set the owner password in the browser, then stop at the ChatGPT step. To continue later, run `docker compose exec agent codex login --device-auth` and retry the step. The separate plan provider has its own sign-in flow.
+:::
 
 For manual connectors, prepare your [complete app list](/docs/connectors/#manual-installations) first, including any credential files, and add `private/apps.json` to your Compose selection. If you downloaded the website generator ZIP, follow its `setup.sh` instructions instead. That script checks one live model reply.
 
@@ -34,7 +42,7 @@ Diagnostics don’t read external accounts. Even if the stack is healthy, you st
 | --- | --- |
 | Docker or Compose unavailable | Check `docker info`, `docker compose version` and the selected Linux context. |
 | Existing database | Keep the project name and original secrets. Use [Backups & upgrades](/docs/operations/). Never use `down -v` to retry. |
-| Setup interrupted before sign-in | Run the device login command above. Resume a prepared fresh install with `docker compose up -d --no-build --wait`. |
+| Setup interrupted before sign-in | [Sign in to ChatGPT](/docs/codex/#sign-in). Resume a prepared fresh install with `docker compose up -d --no-build --wait`. |
 | Port occupied | Set a free `WADDLEBY_PORT` in the private `.env` for loopback access. Update local callback URLs as needed. |
 | Connector settings return 503 | Check chat, worker and NATS. For a separate gateway, check its health and verify its credentials match the broker permissions. |
 | Migration, worker or API unhealthy | Check `docker compose ps -a` and inspect logs for the failed service privately. Verify the database and content volume belong to the same backup. |

@@ -19,7 +19,7 @@ On a phone, check the [HTTPS address](/docs/server/#https-with-caddy) and certif
 
 ## A reply fails or stays queued
 
-Complete [Codex setup](/docs/codex/) and send a new question. If a reply fails, inspect the service logs locally.
+[Connect ChatGPT](/docs/codex/) and send a new question. If a reply fails, inspect the service logs locally.
 
 ```sh
 docker compose logs --tail 30 worker agent chat

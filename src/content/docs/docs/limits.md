@@ -11,8 +11,31 @@ After you enable an account, review Activity. Allow only the reads you need and 
 - `WADDLEBY_SCHEDULED_AI=false` pauses scheduled AI work such as follow-ups, recurring tasks and research. Simple reminders still arrive.
 - `WADDLEBY_CONNECTOR_CHECKS=false` pauses automatic checks of your connected apps.
 - Neither has a daily quota. Pip decides what is worth a notification, and Activity shows how much ran today.
-- Hosted screening has a separate `WADDLEBY_TRIAGE_MONTHLY_TOKENS` allowance, defaulting to 50000000. Once you use up the allowance, Waddleby skips hosted scoring. Ordinary inference may continue. By default, Waddleby groups updates locally.
+- [Screening with a provider](/docs/settings-guide/#screen-routine-changes) has a separate `WADDLEBY_TRIAGE_MONTHLY_TOKENS` allowance, defaulting to 50000000. Once you use up the allowance, Waddleby skips the scoring. Your own server has no allowance. Ordinary inference may continue. By default, Waddleby groups updates locally.
 - Voice, direct chats, research, onboarding and background memory work can use other provider allowances. Use provider-side spending controls where available. No single Waddleby setting limits all spending.
+
+:::plan
+### Upgrading from v0.1.0-beta.11 or earlier
+
+If you used the generator, download a new bundle. Then delete these lines from `.env`. A value that asks for what Waddleby now always does only logs a warning. Any other value stops the start before the database changes.
+
+| Removed setting | What happens now |
+| --- | --- |
+| `WADDLEBY_QUIET_HOURS` | 22:00 to 07:00 until you choose your own under **Settings → Your Day**. |
+| `WADDLEBY_MCP_SERVERS` | Add the servers again under [**Connectors**](/docs/mcp/) and allow their tools. |
+| `WADDLEBY_GOOGLE_REDIRECT_URI`, `WADDLEBY_SLACK_REDIRECT_URI` | The callbacks follow from your web address. They still work in this release if they match it. |
+| `WADDLEBY_BUSY_UPDATES` | An update that matters can interrupt a reply or join the conversation as a quiet note. |
+| `WADDLEBY_WAKE_PATTERNS` | Pip always learns which Home Assistant changes are familiar. |
+| `WADDLEBY_INVESTIGATION_MODE` | Follow-up checks search your connected apps and never your messages. |
+| `WADDLEBY_BOOKING_MODE` | Bookings are only compared for the report in Activity. |
+| `WADDLEBY_PLAN_BACKGROUND` | Background work always runs on your ChatGPT plan. The two switches above and pausing in the app still stop it. |
+| `WADDLEBY_MODELS_…_SPEED` | Calls and quick web questions use the priority tier. Nothing else does. |
+| `WADDLEBY_LIVE_VOICE` | Calls are on while `WADDLEBY_LIVE_VOICE_API_KEY` is set. |
+| `WADDLEBY_APNS_TEAM` | Now `WADDLEBY_APPLE_TEAM`. The old name still works. |
+| `WADDLEBY_LAN_…` and `deploy/compose/lan.yaml` | Use [Caddy](/docs/server/#https-with-caddy) instead. It can issue its own certificate. |
+
+With Helm, set `connectors.google` and `connectors.slack` to `true` instead of the two redirect values. If background work was off, the upgrade stops until you set `planBackground: true` to agree.
+:::
 
 ### Upgrading from v0.1.0-beta.5 or earlier
 

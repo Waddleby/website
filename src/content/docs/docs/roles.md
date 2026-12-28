@@ -2,7 +2,7 @@
 title: "Agent roles and glossary"
 ---
 
-Pip is the assistant you talk to and one of six roles that share an installation and provider account. Each role gets the context for its task. You can change the model each one uses in [Codex setup](/docs/codex/#choose-a-model).
+Pip is the assistant you talk to and one of six roles that share an installation and provider account. Each role gets the context for its task. You can [change the model each one uses](/docs/codex/#choose-a-model).
 
 | Role | What it does |
 | --- | --- |

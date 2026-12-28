@@ -49,7 +49,13 @@ docker compose ps
 curl -i https://pip.example.com/readyz
 ```
 
+:::plan
+Check that the migration job exited successfully. Once you get HTTP 204, [connect ChatGPT at a local address](/docs/codex/#sign-in) and [finish enrollment](/docs/#first-sign-in). If the certificate is pending, check Caddy’s logs, DNS and TCP 443.
+:::
+
+:::codex
 Check that the migration job exited successfully. Once you get HTTP 204, [finish enrollment](/docs/#first-sign-in). If the certificate is pending, check Caddy’s logs, DNS and TCP 443.
+:::
 
 ## Choose a port
 
@@ -57,4 +63,4 @@ Keep 443 for automatic public certificates. If you use a private CA, you can cho
 
 ## How work moves
 
-The Go service stores chat history in PostgreSQL. The worker and Codex agent exchange work and streaming updates over NATS. Separate conversations can run in parallel. A follow-up to an active conversation can steer the current reply.
+The Go service stores chat history in PostgreSQL. The worker and agent exchange work and streaming updates over NATS. Separate conversations can run in parallel. A follow-up to an active conversation can steer the current reply.

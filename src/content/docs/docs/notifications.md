@@ -26,7 +26,7 @@ Set [work hours and recurring briefs](/docs/routines/) or review [account pollin
 
 Pip can bring together a scheduling conflict, an incoming update and a promise you made. Any suggested draft stays unsent. Select a preparation action to put a request in your composer so you can edit or send it.
 
-Set your local time zone and the first quiet window in the [generator](/configure/). From v0.1.0-beta.9, quiet hours you choose in Settings replace it, and your phones follow the same hours. You can turn them off for one device in its notification settings. Routine alerts, reminders and useful check results wait until the window ends. Then Chat collects the highlights, links to updated topics and counts actions still waiting for approval. You can always open a pending request yourself.
+Set your local time zone in the [generator](/configure/). Quiet hours are 22:00 to 07:00 until you choose your own under **Settings → Your Day**, and your phones follow the same hours. You can turn them off for one device in its notification settings. Routine alerts, reminders and useful check results wait until the window ends. Then Chat collects the highlights, links to updated topics and counts actions still waiting for approval. You can always open a pending request yourself.
 
 The daily brief combines overnight changes, upcoming reminders, pending decisions and recent progress. Open a linked task, check the suggested next step or review a proposed action in Chat. When quiet hours are off, the planning section starts at 08:00 local time. Topic research stays in its conversation, and you can open saved reports there or in Tasks and export them as Markdown.
 

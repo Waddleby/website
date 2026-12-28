@@ -11,21 +11,18 @@ const script = ['compose-profile','models','connections','compiler','bundle'].ma
   readFileSync(new URL('../public/assets/'+path+'.js',import.meta.url),'utf8')).join('\n')
 const {composeProfile,connectionOptions,makeSetup,setupBundle} = runInNewContext(
   script+'\n;({composeProfile,connectionOptions,makeSetup,setupBundle})',{Blob,TextEncoder,URL})
-const defaults = {host:'pip.example.com',port:443,zone:'Europe/Zurich',quiet:'22:00-07:00',total:4,reserved:1,
-  servers:[]}
-const server = {name:'library',url:'https://example.org/mcp',tools:['search','read_item'],bearer:true}
-const sample = {host:'pip.test',internalTLS:true,port:18387,zone:'America/New_York',quiet:'00:00-00:00',scheduledAI:false,connectorChecks:false,total:8,reserved:3,
-  investigations:'history',servers:[server,{...server,name:'help',bearer:false}]}
+const defaults = {host:'pip.example.com',port:443,zone:'Europe/Zurich',total:4,reserved:1}
+const sample = {host:'pip.test',internalTLS:true,port:18387,zone:'America/New_York',scheduledAI:false,connectorChecks:false,total:8,reserved:3}
 const push = {team:'T123456789',key:'K123456789',topic:'org.example.Waddleby',sandbox:true}
-const local = {kind:'model',mode:'filter',model:'example:7b',temperature:0.2,endpoint:'http://inference:8900/v1/chat/completions'}
+const local = {kind:'model',mode:'filter',model:'example:7b',temperature:0.2,endpoint:'http://inference:8900/v1'}
+const provider = {kind:'provider',mode:'shadow',model:'vendor/small',temperature:0,budget:9000,endpoint:'https://models.example.org/api/v1'}
 const hosted = {kind:'triage',mode:'shadow',model:'decision-model',budget:12000}
 const models = {
-  pip:{model:'vendor/custom:v3',speed:'standard',effort:'medium'},
-  robin:{model:'gpt-6.2-sol'},wren:{speed:'priority'},kite:{effort:'xhigh'},
-  'kite-complex':{effort:'off'},owl:{speed:'ultrafast'},lark:{effort:'persistent'}
+  pip:{model:'vendor/custom:v3',effort:'medium'},'kite-complex':{effort:'off'},lark:{effort:'persistent'}
 }
 const env = {PATH:process.env.PATH,HOME:process.env.HOME,WADDLEBY_SLACK_CLIENT_ID:'001.01',
-  WADDLEBY_SLACK_CLIENT_SECRET:'synthetic-secret',WADDLEBY_SLACK_APP_TOKEN:'xapp-synthetic'}
+  WADDLEBY_SLACK_CLIENT_SECRET:'synthetic-secret',WADDLEBY_SLACK_APP_TOKEN:'xapp-synthetic',
+  WADDLEBY_LIVE_VOICE_API_KEY:'synthetic-voice',WADDLEBY_DECISIONS_API_KEY:'synthetic-decisions',WADDLEBY_TRIAGE_API_KEY:'synthetic-triage'}
 
 // Exercise only the version guard. Never run setup or contact a model.
 const checkout=mkdtempSync(join(tmpdir(),'waddleby-guard-'))
@@ -50,14 +47,15 @@ const feeds = connectionOptions.ids.map(id=>({id}))
 for (const [name,options] of Object.entries({
   defaults,
   'private network':sample,
-  'Home Assistant and local screening':{...defaults,ha:true,investigations:'off',screening:local},
-  push:{...defaults,push},
-  everything:{...sample,connectorChecks:true,ha:true,push,voice:true,feeds,models,batchSeconds:300,patterns:'observe',screening:hosted}
+  'Home Assistant and local screening':{...defaults,ha:true,screening:local},
+  // Backends up to v0.1.0-beta.11 cannot use another screening provider.
+  push:{...defaults,push,screening:composeProfile.codex?undefined:provider},
+  everything:{...sample,connectorChecks:true,ha:true,push,voice:true,feeds,models,batchSeconds:300,screening:hosted}
 })) {
   const output = makeSetup(composeProfile,options)
   execFileSync('sh',['-n'],{input:output.setup})
   const {services} = JSON.parse(execFileSync('docker',['compose','--env-file','/dev/null','--profile','maintenance','-f','-','config','--format','json'],{env,input:output.compose}))
-  const {chat,gateway,worker,agent,caddy,triage,archive,dump} = services
+  const {chat,gateway,worker,agent,caddy,triage,archive,dump,migrate} = services
   const origin = 'https://'+options.host+(options.port===443?'':':'+options.port)
   const sources = service => (service.secrets??[]).map(s=>s.source)
   const has = (service,values) => {
@@ -75,26 +73,29 @@ for (const [name,options] of Object.entries({
   has(caddy,{HOST:options.host,CADDY_TLS:options.internalTLS?'tls internal':''})
   assert(output.setup.includes('-fsSi '+(options.internalTLS?'--cacert ./Waddleby-root.crt ':'')+origin+'/readyz'),name)
 
-  for (const service of [worker,chat]) has(service,{TIMEZONE:options.zone,QUIET_HOURS:options.quiet,
+  for (const service of [worker,chat]) has(service,{TIMEZONE:options.zone,
     SCHEDULED_AI:String(options.scheduledAI??true),CONNECTOR_CHECKS:String(options.connectorChecks??true)})
   for (const service of [worker,agent]) has(service,{INFERENCE_MAX_CONCURRENT:String(options.total)})
-  has(worker,{INTERACTIVE_RESERVED:String(options.reserved),BOOKING_MODE:'shadow',INVESTIGATION_MODE:options.investigations??'sources',
-    WAKE_PATTERNS:options.patterns??'adaptive',TRIAGE_WINDOW:(options.batchSeconds??120)+'s',TRIAGE_MODE:options.screening?.mode??'local'})
-  has(chat,{WEB_ORIGIN:origin,LIVE_VOICE:options.voice?'true':undefined,APNS_TOPIC:options.push?.topic})
+  has(worker,{INTERACTIVE_RESERVED:String(options.reserved),
+    TRIAGE_WINDOW:(options.batchSeconds??180)+'s',TRIAGE_MODE:options.screening?.mode??'local'})
+  has(chat,{WEB_ORIGIN:origin,LIVE_VOICE_API_KEY:options.voice?env.WADDLEBY_LIVE_VOICE_API_KEY:undefined,APNS_TOPIC:options.push?.topic,
+    [composeProfile.codex?'APNS_TEAM':'APPLE_TEAM']:options.push?.team})
   has(gateway,{TIMEZONE:options.zone,CONNECTIONS_HOMEASSISTANT:options.ha?'true':undefined})
-  assert.deepEqual(JSON.parse(gateway.environment.WADDLEBY_MCP_SERVERS),options.servers,name)
+  // The migration refuses to start if a removed setting still has a value.
+  assert.deepEqual(Object.entries(migrate.environment??{}).filter(([,value])=>value),[],name)
+  // The two agents sign in differently, and a wrong command ends the setup.
+  assert.equal(output.setup.includes('codex login'),agent.volumes.some(v=>v.source==='codex_home'),name)
 
   // Credentials reach the one service that uses them.
-  assert.deepEqual(sources(gateway).filter(s=>s!=='bus_gateway').sort(),
-    [...options.feeds?['google_oauth']:[],...options.servers.filter(s=>s.bearer).map(s=>'mcp_'+s.name)],name)
+  assert.deepEqual(sources(gateway).filter(s=>s!=='bus_gateway'),options.feeds?['google_oauth']:[],name)
   assert.equal(sources(chat).includes('apns_key'),!!options.push,name)
   // Compose writes an attached network as null, so check the key.
   for (const service of [gateway,agent]) assert(!('db' in service.networks),name)
-  assert(agent.volumes.some(v=>v.read_only && v.target===agent.environment.WADDLEBY_SKILLS_DIR),name)
+  assert(agent.volumes.some(v=>v.read_only && v.target==='/opt/waddleby/skills'),name)
   for (const [owner,credentials] of Object.entries({
-    gateway:/mcp_|bus_gateway|google_oauth|accounts_|WADDLEBY_(?:SLACK|GOOGLE|CONNECTIONS)_/,
+    gateway:/bus_gateway|google_oauth|accounts_|WADDLEBY_(?:SLACK|GOOGLE|CONNECTIONS)_/,
     chat:/apns_key|LIVE_VOICE_API_KEY/,
-    triage:/DECISIONS_API_KEY/
+    triage:/DECISIONS_API_KEY|TRIAGE_API_KEY/
   })) for (const [key,service] of Object.entries(services)) {
     if (key!==owner) assert.doesNotMatch(JSON.stringify(service),credentials,name+': '+key)
   }
@@ -109,18 +110,22 @@ for (const [name,options] of Object.entries({
 
   if (options.screening===local) {
     has(worker,{TRIAGE_SELF_HOSTED:'true'})
-    has(triage,{TRIAGE_ENDPOINT:local.endpoint,TRIAGE_MODEL:local.model,TRIAGE_TEMPERATURE:'0.2'})
+    has(triage,{TRIAGE_ENDPOINT:local.endpoint+'/chat/completions',TRIAGE_MODEL:local.model,TRIAGE_TEMPERATURE:'0.2'})
   }
   if (options.screening===hosted) {
     has(worker,{TRIAGE_MONTHLY_TOKENS:'12000'})
-    has(triage,{DECISIONS_MODEL:hosted.model,DECISIONS_API_KEY:''})
+    // Event text goes to the chosen service only, even if .env holds the key of another one.
+    has(triage,{DECISIONS_MODEL:hosted.model,DECISIONS_API_KEY:env.WADDLEBY_DECISIONS_API_KEY,TRIAGE_ENDPOINT:undefined,TRIAGE_API_KEY:undefined})
   }
-  if (options.models) has(agent,Object.fromEntries(Object.entries({PIP_MODEL:'vendor/custom:v3',PIP_SPEED:'standard',PIP_EFFORT:'medium',ROBIN_MODEL:'gpt-6.2-sol',
-    WREN_SPEED:'priority',KITE_EFFORT:'xhigh',KITE_COMPLEX_EFFORT:'off',OWL_SPEED:'ultrafast',LARK_EFFORT:'persistent'}).map(([key,want])=>['MODELS_'+key,want])))
-  if (options.voice) has(chat,{LIVE_VOICE_API_KEY:''})
+  if (options.screening===provider) {
+    has(worker,{TRIAGE_MONTHLY_TOKENS:'9000',TRIAGE_SELF_HOSTED:undefined})
+    has(triage,{TRIAGE_ENDPOINT:provider.endpoint+'/chat/completions',TRIAGE_MODEL:provider.model,TRIAGE_API_KEY:env.WADDLEBY_TRIAGE_API_KEY,DECISIONS_API_KEY:undefined})
+  }
+  if (options.models) has(agent,Object.fromEntries(Object.entries({PIP_MODEL:'vendor/custom:v3',PIP_EFFORT:'medium',
+    KITE_COMPLEX_EFFORT:'off',LARK_EFFORT:'persistent'}).map(([key,want])=>['MODELS_'+key,want])))
   if (options.feeds) {
     has(gateway,{SLACK_CLIENT_ID:env.WADDLEBY_SLACK_CLIENT_ID,SLACK_CLIENT_SECRET:env.WADDLEBY_SLACK_CLIENT_SECRET,SLACK_APP_TOKEN:env.WADDLEBY_SLACK_APP_TOKEN,
-      GOOGLE_REDIRECT_URI:origin+'/oauth/google/callback',SLACK_REDIRECT_URI:origin+'/oauth/slack/callback'})
+      ...composeProfile.codex?{GOOGLE_REDIRECT_URI:origin+'/oauth/google/callback',SLACK_REDIRECT_URI:origin+'/oauth/slack/callback'}:{WEB_ORIGIN:origin}})
     for (const {id} of feeds) if (id!=='google') has(gateway,{['CONNECTIONS_'+id.toUpperCase()]:'true'})
     assert.deepEqual(JSON.parse(output.slack).oauth_config.redirect_urls,[origin+'/oauth/slack/callback'])
     assert.match(output.setup,/Discord.*account termination/)
@@ -137,13 +142,11 @@ console.log('PASS Compose profiles, credential isolation, shell syntax and ZIP c
 // Values the owner types. They end up in YAML, a shell script or a bill.
 for (const [field,changes] of [
   ['host',{host:'bad.com\n  foo: bar'}],['host',{host:'bad.example; echo test'}],['host',{host:'pip.local'}],
-  ['port',{port:8081}],['port',{port:0}],['start',{quiet:'25:00-07:00'}],['total',{total:33}],['reserved',{reserved:4}],
-  ['mcp0-name',{servers:[{...server,name:'two words'}]}],['mcp1-name',{servers:[server,server]}],
-  ['mcp0-tools',{servers:[{...server,tools:['x','x']}]}],['mcp0-url',{servers:[{...server,url:'http://example.org'}]}],
-  ['mcp0-url',{servers:[{...server,url:'https://example.org/?key=example'}]}],['mcp0-url',{servers:[{...server,url:'https://name@example.org'}]}],
+  ['port',{port:8081}],['port',{port:0}],['total',{total:33}],['reserved',{reserved:4}],
   ['push-key',{push:{...push,key:'not an ID'}}],['agent-pip-custom',{models:{pip:{model:'bad name'}}}],
   ['screen-temp',{screening:{...local,temperature:4}}],['screen-endpoint',{screening:{...local,endpoint:'http://test.invalid/?key=1'}}],
-  ['screen-budget',{screening:{...hosted,budget:-1}}]
+  ['screen-endpoint',{screening:{...local,endpoint:'http://name@test.invalid/v1'}}],['screen-budget',{screening:{...hosted,budget:-1}}],
+  [composeProfile.codex?'screening':'screen-endpoint',{screening:{...provider,endpoint:'http://models.example.org/api/v1'}}]
 ]) assert.throws(()=>makeSetup(composeProfile,{...defaults,...changes}),{field},JSON.stringify(changes))
 console.log('PASS invalid inputs')
 

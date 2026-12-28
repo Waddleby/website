@@ -2,12 +2,13 @@
 title: "Owner API v1"
 ---
 
-This table follows the [generator source revision](/configure/). For a packaged server, select its release tag on GitHub. Use the [client contract](https://github.com/Waddleby/backend/tree/1de262e72260624991aea5891718ff8eb6fd4f8d/contracts/client/v1/) for authentication, WebSocket requests, error handling and test vectors. The [OpenAPI specification](https://github.com/Waddleby/backend/blob/1de262e72260624991aea5891718ff8eb6fd4f8d/contracts/client/v1/openapi.json) defines the HTTP operations.
+This table follows the [generator source revision](/configure/). For a packaged server, select its release tag on GitHub. Use the [client contract](https://github.com/Waddleby/backend/tree/17193e6fc882960b0f408811998362f8849e78ad/contracts/client/v1/) for authentication, WebSocket requests, error handling and test vectors. The [OpenAPI specification](https://github.com/Waddleby/backend/blob/17193e6fc882960b0f408811998362f8849e78ad/contracts/client/v1/openapi.json) defines the HTTP operations.
 
 | Method | Path | Operation |
 | --- | --- | --- |
 | `POST` | `/v1/settings/journeys` | travel |
-| `POST` | `/v1/settings/review` | deviceReview |
+| `GET` | `/v1/settings/map` | mapAccess |
+| `POST` | `/v1/settings/coding` | shareCodingProjects |
 | `POST` | `/v1/settings/home` | shareHomeDevices |
 | `POST` | `/v1/settings/people` | reviewPeople |
 | `POST` | `/v1/settings/meet` | meetTranscript |
@@ -49,9 +50,11 @@ This table follows the [generator source revision](/configure/). For a packaged 
 | `POST` | `/v1/chat/side/{panel}/keep` | keepSide |
 | `POST` | `/v1/chat/memory` | memoryChange |
 | `GET` | `/v1/chat/today` | planToday |
-| `GET` | `/v1/chat/decisions` | decisionsList |
+| `POST` | `/v1/chat/prompts` | promptDecide |
+| `GET` | `/v1/chat/prompts/{id}` | promptGet |
 | `GET` | `/v1/chat/records` | recordsList |
 | `GET` | `/v1/chat/documents/{id}` | documentGet |
+| `GET` | `/v1/chat/work/{id}` | workGet |
 | `GET` | `/v1/chat/investigations/{id}` | investigationGet |
 | `GET` | `/v1/chat/sources/{id}` | sourcesList |
 | `GET` | `/v1/chat/trace/{id}` | traceGet |
@@ -66,4 +69,10 @@ This table follows the [generator source revision](/configure/). For a packaged 
 | `POST` | `/v1/chat/voice/preview` | voicePreview |
 | `GET` | `/v1/chat/voice` | voiceStatus |
 | `POST` | `/v1/chat/voice` | voiceStart |
+| `GET` | `/v1/chat/browser` | browserStatus |
+| `GET` | `/v1/chat/browser/runs/{id}` | browserRun |
+| `POST` | `/v1/chat/browser/runs/{id}/message` | browserMessage |
+| `POST` | `/v1/chat/browser/runs/{id}/form` | browserForm |
+| `GET` | `/v1/chat/browser/runs/{id}/pictures/{n}` | browserPicture |
+| `GET` | `/v1/chat/browser/socket` | browserSocket |
 | `GET` | `/v1/chat/socket` | chatSocket |

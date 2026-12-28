@@ -2,29 +2,59 @@
 title: Background checks and limits
 ---
 
-Open **Routine → Advanced** to control how Pip reviews updates from [connected accounts](/docs/events/), including which records reach the model and how often Pip interrupts you.
+Learn how Pip reviews updates from [connected accounts](/docs/events/), which records reach the model and how often Pip interrupts you.
 
 ## How Pip investigates a change
-
-In **Routine → Advanced**, local rules are on by default. You can optionally compare or filter routine changes with `WADDLEBY_DECISIONS_API_KEY` in your Compose environment or a self-hosted model. Compare first to see how suggestions line up with the agent. Critical events bypass screening.
 
 After local filtering, Pip considers your rules, saved preferences, memories and active topics. A quick check can dismiss a change, keep it for comparison for up to 24 hours, pass it to a topic, save it for a brief, or alert you. A new contribution can also steer work already underway in that topic.
 
 When a second look could change your next step, Pip can search recent local snapshots from connected sources (for example, a merged GitHub pull request might resolve a Linear issue). Open any proposed comment to check the exact wording and the records behind it. Nothing is posted until you approve that action.
 
-## Choose which records to include
+## Which records are included
 
-In **Routine → Advanced**, choose the investigation scope. By default it covers eligible Google, GitHub, Linear, Notion and selected Home Assistant summaries, and matching records can be sent to your configured model. Recent Main Chat is opt-in and includes short excerpts from up to 50 of your completed messages after the last memory reset. One check only uses a single assessment with the existing suggestions and saved preferences. Meeting reminders use only the calendar in this mode. Snapshots can be incomplete and Pip can miss a connection.
+A second look covers eligible Google, GitHub, Linear, Notion and selected Home Assistant summaries, and matching records can be sent to your configured model. It doesn’t search your messages. Snapshots can be incomplete and Pip can miss a connection.
+
+## Screen routine changes
+
+Local rules are on by default and call no other model. In the [generator](/configure/), you can add a screening model under **Routine → Advanced**. It votes on routine changes before Pip looks at them. Critical events always skip it.
+
+:::plan
+| Choice | Where the events go | Set on your server |
+| --- | --- | --- |
+| OpenAI Decisions | OpenAI, billed separately from your ChatGPT plan | `WADDLEBY_DECISIONS_API_KEY` |
+| Another provider | The provider you enter, such as OpenRouter. Any service with OpenAI-compatible chat completions works | `WADDLEBY_TRIAGE_API_KEY` |
+| Your own server | Your address, such as Ollama, vLLM or LM Studio | `WADDLEBY_TRIAGE_API_KEY`, only if your server needs one |
+
+**What it receives.** The event text, source and resource IDs, matching feedback and rules, your local time, whether quiet hours are on and up to 12 topic names. This can include private data from every connected app, so choose a service you trust with it. Events go only to the one you choose, never to a second one.
+
+**Start with Compare only.** The model then votes, but nothing changes for you. **Skip what’s clearly routine** acts on its votes. Models differ a lot, and a small one can drop events that matter. Other providers and your own server report no confidence, so in this mode their votes always count.
+
+**Address and model.** Enter an address that ends in `/v1`, or the full chat completions address. Plain `http://` works only for private addresses. The model has 20 seconds to vote on up to 24 events, so pick a fast one without long reasoning. Give your own server room for at least 16,000 tokens of context.
+
+**Keys** belong in the private `.env` on your server. The generator never asks for one. If screening fails, Pip checks the events as usual.
+
+For a manual installation, add one overlay to `COMPOSE_FILE` before Caddy: `deploy/compose/triage.yaml` for OpenAI or another provider, or `deploy/compose/model.yaml` for your own server. Both start with Compare only.
+
+```dotenv
+WADDLEBY_TRIAGE_API_KEY=your-provider-key
+WADDLEBY_TRIAGE_ENDPOINT=https://openrouter.ai/api/v1
+WADDLEBY_TRIAGE_MODEL=vendor/model
+```
+:::
+
+:::codex
+Choose OpenAI Decisions with `WADDLEBY_DECISIONS_API_KEY` in your private Compose environment, or a model on your own server. Either one receives event text, resource IDs, matching rules and topic names, which can include private data from every connected app. Start with **Compare only** to see how its suggestions line up with the agent.
+:::
 
 ## Check the results
 
 In **Activity → How updates were checked**, compare quick checks with investigations, reported tokens and typical time per call.
 
-Booking comparison runs locally. With `WADDLEBY_BOOKING_MODE=shadow`, Pip compares records that share a reservation reference without surfacing a separate alert. Set `active` to surface conflicts or `off` to stop comparing (ordinary checks continue). This is separate from optional hosted screening, which can send event details to a provider and incur charges.
+Pip also compares bookings that share a reservation reference. This runs on your server and only appears in this report.
 
 ## Time and limits
 
-By default, Pip groups routine changes for two minutes after each connector's own timing rules. Adjust the window in **Routine → Advanced**.
+By default, generated installations group routine changes for three minutes after each connector's own timing rules. Adjust the window in **Routine → Advanced**.
 
 Connectors can mark a change as critical, sending it straight to Pip for its own check (though your pause and mute choices still apply). Pip separately decides whether it warrants an alert during quiet hours, and every external change still needs your approval.
 

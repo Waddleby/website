@@ -15,7 +15,7 @@ Your server stores your chat history. To answer you, OpenAI processes your messa
 | Custom voices | OpenAI receives a voice description and stores the generated voice. | Choose a stock voice if you don’t want OpenAI to create a new one. Review [voice settings](/docs/voice/) before generating one. |
 | Meeting recaps | The model provider receives reviewed notes or an automatically retrieved transcript. | Recaps are saved on the server. Disable automatic recaps under **After meetings** or choose **Keep on Mac** for local notes. |
 | Connected accounts | Connected services receive permitted requests. Selected updates and evidence can go to the model provider. | Revoke scheduled reads or disconnect the account. Earlier messages and records remain. |
-| Hosted screening | When enabled, the scoring provider receives selected event details. | Choose local rules in **Routine → Advanced**. Later AI investigations can still share context. |
+| Screening | Off by default. If you [add a screening model](/docs/settings-guide/#screen-routine-changes), OpenAI, the provider you enter or your own server receives event text, resource IDs, matching rules and topic names. | Choose local rules in the generator’s **Routine → Advanced**. Later AI checks can still share context. |
 | Public research | Search providers can receive the question and any enabled travel filters. | Review the public question and disable automatic filters to omit those details. Reports remain in the topic. |
 | Apple Maps and push | Opening Maps shares requested locations with Apple. Push uses generic text and opaque IDs. | Leave maps closed and disable push on devices where you do not want alerts. |
 

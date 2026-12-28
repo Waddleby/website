@@ -74,8 +74,14 @@ kubectl -n waddleby logs deployment/wb-pip-api
 kubectl -n waddleby port-forward --address 127.0.0.1 service/wb-pip-api 8080:8080
 ```
 
+:::plan
+Open http://127.0.0.1:8080 and replace the temporary password. Connect ChatGPT at the same loopback address. The plan covers chats and background work, such as scheduled work, connected events and research. [Usage settings](/docs/helm-integrations/#usage-settings) turn parts of it off. The agent keeps the connection on its own claim.
+:::
+
+:::codex
 Open http://127.0.0.1:8080 and replace the temporary password. Use the same loopback address for ChatGPT plan login. By default, the plan connection covers interactive chats.
 
 For background work, either authorize `planBackground: true` explicitly or sign Codex in with `kubectl -n waddleby exec -it deployment/wb-pip-agent -- /bin/codex login --device-auth`. The agent keeps credentials on its own claim. Set `provider: codex` for Codex only.
+:::
 
 The migration Job uses the backend's advisory lock, validates file references and provisions missing database roles. It retries while PostgreSQL starts. During initial provisioning, the API and worker can restart. They report ready only after checking the database and broker. Inspect the Job and pod events if installation times out. Do not regenerate credentials for an existing database.
