@@ -25,6 +25,23 @@ Some services tell Pip about a change right away. For the others, Pip looks regu
 
 Getting an event doesn’t mean getting an alert. Your [notification rules](/docs/notifications/) and quiet hours still apply.
 
+## How long an update waits
+
+Pip groups updates, because each check uses your ChatGPT plan. From v0.1.0-beta.13, the wait depends on who is waiting for you. Fixed rules decide this, not a model.
+
+| Update | Wait | Examples |
+| --- | --- | --- |
+| Alarms and watches | None | Smoke, water, an alarm system, a watch you set on a lock |
+| Someone needs you | About 20 seconds after the last message, at most a minute | A direct message, a mention, mail from a person, a review request, an appointment within 24 hours, a disruption on your train |
+| Everything else | Up to 15 minutes | Newsletters, automated mail, builds, group messages without a mention, edited issues and files |
+
+- If Pip can’t tell, it doesn’t make the update wait.
+- A direct message takes along whatever is waiting from the same account.
+- Shortly before a brief, Pip checks what is still waiting, so that it makes it into the brief.
+- An outage alert that arrives by mail counts as automated. If 15 minutes are too long, ask Pip in chat to treat mail from that address as a priority.
+
+Earlier versions group all routine changes for three minutes.
+
 ## Choose an event source
 
 [Discord](/docs/discord/) and [Slack](/docs/slack/) receive live events over outbound connections. The polling intervals below don’t apply to them.

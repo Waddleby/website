@@ -54,7 +54,7 @@ Pip also compares bookings that share a reservation reference. This runs on your
 
 ## Time and limits
 
-By default, generated installations group routine changes for three minutes after each connector's own timing rules. Adjust the window in **Routine → Advanced**.
+From v0.1.0-beta.13, Pip looks at a message to you after about 20 seconds and groups everything else for up to 15 minutes. See [how long an update waits](/docs/events/#how-long-an-update-waits). The time in **Routine → Advanced** then has no effect. Earlier versions group all routine changes for three minutes, or the time you choose there.
 
 Connectors can mark a change as critical, sending it straight to Pip for its own check (though your pause and mute choices still apply). Pip separately decides whether it warrants an alert during quiet hours, and every external change still needs your approval.
 
