@@ -173,7 +173,7 @@ const agentModels = (() => {
       (provider?'<option value="provider">Another provider</option>':'')+'<option value="model">Your own server</option></select></label>'+
       '<small id="screen-info"></small><div id="screen-options" hidden>'+
       '<label>What to do with the result<select id="screen-mode"><option value="shadow">Compare only</option><option value="filter">Skip what’s clearly routine</option></select></label>'+
-      '<small id="screen-warning">Models differ a lot, and a small one can drop events that matter. Stay with Compare only until its votes in Activity hold up.</small>'+
+      '<small id="screen-warning">Models differ a lot, and a small one can drop events that matter. Stay with Compare only until its votes hold up in the <a href="/docs/activity/#compare-filters-in-decision-lab" target="_blank" rel="noopener">Decision Lab</a>.</small>'+
       '<div id="screen-hosted"><label>Decisions model<input id="decisions-model" value="gpt-6-luna" autocomplete="off" spellcheck="false" maxlength="128"></label></div>'+
       '<div id="screen-chat"><label>API address<input type="url" autocomplete="off" spellcheck="false" id="screen-endpoint"></label>'+
       '<div class="fields"><label>Model ID<input id="screen-model" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="128"></label>'+
