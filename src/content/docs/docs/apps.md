@@ -1,8 +1,8 @@
 ---
-title: "Apple apps (private preview)"
+title: Apple apps
 ---
 
-The web client ships with every server. The Mac, iPhone and iPad apps are in private preview, and building them requires access to the private Apple repository.
+The web client ships with every server. The Mac, iPhone and iPad apps have no download yet, so you build them yourself with Xcode. The [Apple repository](https://github.com/Waddleby/app-apple#build-and-run) explains how, also without an Apple account.
 
 ## Connect to your host
 
