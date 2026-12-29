@@ -12,7 +12,7 @@ Open **Memory** in Pip's profile to save a notification rule in your own words, 
 
 > Keep ordinary desk light changes out of Chat. If the light is still on late at night, mention it in my morning brief.
 
-Related events can be grouped into one check, and local filtering can dismiss routine changes before a model runs. Pip weighs saved preferences and rules, initiative, local time, quiet hours and relevant topic names. It can stay silent, save the update for the brief, or tell you now in Chat or a topic. With quiet hours off, background updates can appear in chat without a push.
+Related events can be [grouped into one check](/docs/events/#how-long-an-update-waits), and local filtering can dismiss routine changes before a model runs. Pip weighs saved preferences and rules, initiative, local time, quiet hours and relevant topic names. It can stay silent, save the update for the brief, or tell you now in Chat or a topic. With quiet hours off, background updates can appear in chat without a push.
 
 > Save routine Home Assistant changes for my Sunday brief.
 
