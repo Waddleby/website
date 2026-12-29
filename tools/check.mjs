@@ -18,7 +18,7 @@ const local = {kind:'model',mode:'filter',model:'example:7b',temperature:0.2,end
 const provider = {kind:'provider',mode:'shadow',model:'vendor/small',temperature:0,budget:9000,endpoint:'https://models.example.org/api/v1'}
 const hosted = {kind:'triage',mode:'shadow',model:'decision-model',budget:12000}
 const models = {
-  pip:{model:'vendor/custom:v3',effort:'medium'},'kite-complex':{effort:'off'},lark:{effort:'persistent'}
+  pip:{model:'vendor/custom:v3',effort:'medium'},'kite-complex':{effort:'off'},lark:{effort:'max'}
 }
 const env = {PATH:process.env.PATH,HOME:process.env.HOME,WADDLEBY_SLACK_CLIENT_ID:'001.01',
   WADDLEBY_SLACK_CLIENT_SECRET:'synthetic-secret',WADDLEBY_SLACK_APP_TOKEN:'xapp-synthetic',
@@ -122,7 +122,7 @@ for (const [name,options] of Object.entries({
     has(triage,{TRIAGE_ENDPOINT:provider.endpoint+'/chat/completions',TRIAGE_MODEL:provider.model,TRIAGE_API_KEY:env.WADDLEBY_TRIAGE_API_KEY,DECISIONS_API_KEY:undefined})
   }
   if (options.models) has(agent,Object.fromEntries(Object.entries({PIP_MODEL:'vendor/custom:v3',PIP_EFFORT:'medium',
-    KITE_COMPLEX_EFFORT:'off',LARK_EFFORT:'persistent'}).map(([key,want])=>['MODELS_'+key,want])))
+    KITE_COMPLEX_EFFORT:'off',LARK_EFFORT:'max'}).map(([key,want])=>['MODELS_'+key,want])))
   if (options.feeds) {
     has(gateway,{SLACK_CLIENT_ID:env.WADDLEBY_SLACK_CLIENT_ID,SLACK_CLIENT_SECRET:env.WADDLEBY_SLACK_CLIENT_SECRET,SLACK_APP_TOKEN:env.WADDLEBY_SLACK_APP_TOKEN,
       ...composeProfile.codex?{GOOGLE_REDIRECT_URI:origin+'/oauth/google/callback',SLACK_REDIRECT_URI:origin+'/oauth/slack/callback'}:{WEB_ORIGIN:origin}})
@@ -143,7 +143,7 @@ console.log('PASS Compose profiles, credential isolation, shell syntax and ZIP c
 for (const [field,changes] of [
   ['host',{host:'bad.com\n  foo: bar'}],['host',{host:'bad.example; echo test'}],['host',{host:'pip.local'}],
   ['port',{port:8081}],['port',{port:0}],['total',{total:33}],['reserved',{reserved:4}],
-  ['push-key',{push:{...push,key:'not an ID'}}],['agent-pip-custom',{models:{pip:{model:'bad name'}}}],
+  ['push-key',{push:{...push,key:'not an ID'}}],['agent-pip-custom',{models:{pip:{model:'bad name'}}}],['agent-wren-effort',{models:{wren:{effort:'none'}}}],
   ['screen-temp',{screening:{...local,temperature:4}}],['screen-endpoint',{screening:{...local,endpoint:'http://test.invalid/?key=1'}}],
   ['screen-endpoint',{screening:{...local,endpoint:'http://name@test.invalid/v1'}}],['screen-budget',{screening:{...hosted,budget:-1}}],
   [composeProfile.codex?'screening':'screen-endpoint',{screening:{...provider,endpoint:'http://models.example.org/api/v1'}}]

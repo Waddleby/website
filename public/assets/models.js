@@ -13,7 +13,10 @@ const agentModels = (() => {
   const complex='kite-complex'
   const entries=[...roles,[complex,'Complex Kite','Complex investigations and research synthesis',astra]]
   const models={[sol]:'GPT-6.2 Sol',[astra]:'GPT-6.3 Astra',[luna]:'GPT-6 Luna',default:'Account default'}
-  const effort={low:'Low',medium:'Medium',high:'High',xhigh:'Extra high',max:'Max',ultra:'Ultra',persistent:'Persistent',minimal:'Minimal',none:'None',default:'Account default'}
+  const effort={low:'Low',medium:'Medium',high:'High',xhigh:'Extra high',max:'Max',none:'None',default:'Account default'}
+  // OpenAI's model pages, 29 December 2026. The agent refuses to start with a level that a known model lacks.
+  const lacks=(model,level)=>level==='none' && [sol,astra,'default'].includes(model)
+  const always='This model always reasons. Choose Low or higher.'
   const fields=['model','effort']
   const presets=[
     ['balanced','Recommended','Sol checks incoming updates first. Astra handles chat, research, planning and briefs.'],
@@ -45,6 +48,7 @@ const agentModels = (() => {
       if(!entries.some(row=>row[0]===id)||!p||typeof p!=='object'||Object.keys(p).some(k=>!fields.includes(k)))
         invalid('models','Check the role settings under Advanced.')
     }
+    const chosen=resolve(raw)
     for(const [id] of entries) {
       const p=raw[id]||{}
       const prefix='agent-'+id+'-'
@@ -52,6 +56,8 @@ const agentModels = (() => {
         invalid(prefix+'custom','Enter a model ID without spaces, for example gpt-6.3-astra.')
       if(p.effort && (typeof p.effort!=='string'||!Object.hasOwn(effort,p.effort)) && !(id===complex&&p.effort==='off'))
         invalid(prefix+'effort','Choose a reasoning level.')
+      if(lacks(chosen[id].model,chosen[id].effort))
+        invalid(prefix+'effort',always)
       // Compose holds the recommended model, so only write what was chosen.
       for(const field of fields) if(p[field])
         values['MODELS_'+id.replace('-','_').toUpperCase()+'_'+field.toUpperCase()]=JSON.stringify(p[field])
@@ -131,9 +137,9 @@ const agentModels = (() => {
           const reset=advanced.querySelector('[data-reset="'+id+'"]')
           reset.hidden=!overrides
         }
-        const limited=(p.effort==='persistent' && [luna,sol].includes(p.model)) || (p.effort==='ultra' && p.model===luna)
+        const limited=lacks(p.model,p.effort)
         row.hint.hidden=!limited
-        row.hint.textContent=limited?'This model may not offer that level. Pip can’t answer if your account lacks it.':''
+        row.hint.textContent=limited?always:''
       }
       const summary=match?match[1]:'Custom'
       const brief=roles.map(([id,name])=>name+' · '+compact(current[id].model)+' / '+effort[current[id].effort])
