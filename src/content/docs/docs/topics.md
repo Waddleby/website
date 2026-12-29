@@ -52,6 +52,6 @@ If you see an unsent draft instead, check your connection and send it again. You
 
 ## What runs in the background?
 
-Pip handles Main Chat, while other [agent roles](/docs/roles/) help with topics, incoming updates, research, memory and briefs.
+You talk to Pip in every topic. See the [kinds of work](/docs/roles/) behind it.
 
 For example, a travel update can change a route comparison while you keep chatting. Open **Activity → Background** to see what ran. A private result can stay with its parent until it matters. If a worker asks a question on a card in the topic, answer there to continue the investigation.

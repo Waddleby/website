@@ -34,4 +34,4 @@ Pip considers recent dismissals when making suggestions. Repeated dismissals can
 
 ## Review a suggested routine
 
-With learning turned on, [Dreamer](/docs/learning/#review-suggestions-from-dreamer) can spot work you asked for on separate occasions. In **Activity → Suggested routines**, open **Why this routine?** to check the examples, then edit the task, pick daily or weekly and verify the first run. Only **Schedule** starts the routine. Results go to the original conversation using existing permissions. You can dismiss unwanted ideas or cancel a scheduled task under **Scheduled**.
+With learning turned on, Pip can [spot work](/docs/learning/#review-learned-suggestions) you asked for on separate occasions. In **Activity → Suggested routines**, open **Why this routine?** to check the examples, then edit the task, pick daily or weekly and verify the first run. Only **Schedule** starts the routine. Results go to the original conversation using existing permissions. You can dismiss unwanted ideas or cancel a scheduled task under **Scheduled**.
