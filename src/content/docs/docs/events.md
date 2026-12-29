@@ -27,7 +27,7 @@ Getting an event doesn’t mean getting an alert. Your [notification rules](/doc
 
 ## How long an update waits
 
-Pip groups updates, because each check uses your ChatGPT plan. From v0.1.0-beta.13, the wait depends on who is waiting for you. Fixed rules decide this, not a model.
+Pip groups updates, because each check uses your ChatGPT plan. From the next release, the wait depends on who is waiting for you. Fixed rules decide this, not a model.
 
 | Update | Wait | Examples |
 | --- | --- | --- |
