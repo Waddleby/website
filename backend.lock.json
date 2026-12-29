@@ -3,6 +3,7 @@
   "tag": null,
   "download": "v0.1.0-beta.11",
   "codex": false,
+  "split": false,
   "hashes": {
     "public/assets/architecture.svg": "21e76110686fdd218b3d25b26edf3f5eefecbf7b08f6c0401f719e21a7718790",
     "public/assets/slack-manifest.json": "0c3e9af8bb3d1fea7301ae0cba8d8c37641b010cec16d24eda0187b8b23b1c0b",

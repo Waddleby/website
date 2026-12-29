@@ -35,18 +35,20 @@ OpenAI sends you back to `127.0.0.1` after you approve. That’s why this step w
    ssh -L 8080:127.0.0.1:8080 your-server
    ```
 
-2. If you use Caddy, nothing answers on that port yet. Run this in the backend folder on your server. It opens a temporary local address, and Ctrl-C closes it again. The generator’s `setup.sh` does this for you.
-
-   ```sh
-   docker compose run --rm --no-deps -p 127.0.0.1:8080:8080 \
-     caddy caddy reverse-proxy --from :8080 --to chat:8080
-   ```
-
-3. Open [127.0.0.1:8080](http://127.0.0.1:8080), sign in to Waddleby and choose **Connect ChatGPT**.
+2. Open [127.0.0.1:8080](http://127.0.0.1:8080), sign in to Waddleby and choose **Connect ChatGPT**.
 
 For a generated installation, first run `export COMPOSE_FILE=compose.waddleby.yaml`. On Kubernetes, use [port forwarding](/docs/helm/#install-the-chart).
 
 **Upgrading from v0.1.0-beta.11 or earlier?** Connect once after the upgrade, because the old Codex sign-in isn’t used anymore. You can delete the `codex_home` volume when you no longer need to go back.
+:::
+
+:::joined
+**Do you use HTTPS with Caddy?** Then nothing answers on that port yet. Run this in the backend folder on your server. It opens a temporary local address, and Ctrl-C closes it again. The generator’s `setup.sh` does this for you.
+
+```sh
+docker compose run --rm --no-deps -p 127.0.0.1:8080:8080 \
+  caddy caddy reverse-proxy --from :8080 --to chat:8080
+```
 :::
 
 :::codex

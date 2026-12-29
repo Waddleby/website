@@ -22,11 +22,13 @@ const connectionOptions = (() => {
     const address = origin(config)
     values.HOST = JSON.stringify(config.host)
     values.CADDY_TLS = JSON.stringify(config.internalTLS ? 'tls internal' : '')
-    if (!template.includes('  caddy:\n') || !template.includes('published: "443"'))
+    // Later templates take the port from .env. The generator writes the chosen one.
+    const published = /published: "443"|- \$\{WADDLEBY_HTTPS_PORT:-443\}:443/
+    if (!template.includes('  caddy:\n') || !published.test(template))
       throw Object.assign(new Error('The Caddy template is out of date. Reload this page and try again.'), {field:'settings'})
     return template
       .replace(/WADDLEBY_WEB_ORIGIN: .*/g, 'WADDLEBY_WEB_ORIGIN: '+address)
-      .replace('published: "443"', 'published: "'+config.port+'"')
+      .replace(published, found => found.startsWith('-') ? '- "'+config.port+':443"' : 'published: "'+config.port+'"')
   }
   function health(config, cmd) {
     const address = origin(config)
