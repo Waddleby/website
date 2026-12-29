@@ -85,8 +85,8 @@ docker compose exec agent codex login --device-auth
 
 Open **Models** in the [generator](/configure/) and choose Recommended unless you want to tune individual roles.
 
-With Recommended, Wren uses GPT-6.2 Sol for the first pass and the other roles use GPT-6.3 Astra. Pip, Wren and Owl use low reasoning. Robin, Kite and Lark use medium, with high reasoning for complex Kite investigations.
+With Recommended, Wren uses GPT-6.2 Sol with medium reasoning for the first pass, and so do calls and the browser. The other roles use GPT-6.3 Astra. Pip and Owl use low reasoning. Robin, Kite and Lark use medium. Kite uses low when sources disagree and high when it combines research. Calls have no setting of their own.
 
-Open **Models → Advanced** to change a role’s model or reasoning. The Lightweight preset uses Sol with low reasoning for every role. Thorough gives Robin and Lark more reasoning and raises Kite to High. You can change or disable Kite’s separate escalation profile. If you enter a custom model ID, it must be available to your account.
+Open **Models → Advanced** to change a role’s model or reasoning. The Lightweight preset uses Sol with low reasoning for every role in the generator. Calls and the browser stay at medium. Thorough gives Robin and Lark more reasoning and raises Kite to High. You can change or disable Kite’s separate escalation profile. If you enter a custom model ID, it must be available to your account.
 
 See [agent roles](/docs/roles/) for each role’s task and [usage and costs](/docs/usage/) for how calls are counted.
