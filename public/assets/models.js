@@ -3,15 +3,15 @@
 const agentModels = (() => {
   const sol='gpt-6.2-sol', astra='gpt-6.3-astra', luna='gpt-6-luna'
   const roles = [
-    ['pip','Pip','Main Chat',astra,'M4 4h16v12H9l-5 4zM8 9h8m-8 3h5'],
-    ['robin','Robin','Keeps each topic on track',astra,'M3 6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18'],
-    ['wren','Wren','Sorts updates from your apps',sol,'M4 12H2m20 0h-2M9 4a9 9 0 0 0 0 16m6 0a9 9 0 0 0 0-16M9 9a4 4 0 0 0 0 6m6-6a4 4 0 0 1 0 6M12 12v.1'],
-    ['kite','Kite','Research and tasks',astra,'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0zM15 15l6 6'],
-    ['owl','Owl','Reviews what Pip remembers',astra,'M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1zM12 6v14'],
-    ['lark','Lark','Daily and meeting briefs',astra,'M2 17h20M5 21h14M6 17a6 6 0 0 1 12 0M12 3v4M3 8l3 2m15-2-3 2']
+    ['pip','Main Chat','Your conversation with Pip',astra,'M4 4h16v12H9l-5 4zM8 9h8m-8 3h5'],
+    ['robin','Topics and follow-ups','Pip in each topic, scheduled follow-ups and project reviews',sol,'M3 6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18'],
+    ['wren','Sorting updates','Which changes from your apps matter',sol,'M4 12H2m20 0h-2M9 4a9 9 0 0 0 0 16m6 0a9 9 0 0 0 0-16M9 9a4 4 0 0 0 0 6m6-6a4 4 0 0 1 0 6M12 12v.1'],
+    ['kite','Research and checks','Web research, tasks and closer looks',astra,'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0zM15 15l6 6'],
+    ['owl','Memory','Reviews what Pip remembers',astra,'M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1zM12 6v14'],
+    ['lark','Briefs','Daily and meeting briefs',astra,'M2 17h20M5 21h14M6 17a6 6 0 0 1 12 0M12 3v4M3 8l3 2m15-2-3 2']
   ]
   const complex='kite-complex'
-  const entries=[...roles,[complex,'Complex Kite','Complex investigations and research synthesis',astra]]
+  const entries=[...roles,[complex,'Contradictory evidence and combined research','',astra]]
   const models={[sol]:'GPT-6.2 Sol',[astra]:'GPT-6.3 Astra',[luna]:'GPT-6 Luna',default:'Account default'}
   const effort={low:'Low',medium:'Medium',high:'High',xhigh:'Extra high',max:'Max',none:'None',default:'Account default'}
   // OpenAI's model pages, 29 December 2026. The agent refuses to start with a level that a known model lacks.
@@ -19,17 +19,17 @@ const agentModels = (() => {
   const always='This model always reasons. Choose Low or higher.'
   const fields=['model','effort']
   const presets=[
-    ['balanced','Recommended','Sol checks incoming updates and answers in calls. Astra handles chat, research, planning and briefs.'],
-    ['light','Lightweight','Use Sol with low reasoning for every role listed here.'],
-    ['thorough','Thorough','Give research, project planning and briefs more reasoning.']
+    ['balanced','Recommended','Sol answers in topics and calls and checks incoming updates. Astra handles Main Chat, research, long project reviews and briefs.'],
+    ['light','Lightweight','Use Sol with low reasoning for everything listed here.'],
+    ['thorough','Thorough','Give topics, research and briefs more reasoning, all with Astra.']
   ]
   function preset(id) {
     if(id==='light') return {...Object.fromEntries(roles.map(([role])=>[role,{model:sol,effort:'low'}])),[complex]:{effort:'off'}}
-    if(id==='thorough') return {robin:{effort:'high'},kite:{effort:'high'},lark:{effort:'high'},[complex]:{effort:'max'}}
+    if(id==='thorough') return {robin:{model:astra,effort:'high'},kite:{effort:'high'},lark:{effort:'high'},[complex]:{effort:'max'}}
     return {}
   }
-  const defaultEffort=id=>['robin','wren','kite','lark'].includes(id)?'medium':'low'
-  // Without own settings Kite needs less for contradictions than for combining research. Any own setting gives both high.
+  const defaultEffort=id=>['wren','kite','lark'].includes(id)?'medium':'low'
+  // Without own settings, kite needs less for contradictions than for combining research. Any own setting gives both high.
   const complexEffort=raw=>['kite',complex].some(id=>raw[id]?.model||raw[id]?.effort)?'high':'auto'
   const effortName=level=>level==='auto'?'Low or high, by task':effort[level]
   function resolve(raw) {
@@ -49,7 +49,7 @@ const agentModels = (() => {
     const invalid=(field,message)=>{throw Object.assign(new Error(message),{field})}
     for(const [id,p] of Object.entries(raw)) {
       if(!entries.some(row=>row[0]===id)||!p||typeof p!=='object'||Object.keys(p).some(k=>!fields.includes(k)))
-        invalid('models','Check the role settings under Advanced.')
+        invalid('models','Check the model settings under Advanced.')
     }
     const chosen=resolve(raw)
     for(const [id] of entries) {
@@ -84,14 +84,14 @@ const agentModels = (() => {
     }
     host.innerHTML='<div class="model-presets" role="group" aria-label="Model presets">'+presets.map(([key,title,description])=>
       '<button type="button" data-preset="'+key+'"><strong>'+title+'</strong><small>'+description+'</small></button>').join('')+'</div>'+
-      '<div class="roles-heading"><strong>Settings for each role</strong><span id="preset-state" aria-live="polite"></span></div>'+
+      '<div class="roles-heading"><strong>Settings for each kind of work</strong><span id="preset-state" aria-live="polite"></span></div>'+
       roles.map(([id,name,work,,icon])=>'<details class="role-row" data-agent="'+id+'"><summary>'+
         '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icon+'"/></svg>'+
         '<span class="role-name"><strong>'+name+'</strong><small>'+work+'</small></span>'+
         '<span class="role-choice" id="role-'+id+'"></span><i aria-hidden="true"></i></summary>'+
         '<div class="role-editor">'+controls(id,name)+(id==='kite'?
-          '<div class="complex-settings"><label class="complex-toggle"><span>Use a different model when sources disagree<small>Choose what Kite uses when it has to work out which records are right.</small></span><input type="checkbox" role="switch" checked id="kite-escalate"></label>'+
-          '<div id="complex-controls">'+controls(complex,'Complex Kite')+'</div></div>':'')+'</div></details>').join('')
+          '<div class="complex-settings"><label class="complex-toggle"><span>Use a different model when sources disagree<small>Choose what Pip uses to work out which records are right.</small></span><input type="checkbox" role="switch" checked id="kite-escalate"></label>'+
+          '<div id="complex-controls">'+controls(complex,entries.at(-1)[1])+'</div></div>':'')+'</div></details>').join('')
     if(advanced!==host) advanced.append(...host.querySelectorAll('.roles-heading,.role-row'))
     for(const [id] of entries) {
       const get=what=>byID('agent-'+id+'-'+what)
@@ -130,7 +130,7 @@ const agentModels = (() => {
       for(const [id,,,model] of entries) {
         const p=current[id], row=rows[id]
         const join=id===complex
-        row.model.options[0].textContent=join?'Same as Kite':models[model]+' · default'
+        row.model.options[0].textContent=join?'Same as research and checks':models[model]+' · default'
         row.effort.options[0].textContent=effortName(join?complexEffort({...raw,[complex]:{model:raw[complex]?.model}}):defaultEffort(id))+' · default'
         if(!join) {
           const summary=byID('role-'+id)
@@ -147,7 +147,7 @@ const agentModels = (() => {
       const summary=match?match[1]:'Custom'
       const brief=roles.map(([id,name])=>name+' · '+compact(current[id].model)+' / '+effort[current[id].effort])
       const c=current[complex]
-      brief.push(c.effort==='off'?'Kite uses one model for everything':'Kite, when sources disagree · '+compact(c.model)+' / '+effortName(c.effort))
+      brief.push(c.effort==='off'?'Research and checks · one model for everything':'When sources disagree · '+compact(c.model)+' / '+effortName(c.effort))
       return {raw,summary,brief}
     }
     for(const btn of host.querySelectorAll('[data-preset]')) btn.onclick=()=>{

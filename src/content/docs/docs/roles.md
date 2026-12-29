@@ -1,17 +1,20 @@
 ---
-title: "Agent roles and glossary"
+title: "Kinds of work and glossary"
 ---
 
-Pip is the assistant you talk to and one of six roles that share an installation and provider account. Each role gets the context for its task. You can [change the model each one uses](/docs/codex/#choose-a-model).
+Pip is the assistant you talk to, in Main Chat, in topics and in calls. Behind the scenes the work is split into parts that share an installation and provider account. Each part gets only the context for its task. You can [change the model each one uses](/docs/codex/#choose-a-model).
 
-| Role | What it does |
-| --- | --- |
-| Pip | Answers in Main Chat and brings together work across topics. |
-| Robin | Coordinates a topic and follows up on scheduled tasks. |
-| Wren | Sorts incoming connector updates. |
-| Kite | Investigates evidence, researches questions and works on tasks. |
-| Owl | Reviews preferences and memory. [Dreamer](/docs/learning/#review-suggestions-from-dreamer) uses this profile to look for patterns. |
-| Lark | Prepares daily briefs and meeting agendas. |
+The apps and the generator show the work. The setting name appears only in `.env` and Helm values, logs and metrics.
+
+| Work | What Pip does there | Setting name |
+| --- | --- | --- |
+| Main Chat | Answers you and brings together work across topics. | `pip` |
+| Topics and follow-ups | Answers in a topic from that topic and your general notes, and follows up on scheduled tasks. | `robin` |
+| Sorting updates | Decides which changes from your connected apps matter. | `wren` |
+| Research and checks | Investigates evidence, researches questions and works on tasks. | `kite`, and `kite-complex` when sources disagree or research is combined |
+| Memory | Reviews preferences and notes, and [looks for patterns](/docs/learning/#review-learned-suggestions). | `owl` |
+| Briefs | Prepares daily briefs and meeting agendas. | `lark` |
+| Browser | Operates websites in the optional shared browser. | `jay` |
 
 ## Terms you’ll see
 

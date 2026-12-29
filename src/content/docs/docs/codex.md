@@ -83,10 +83,10 @@ docker compose exec agent codex login --device-auth
 
 ## Choose a model
 
-Open **Models** in the [generator](/configure/) and choose Recommended unless you want to tune individual roles.
+Open **Models** in the [generator](/configure/) and choose Recommended unless you want to tune single kinds of work.
 
-With Recommended, Wren uses GPT-6.2 Sol with medium reasoning for the first pass, and so do calls and the browser. The other roles use GPT-6.3 Astra. Pip and Owl use low reasoning. Robin, Kite and Lark use medium. Kite uses low when sources disagree and high when it combines research. Calls have no setting of their own.
+With Recommended, topics and scheduled follow-ups use GPT-6.2 Sol with low reasoning. Sorting updates, calls and the browser use Sol with medium. Everything else uses GPT-6.3 Astra: low for Main Chat, memory and sources that disagree, medium for research, checks and briefs, and high for long project reviews and combined research. Calls have no setting of their own. Long project reviews follow the model you set for topics.
 
-Open **Models → Advanced** to change a role’s model or reasoning. The Lightweight preset uses Sol with low reasoning for every role in the generator. Calls and the browser stay at medium. Thorough gives Robin and Lark more reasoning and raises Kite to High. You can change or disable Kite’s separate escalation profile. If you enter a custom model ID, it must be available to your account.
+Open **Models → Advanced** to change the model or reasoning for one kind of work. The Lightweight preset uses Sol with low reasoning for everything in the generator. Calls and the browser stay at medium. Thorough uses Astra with high reasoning for topics, briefs, and research and checks. You can change or turn off the separate model for sources that disagree. If you enter a custom model ID, it must be available to your account.
 
-See [agent roles](/docs/roles/) for each role’s task and [usage and costs](/docs/usage/) for how calls are counted.
+See [kinds of work](/docs/roles/) for what each one covers and its setting name, and [usage and costs](/docs/usage/) for how calls are counted.

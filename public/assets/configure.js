@@ -124,7 +124,7 @@ function initConfigurator() {
       li.append(code)
       return li
     }))
-    get('slots').textContent=selection.summary==='Custom'?'Custom settings':'Each role, and how much runs at once'
+    get('slots').textContent=selection.summary==='Custom'?'Custom settings':'Each kind of work, and how much runs at once'
     get('connection-count').textContent=tools.length?tools.length+' selected':'Optional'
     get('reserved').max=String(Math.max(0,total-1))
     get('capacity-note').textContent=total>reserved?('Pip can work on '+(total-reserved===1?'one thing':total-reserved+' things')+' in the background at once. Each conversation takes one turn at a time.'):'Keep fewer turns for chat, so at least one is left for background work.'
