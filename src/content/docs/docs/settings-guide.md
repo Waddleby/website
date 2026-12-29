@@ -27,7 +27,7 @@ Local rules are on by default and call no other model. In the [generator](/confi
 
 **What it receives.** The event text, source and resource IDs, matching feedback and rules, your local time, whether quiet hours are on and up to 12 topic names. This can include private data from every connected app, so choose a service you trust with it. Events go only to the one you choose, never to a second one.
 
-**Start with Compare only.** The model then votes, but nothing changes for you. **Skip what’s clearly routine** acts on its votes. Models differ a lot, and a small one can drop events that matter. Other providers and your own server report no confidence, so in this mode their votes always count.
+**Start with Compare only.** The model then votes, but nothing changes for you. After a week, [compare its votes in Decision Lab](/docs/activity/#compare-filters-in-decision-lab). **Skip what’s clearly routine** acts on its votes. Models differ a lot, and a small one can drop events that matter. Other providers and your own server report no confidence, so in this mode their votes always count.
 
 **Address and model.** Enter an address that ends in `/v1`, or the full chat completions address. Plain `http://` works only for private addresses. The model has 20 seconds to vote on up to 24 events, so pick a fast one without long reasoning. Give your own server room for at least 16,000 tokens of context.
 
@@ -43,7 +43,7 @@ WADDLEBY_TRIAGE_MODEL=vendor/model
 :::
 
 :::codex
-Choose OpenAI Decisions with `WADDLEBY_DECISIONS_API_KEY` in your private Compose environment, or a model on your own server. Either one receives event text, resource IDs, matching rules and topic names, which can include private data from every connected app. Start with **Compare only** to see how its suggestions line up with the agent.
+Choose OpenAI Decisions with `WADDLEBY_DECISIONS_API_KEY` in your private Compose environment, or a model on your own server. Either one receives event text, resource IDs, matching rules and topic names, which can include private data from every connected app. Start with **Compare only** to see how its suggestions line up with the agent, then [check them in Decision Lab](/docs/activity/#compare-filters-in-decision-lab).
 :::
 
 ## Check the results
