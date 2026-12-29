@@ -19,7 +19,7 @@ const agentModels = (() => {
   const always='This model always reasons. Choose Low or higher.'
   const fields=['model','effort']
   const presets=[
-    ['balanced','Recommended','Sol checks incoming updates first. Astra handles chat, research, planning and briefs.'],
+    ['balanced','Recommended','Sol checks incoming updates and answers in calls. Astra handles chat, research, planning and briefs.'],
     ['light','Lightweight','Use Sol with low reasoning for every role.'],
     ['thorough','Thorough','Give research, project planning and briefs more reasoning.']
   ]
@@ -28,7 +28,10 @@ const agentModels = (() => {
     if(id==='thorough') return {robin:{effort:'high'},kite:{effort:'high'},lark:{effort:'high'},[complex]:{effort:'max'}}
     return {}
   }
-  const defaultEffort=id=>id===complex?'high':['robin','kite','lark'].includes(id)?'medium':'low'
+  const defaultEffort=id=>['robin','wren','kite','lark'].includes(id)?'medium':'low'
+  // Without own settings Kite needs less for contradictions than for combining research. Any own setting gives both high.
+  const complexEffort=raw=>['kite',complex].some(id=>raw[id]?.model||raw[id]?.effort)?'high':'auto'
+  const effortName=level=>level==='auto'?'Low or high, by task':effort[level]
   function resolve(raw) {
     const result={}
     for(const [id,,,model] of entries) {
@@ -36,7 +39,7 @@ const agentModels = (() => {
       const inherits=id===complex
       result[id]={
         model:value.model || (inherits ? parent.model : model),
-        effort:value.effort || defaultEffort(id)
+        effort:value.effort || (inherits ? complexEffort(raw) : defaultEffort(id))
       }
     }
     return result
@@ -128,7 +131,7 @@ const agentModels = (() => {
         const p=current[id], row=rows[id]
         const join=id===complex
         row.model.options[0].textContent=join?'Same as Kite':models[model]+' · default'
-        row.effort.options[0].textContent=effort[defaultEffort(id)]+' · default'
+        row.effort.options[0].textContent=effortName(join?complexEffort(raw):defaultEffort(id))+' · default'
         if(!join) {
           const summary=byID('role-'+id)
           const overrides=raw[id]||id==='kite'&&raw[complex]
@@ -144,7 +147,7 @@ const agentModels = (() => {
       const summary=match?match[1]:'Custom'
       const brief=roles.map(([id,name])=>name+' · '+compact(current[id].model)+' / '+effort[current[id].effort])
       const c=current[complex]
-      brief.push(c.effort==='off'?'Kite uses one model for everything':'Kite, when sources disagree · '+compact(c.model)+' / '+effort[c.effort])
+      brief.push(c.effort==='off'?'Kite uses one model for everything':'Kite, when sources disagree · '+compact(c.model)+' / '+effortName(c.effort))
       return {raw,summary,brief}
     }
     for(const btn of host.querySelectorAll('[data-preset]')) btn.onclick=()=>{
