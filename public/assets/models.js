@@ -20,7 +20,7 @@ const agentModels = (() => {
   const fields=['model','effort']
   const presets=[
     ['balanced','Recommended','Sol checks incoming updates and answers in calls. Astra handles chat, research, planning and briefs.'],
-    ['light','Lightweight','Use Sol with low reasoning for every role.'],
+    ['light','Lightweight','Use Sol with low reasoning for every role listed here.'],
     ['thorough','Thorough','Give research, project planning and briefs more reasoning.']
   ]
   function preset(id) {
@@ -131,7 +131,7 @@ const agentModels = (() => {
         const p=current[id], row=rows[id]
         const join=id===complex
         row.model.options[0].textContent=join?'Same as Kite':models[model]+' · default'
-        row.effort.options[0].textContent=effortName(join?complexEffort(raw):defaultEffort(id))+' · default'
+        row.effort.options[0].textContent=effortName(join?complexEffort({...raw,[complex]:{model:raw[complex]?.model}}):defaultEffort(id))+' · default'
         if(!join) {
           const summary=byID('role-'+id)
           const overrides=raw[id]||id==='kite'&&raw[complex]
