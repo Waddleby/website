@@ -55,7 +55,7 @@ for (const [name,options] of Object.entries({
   const output = makeSetup(composeProfile,options)
   execFileSync('sh',['-n'],{input:output.setup})
   const {services} = JSON.parse(execFileSync('docker',['compose','--env-file','/dev/null','--profile','maintenance','-f','-','config','--format','json'],{env,input:output.compose}))
-  const {chat,gateway,worker,agent,caddy,triage,archive,dump,migrate} = services
+  const {chat,web,gateway,worker,agent,caddy,triage,archive,dump,migrate} = services
   const origin = 'https://'+options.host+(options.port===443?'':':'+options.port)
   const sources = service => (service.secrets??[]).map(s=>s.source)
   const has = (service,values) => {
@@ -69,7 +69,15 @@ for (const [name,options] of Object.entries({
   assert(caddy.volumes.some(v=>v.type==='volume' && v.target==='/data'),name)
 
   assert.deepEqual(Object.keys(services).filter(key=>services[key].ports?.length),['caddy'],name)
-  assert.equal(caddy.ports[0].published,String(options.port),name)
+  assert.equal(caddy.ports.find(p=>p.target===443).published,String(options.port),name)
+  if (composeProfile.split) {
+    // Without the HTTPS file Caddy has no certificate, and a public local port would skip it.
+    assert.equal(caddy.ports.find(p=>p.target===8080).host_ip,'127.0.0.1',name)
+    assert(caddy.volumes.some(v=>v.source.endsWith('/deploy/https.caddy')) && output.httpsCaddy.includes('client_ip private_ranges'),name)
+    // Without either one the web app has no image, and the setup stops halfway.
+    assert.equal(/@sha256:/.test(web.image),!output.setup.includes('python3 deploy/web.py'),name)
+    assert.deepEqual([Object.keys(web.networks),web.secrets,web.volumes],[['pages'],undefined,undefined],name)
+  }
   has(caddy,{HOST:options.host,CADDY_TLS:options.internalTLS?'tls internal':''})
   assert(output.setup.includes('-fsSi '+(options.internalTLS?'--cacert ./Waddleby-root.crt ':'')+origin+'/readyz'),name)
 
@@ -136,7 +144,7 @@ for (const [name,options] of Object.entries({
   }
 }
 assert(!makeSetup(composeProfile,{...defaults,screening:local,connectorChecks:false}).compose.includes('\n  triage:\n'))
-assert(composeProfile.caddyfile.includes('remote_ip private_ranges') && composeProfile.caddyfile.includes('reverse_proxy chat:8080'))
+assert(composeProfile.split || composeProfile.caddyfile.includes('remote_ip private_ranges') && composeProfile.caddyfile.includes('reverse_proxy chat:8080'))
 console.log('PASS Compose profiles, credential isolation, shell syntax and ZIP contents')
 
 // Values the owner types. They end up in YAML, a shell script or a bill.

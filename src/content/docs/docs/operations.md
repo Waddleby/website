@@ -26,10 +26,12 @@ Protect the configuration, credentials, device pairings and account volumes sepa
 
 If moving from a combined API to a separate gateway, use the [Compose migration steps](/docs/gateway-migration/#upgrading-from-a-combined-api-and-gateway) or [Helm migration steps](/docs/helm-maintenance/#moving-an-existing-release-to-a-separate-gateway) before starting the new services.
 
+If your version still has the web app built into the server and you use your own proxy, read [Move to a separate web app](/docs/web-container/) first.
+
 Read `deploy/README.md` in both the installed and target directories. Resolve pending approvals and check delivery receipts before stopping writers. Keep them stopped from the backup through migration.
 
 - **Prebuilt Compose**. Follow [release upgrade and rollback](/docs/releases/#upgrade-and-rollback). Keep the project name, private files, overlays and volumes. Use the new archive’s images.
-- **Manual source**. Use a clean checkout of the target revision with your original configuration and project name. Run `python3 deploy/prepare.py`, `docker compose config --quiet` and `docker compose up -d --build --wait`.
+- **Manual source**. Use a clean checkout of the target revision with your original configuration and project name. Run `python3 deploy/prepare.py`, `python3 deploy/web.py` if the checkout has it, `docker compose config --quiet` and `docker compose up -d --build --wait`.
 - **Generated source**. Download the new bundle, [check out its matching revision](/docs/source/) and compare the files before replacing them. Preserve your port, app selection, project name and private files. Run `sh setup.sh` from that checkout. It checks one live reply.
 - **Kubernetes**. Follow [maintenance and recovery](/docs/helm-maintenance/#maintenance-and-recovery).
 

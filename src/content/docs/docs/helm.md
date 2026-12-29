@@ -2,7 +2,7 @@
 title: Install with Helm
 ---
 
-Install one workspace per namespace. The chart runs the API, worker, agent, PostgreSQL, NATS and a migration Job. It doesn’t create a public endpoint. Plan for downtime during upgrades.
+Install one workspace per namespace. The chart runs the API, worker, agent, PostgreSQL, NATS and a migration Job. It doesn’t create a public endpoint unless you [name a gateway](/docs/helm-network/#allow-a-private-proxy). Plan for downtime during upgrades.
 
 [Download and verify the latest release](/docs/releases/#verify-the-downloads). Stay in the same shell and run the commands below in the extracted directory. You’ll find the chart archive one directory above it.
 
@@ -71,8 +71,19 @@ helm lint --strict "$chart" -f my-values.yaml
 helm install pip "$chart" -n waddleby -f my-values.yaml --wait --wait-for-jobs --timeout 20m
 kubectl -n waddleby get pods,jobs,pvc,networkpolicies
 kubectl -n waddleby logs deployment/wb-pip-api
+```
+
+:::joined
+```sh
 kubectl -n waddleby port-forward --address 127.0.0.1 service/wb-pip-api 8080:8080
 ```
+:::
+
+:::split
+```sh
+kubectl -n waddleby port-forward --address 127.0.0.1 service/wb-pip-entry 8080:8080
+```
+:::
 
 :::plan
 Open http://127.0.0.1:8080 and replace the temporary password. Connect ChatGPT at the same loopback address. The plan covers chats and background work, such as scheduled work, connected events and research. [Usage settings](/docs/helm-integrations/#usage-settings) turn parts of it off. The agent keeps the connection on its own claim.

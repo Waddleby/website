@@ -128,7 +128,7 @@ function initConfigurator() {
     get('connection-count').textContent=tools.length?tools.length+' selected':'Optional'
     get('reserved').max=String(Math.max(0,total-1))
     get('capacity-note').textContent=total>reserved?('Pip can work on '+(total-reserved===1?'one thing':total-reserved+' things')+' in the background at once. Each conversation takes one turn at a time.'):'Keep fewer turns for chat, so at least one is left for background work.'
-    get('bundle-contents').textContent='Your ZIP includes compose.waddleby.yaml, deploy/Caddyfile and setup.sh'+
+    get('bundle-contents').textContent='Your ZIP includes compose.waddleby.yaml, deploy/Caddyfile'+(composeProfile.split?', deploy/https.caddy':'')+' and setup.sh'+
       (config.feeds.some(f=>f.id==='slack')?', plus slack-manifest.json.':'.')
     get('port-label').textContent=port||'Check port'
     get('advance').querySelector('span').textContent=editing?'Return to review':
@@ -264,6 +264,7 @@ function initConfigurator() {
     if(!files) { navigate(review); return }
     const entries=tabs.filter(t=>!t.hidden).map(t=>t.dataset.output).map(key=>[names[key],files[key]])
     entries.push(['deploy/Caddyfile',files.caddyfile])
+    if(files.httpsCaddy) entries.push(['deploy/https.caddy',files.httpsCaddy])
     download('waddleby-setup.zip',setupBundle(entries))
     get('downloaded').hidden=false
   }

@@ -39,6 +39,7 @@ function makeSetup(profiles, config) {
   profile=connectionOptions.apply(profiles,profile,feeds,origin)
   // An expression can hold another one as its fallback.
   let compose = profile.replace(/\$\{WADDLEBY_([A-Z_]+):[-?](?:[^{}]|\$\{[^{}]*\})*\}/g,(token,key)=>values[key]??token)
+  if (profiles.webImage) compose = compose.replace(/\$\{WADDLEBY_WEB_IMAGE:-[^}]*\}/, '${WADDLEBY_WEB_IMAGE:-'+profiles.webImage+'}')
   if (config.voice) {
     if (!compose.includes('      - source: bus_api\n') || !compose.includes('\nsecrets:\n'))
       fail('live-voice','Reload the page for the matching voice template.')
@@ -52,7 +53,19 @@ function makeSetup(profiles, config) {
       redirect_urls:[origin+'/oauth/slack/callback']}},null,2)+'\n'
   }
   // OpenAI returns the sign-in to 127.0.0.1 only, never through the HTTPS address.
-  const connectPlan = [
+  const connectPlan = profiles.split ? [
+    '# Check one live reply. The ChatGPT sign-in needs the local address, which only this host can open.',
+    'verify() { waddleby_compose run --rm -T --no-deps worker verify-agent; }',
+    'if ! verify 2>/dev/null; then',
+    '  address=$(waddleby_compose port caddy 8080)',
+    '  echo "Connect your ChatGPT plan at http://$address in a browser on this host."',
+    '  echo "From another computer, run this there first: ssh -L ${address##*:}:$address your-server"',
+    '  echo "The first sign-in needs the password from: docker compose -f compose.waddleby.yaml logs chat"',
+    '  printf "Press Enter once ChatGPT is connected. "',
+    '  read -r answer',
+    '  verify',
+    'fi'
+  ] : [
     '# Check one live reply. Without a connected ChatGPT plan, open a temporary local address first.',
     'verify() { waddleby_compose run --rm -T --no-deps worker verify-agent; }',
     'if ! verify 2>/dev/null; then',
@@ -77,6 +90,8 @@ function makeSetup(profiles, config) {
     '  echo "This bundle needs backend '+profiles.commit+'. See the source link above." >&2; exit 1',
     'fi',
     'python3 deploy/prepare.py',
+    // A release names its web app. For any other commit the script picks a signed one, once.
+    ...(profiles.split && !profiles.webImage ? ['grep -q "^WADDLEBY_WEB_IMAGE=" .env 2>/dev/null || python3 deploy/web.py'] : []),
     ...connectionOptions.setupNotes(feeds),
     ...(slack ? ['# Import slack-manifest.json at https://api.slack.com/apps before running setup.',
       '# Set WADDLEBY_SLACK_CLIENT_ID and WADDLEBY_SLACK_CLIENT_SECRET in the private .env file.',
@@ -98,7 +113,7 @@ function makeSetup(profiles, config) {
       '# Check one live reply using your account',
       'waddleby_compose run --rm -T --no-deps worker verify-agent &&'
     ] : []),
-    'waddleby_compose up -d --wait chat worker gateway caddy'+(scorer?' triage':'')+' &&',
+    'waddleby_compose up -d --wait '+(profiles.split?'web ':'')+'chat worker gateway caddy'+(scorer?' triage':'')+' &&',
     'waddleby_compose ps',
     ...(profiles.codex ? [] : connectPlan),
     ...connectionOptions.health(config,'waddleby_compose')
@@ -106,6 +121,7 @@ function makeSetup(profiles, config) {
   return {
     slack,
     caddyfile:profiles.caddyfile,
+    httpsCaddy:profiles.httpsCaddy,
     compose:'# Waddleby · Docker Compose\n'+compose,
     setup:setup.join('\n')+'\n'
   }

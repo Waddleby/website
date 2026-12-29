@@ -13,7 +13,10 @@ const backendVersions = {
       config.markdown.processor.options.mdastPlugins.push({
         // Text in :::codex is for v0.1.0-beta.11 and older, text in :::plan for later versions.
         name: 'backend-runtime',
-        containerDirective(node, ctx) { if (node.name === (backend.codex ? 'plan' : 'codex')) ctx.removeNode(node) },
+        // :::split is for releases with the web app in its own container, :::joined for earlier ones.
+        containerDirective(node, ctx) {
+          if ([backend.codex ? 'plan' : 'codex', backend.split ? 'joined' : 'split'].includes(node.name)) ctx.removeNode(node)
+        },
       }, {
         name: 'backend-versions',
         code(node) { return {...node, value: resolveVersion(node.value)} },

@@ -19,12 +19,22 @@ const architectureCommit = !tag && commit === lock.commit ? lock.architectureCom
 if (architectureCommit !== undefined) assert.match(architectureCommit, /^[a-f0-9]{40}$/)
 const install = source('deploy/releases.md')
 const example = install.match(/^tag=(v[0-9a-z.-]+)$/m)?.[1]
-assert(example, 'Missing verified download example in deploy/releases.md')
-const download = tag ?? example
+const download = tag ?? example ?? lock.download
 assert.match(download, /^v\d+\.\d+\.\d+(?:-(?:alpha|beta|rc)\.\d+)?$/)
 const origin = 'https://github.com/Waddleby/backend'
 // Up to v0.1.0-beta.11 the agent ran Codex with its own sign-in. Later versions use the ChatGPT plan.
 const codex = source('compose.yaml').includes('codex_home')
+// Later the web app got its own container, and Caddy became a part of every installation.
+const split = /^  web:$/m.test(source('compose.yaml'))
+let webImage
+if (split && tag) {
+  const response = await fetch('https://api.github.com/repos/Waddleby/backend/releases/tags/'+tag, {
+    headers: process.env.GH_TOKEN ? {Authorization:'Bearer '+process.env.GH_TOKEN} : {}, signal: AbortSignal.timeout(15000)
+  })
+  assert(response.ok, 'Cannot read the release notes of '+tag)
+  webImage = (await response.json()).body.match(/ghcr\.io\/waddleby\/web@sha256:[a-f0-9]{64}/)?.[0]
+  assert(webImage, 'The release notes of '+tag+' name no web app')
+}
 const directory = mkdtempSync(join(tmpdir(),'waddleby-docs-'))
 const files = new Map()
 const docs = 'src/content/docs/docs/'
@@ -68,7 +78,7 @@ function generate() {
     const mounts = Object.fromEntries(volumes.map(mount=>[mount.split(':')[0],{}]))
     writeFileSync(join(directory,'compose.'+key+'.yaml'),JSON.stringify({services:{[key==='push'?'chat':'gateway']:service},volumes:mounts,secrets}))
   }
-  const profiles = {commit,tag,codex}
+  const profiles = {commit,tag,codex,split,webImage}
   for (const ha of [false,true]) for(const push of [false,true]) {
     const files=[]
     if (ha) files.push('homeassistant')
@@ -82,6 +92,7 @@ function generate() {
     profiles.scorers[key]={service:'  triage:\n'+service.trimEnd()+'\n',secrets:secrets.trimEnd()+'\n'}
   }
   profiles.caddyfile = source('deploy/Caddyfile')
+  if (split) profiles.httpsCaddy = source('deploy/https.caddy')
   files.set('public/assets/architecture.svg',git('show', (architectureCommit ?? commit)+':docs/images/architecture.svg'))
   const manifest = source('gateway/slack-manifest.json')
   profiles.slackManifest = JSON.parse(manifest)
@@ -118,7 +129,7 @@ try {
     writeFileSync(new URL('../'+file,import.meta.url),content)
     hashes[file] = createHash('sha256').update(content).digest('hex')
   }
-  writeFileSync(new URL('../backend.lock.json',import.meta.url),JSON.stringify({commit, architectureCommit, tag, download, codex, hashes},null,2)+'\n')
+  writeFileSync(new URL('../backend.lock.json',import.meta.url),JSON.stringify({commit, architectureCommit, tag, download, codex, split, hashes},null,2)+'\n')
   console.log('Updated', files.size, 'public files from',commit)
 } finally {
   rmSync(directory,{recursive:true,force:true})

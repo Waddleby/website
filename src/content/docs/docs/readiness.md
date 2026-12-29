@@ -43,7 +43,7 @@ Diagnostics don’t read external accounts. Even if the stack is healthy, you st
 | Docker or Compose unavailable | Check `docker info`, `docker compose version` and the selected Linux context. |
 | Existing database | Keep the project name and original secrets. Use [Backups & upgrades](/docs/operations/). Never use `down -v` to retry. |
 | Setup interrupted before sign-in | [Sign in to ChatGPT](/docs/codex/#sign-in). Resume a prepared fresh install with `docker compose up -d --no-build --wait`. |
-| Port occupied | Set a free `WADDLEBY_PORT` in the private `.env` for loopback access. Update local callback URLs as needed. |
+| Port occupied | Set a free `WADDLEBY_PORT` in the private `.env` for loopback access. For HTTPS use `WADDLEBY_HTTPS_PORT`. Update callback URLs as needed. |
 | Connector settings return 503 | Check chat, worker and NATS. For a separate gateway, check its health and verify its credentials match the broker permissions. |
 | Migration, worker or API unhealthy | Check `docker compose ps -a` and inspect logs for the failed service privately. Verify the database and content volume belong to the same backup. |
 | Browser cannot connect | Request `/readyz` at your configured origin. Expect HTTP 204. Check the proxy and certificate if the container is healthy. |

@@ -27,7 +27,7 @@ export const sections = [
     {label: 'Kubernetes', items: ['docs/helm', 'docs/helm-network', 'docs/helm-integrations', 'docs/helm-maintenance']},
   ]},
   {label: 'Operations', items: [
-    {label: 'Maintenance', items: ['docs/operations', 'docs/content', 'docs/restore', 'docs/gateway-migration']},
+    {label: 'Maintenance', items: ['docs/operations', 'docs/content', 'docs/restore', 'docs/web-container', 'docs/gateway-migration']},
     {label: 'Monitoring', items: ['docs/limits', 'docs/metrics', 'docs/metric-signals', 'docs/help']},
   ]},
   {label: 'Reference', items: [
