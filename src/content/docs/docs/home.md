@@ -2,7 +2,7 @@
 title: "Home Assistant"
 ---
 
-Share the devices you pick, and Pip can follow live changes, look up what happened earlier and prepare actions for you to approve. Try “When was the front door last opened?” or “Tell me if the freezer stays above −10 °C for 15 minutes.”
+Pip can follow live changes, look up what happened earlier and prepare actions for you to approve. Try “When was the front door last opened?” or “Tell me if the freezer stays above −10 °C for 15 minutes.”
 
 This guide needs v0.1.0-beta.7 or newer. [Earlier versions](#coming-from-an-earlier-version) used Home Assistant’s MCP Server integration.
 
@@ -23,7 +23,14 @@ You can connect one home. Watches and history belong to a single house.
 
 ## 3\. Choose your devices
 
-Nothing is shared until you do this. Open **Settings → Connectors → Home Assistant** and set each device, or a whole room at once.
+**From v0.1.0-beta.13, a new connection shares all devices as soon as you save it**, also those you add later. That includes cameras, locks, alarms and who is at home. Pip can propose actions right away, and you approve each one.
+
+The page that opens lets you change that. Later you find it under **Settings → Connectors → Home Assistant**.
+
+- **All devices** shares everything except the rooms and devices you leave out. You can also limit one to **View**.
+- **Only selected devices** shares exactly what you pick. New devices start as not shared.
+
+**A connection from before keeps its choice.** An upgrade shares nothing new. In earlier versions nothing is shared until you pick devices.
 
 | Access | What Pip can do |
 | --- | --- |
@@ -33,7 +40,13 @@ Nothing is shared until you do this. Open **Settings → Connectors → Home Ass
 
 Technical entities such as signal strength appear when you search for them. Waddleby can send anything Pip sees to your configured model, so share cameras, people and locks only if you want that.
 
-New devices in Home Assistant start as not shared.
+### What stays out
+
+What you leave out stays out, also if Home Assistant renames, moves or replaces it. If Waddleby can’t be sure that something new is unrelated, it stays hidden until you decide. Settings then says **Review devices**.
+
+**Groups, scenes, scripts, automations and templates can still show or change a device you left out.** Leave them out too if that matters.
+
+Scheduled tasks can read the history of all devices only if you turn that on.
 
 :::plan
 ## More from Home Assistant
