@@ -18,14 +18,25 @@ Pending requests survive a server restart. If the server restarts while submitti
 
 ## How long a request waits
 
-The card says until when. An email, a file change or a comment waits for up to 24 hours. An answer to an invitation ends when the meeting starts, and a message to a chat channel after four hours. A light, a lock and a workflow step keep ten minutes, because they belong to the moment you asked. If you change an account or its permissions, its open requests end at once. You get at most one silent reminder before something ends that others wait for.
+The card says until when. If Waddleby can't check again what a request is about, it waits ten minutes.
 
-When you approve, Waddleby first checks the app again. If the meeting moved or someone wrote in the conversation since, nothing is sent and the card says what changed. An expired or changed request offers **Ask again** for a day. That makes a new request from what is true now, which you review like any other.
+| Request | Waits for up to |
+| --- | --- |
+| Email, draft, file change, new file, new issue | 24 hours |
+| Answer to an invitation or a changed event | 24 hours, but not past the meeting |
+| Change in an existing Google Doc or presentation | 12 hours |
+| Comment, pull request, message to a chat channel, update or repair of Home Assistant | 4 hours |
+| Sharing or trashing a file, a mail filter, deleting an event | 1 hour |
+| Light, lock or other device, step of a workflow | 10 minutes |
+
+If you change an account or its permissions, its open requests end at once. You get at most one silent reminder before something ends that others wait for.
+
+When you approve, Waddleby first checks the app again. If the meeting moved, its guests changed or someone wrote in the conversation since, nothing is sent and the card says what changed. An expired or changed request offers **Ask again** for a day. That makes a new request from what is true now, which you review like any other. Choose **Remove** to forget it right away.
 
 **Check first** on a card points out something unusual: an address you never wrote to or one that looks almost like a known one, a text with what looks like a password or bank number, a detail from another conversation, or many recipients. Fixed rules find it, not the model. It never blocks you, and a card without it isn't a promise that all is well.
 
 ## Review several actions
 
-When a reply asks for several approvals, they share one card. Open it and decide each action, or choose **Later** to leave it open. Closing the review decides nothing. Pip returns to that conversation after each decision and reports what happened. What you left open keeps waiting. Any further change requires a new approval. If a result is uncertain, check the original app before trying again.
+When a reply asks for several approvals, they share one card. Open it and decide each action, or choose **Later** to leave it open. Closing the review decides nothing. Pip returns to that conversation after each decision and reports what happened. What you left open keeps waiting. Actions you approve together run one after the other, and the first that isn't done stops the rest. Any further change requires a new approval. If a result is uncertain, check the original app before trying again.
 
 To change what Pip can request, see [connector permissions](/docs/connectors/).
