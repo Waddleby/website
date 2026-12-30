@@ -37,4 +37,4 @@ New versions and their images are on the [web app’s release page](https://gith
 - **Compose**. Run `python3 deploy/web.py`, then `docker compose up -d web`. The script finds the newest version, checks its signature with the GitHub CLI and writes it to `.env`.
 - **Kubernetes**. Copy the image from the release page, [check its signature](https://github.com/Waddleby/backend/blob/WADDLEBY_SOURCE_REV/deploy/releases.md#update-only-the-web-app), set `images.web` in your values file and run `helm upgrade` as usual.
 
-To go back, choose the previous version, for example `python3 deploy/web.py 0.20.0`. Remove `WADDLEBY_WEB_IMAGE` or `images.web` when you update the server, which brings a web app that was tested with it. The web app works with the last two server releases. If versions are too far apart, it tells you which one to update.
+To go back, choose the previous version, for example `python3 deploy/web.py 0.20.1`. Remove `WADDLEBY_WEB_IMAGE` or `images.web` when you update the server, which brings a web app that was tested with it. The web app works with the last two server releases. If versions are too far apart, it tells you which one to update.
