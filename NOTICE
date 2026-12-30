@@ -1,0 +1,27 @@
+Waddleby website
+Copyright 2026 Waddleby contributors
+
+The Apache License applies to the code, the texts and the guides. Parts of them
+are generated from https://github.com/Waddleby/backend, which has the same
+license.
+
+The site includes Sofia Sans and Sofia Sans Condensed under the SIL Open Font
+License. See public/assets/sofiasans-LICENSE.txt.
+
+Product and service marks belong to their respective owners. This project is
+independent of the services it connects to.
+
+Artwork
+The Apache License does not cover our artwork: Pip, the app icons, the logo, and
+our own pictures and screenshots. All rights to it are reserved. In this
+repository that is
+
+  pip.svg, pip-face.svg, social.jpg, architecture.svg, lucerne-mac.webp and
+  ferry-iphone.webp in public/assets
+  the Bern scene in src/art/bern.svg
+  the drawings of Pip in src/pages/index.astro: the shapes and colors, not the
+  code around them
+
+You may use the artwork unchanged to build, run, contribute to and pass on
+Waddleby itself, including its container images. You may not use it for another
+product, or to make a changed version look like the official Waddleby.

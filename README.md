@@ -55,16 +55,16 @@ Only the Pages deploy job can publish. Keep `WADDLEBY_PAGES_ENABLED` unset until
 2. Set the custom domain to `waddleby.app` in Pages settings before pointing DNS at GitHub. Follow the [apex domain instructions](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site). The site is built for the domain root. A project path such as `/website/` is unsupported.
 3. Once the repository is public and ready to launch, set the repository variable `WADDLEBY_PAGES_ENABLED=true` and dispatch the workflow on `main`. Enable HTTPS enforcement when GitHub issues the certificate. Verify the homepage, search, guides, old bookmarks and the setup ZIP on the public origin.
 
-## Artwork
+## License
 
-The illustrated Bern scene is original generated artwork. Sofia Sans ships with its OFL license in `public/assets/`.
+The code, the texts and the guides are licensed under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE).
 
-All rights to our artwork are reserved: Pip, the app icons, the logo, and our own pictures and screenshots. Here that is
+Sofia Sans and Sofia Sans Condensed have their own license, the SIL Open Font License. It is in [`public/assets/sofiasans-LICENSE.txt`](public/assets/sofiasans-LICENSE.txt).
+
+The license does not cover our artwork, and all rights to it are reserved: Pip, the app icons, the logo, and our own pictures and screenshots. Here that is
 
 - `pip.svg`, `pip-face.svg`, `social.jpg`, `architecture.svg`, `lucerne-mac.webp` and `ferry-iphone.webp` in `public/assets`
-- the Bern scene in `src/art/bern.svg`
+- the Bern scene in `src/art/bern.svg`, which is original generated artwork
 - the drawings of Pip in `src/pages/index.astro`
 
 You may use it unchanged to build, run, contribute to and pass on Waddleby itself, including its container images. You may not use it for another product, or to make a changed version look like the official Waddleby.
-
-This section is only about the artwork. It grants nothing for the rest of this repository.
