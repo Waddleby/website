@@ -2,7 +2,7 @@
 title: Meeting notes on Mac
 ---
 
-Use the [private Mac app](/docs/apps/) to transcribe a meeting locally. You can keep the notes on your Mac or share the reviewed text for a recap.
+Use the [Mac app](/docs/apps/) to transcribe a meeting locally. You can keep the notes on your Mac or share the reviewed text for a recap.
 
 ## Take meeting notes on Mac
 

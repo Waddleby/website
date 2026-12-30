@@ -2,7 +2,7 @@
 title: Apple apps
 ---
 
-The web client ships with every server. The Mac, iPhone and iPad apps have no download yet, so you build them yourself with Xcode. The [Apple repository](https://github.com/Waddleby/app-apple#build-and-run) explains how, also without an Apple account.
+The web client ships with every server. The Mac, iPhone and iPad apps have no download yet, so you build them yourself with Xcode. They need server v0.1.0-beta.15 or later. The [Apple repository](https://github.com/Waddleby/app-apple#build-and-run) explains how, also without an Apple account.
 
 ## Connect to your host
 

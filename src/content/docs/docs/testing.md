@@ -38,7 +38,7 @@ curl --cacert ./Waddleby-root.crt -i "https://$host:$port/readyz"
 
 ## Check sync
 
-Once you see HTTP 204, trust the [public root](/docs/server/#https-with-caddy). Open your test address, for example `https://pip.test:8443/`, finish web setup and send a message. Reopen the conversation in another signed-in browser to confirm it syncs. If you have private preview access, you can also [pair a Mac](/docs/apps/).
+Once you see HTTP 204, trust the [public root](/docs/server/#https-with-caddy). Open your test address, for example `https://pip.test:8443/`, finish web setup and send a message. Reopen the conversation in another signed-in browser to confirm it syncs. If you have built the Mac app, you can also [pair a Mac](/docs/apps/).
 
 ## Check AI and delivery
 
