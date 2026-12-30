@@ -2,7 +2,7 @@
 title: Apple Push notifications
 ---
 
-Apple Push requires the [private Apple app](/docs/apps/), though chat works without push. To get alerts outside the app, sign the native build with the Push Notifications capability and matching platform entitlements. Local ad-hoc builds can still review requests in chat.
+Apple Push requires an [Apple app](/docs/apps/) that you sign yourself, though chat works without push. To get alerts outside the app, sign the native build with the Push Notifications capability and matching platform entitlements. Local ad-hoc builds can still review requests in chat.
 
 ## Set up Apple Push
 

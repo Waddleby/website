@@ -129,7 +129,7 @@ import Analytics from '../components/Analytics.astro'
         <div class="setting-line"><label for="notion">Notion <small>Official Notion MCP server.</small></label><input id="notion" type="checkbox" role="switch"></div>
         <div id="notion-options" class="integration-options" hidden><p>After setup, sign in to each workspace in Waddleby’s Settings.</p></div>
         <div class="setting-line"><label for="live-voice">Live voice calls <small>Talk with Pip while it works. OpenAI processes your audio, which uses API credits. Set <code>WADDLEBY_LIVE_VOICE_API_KEY</code> in the server’s Compose environment. Dictation on your device works without this.</small></label><input id="live-voice" type="checkbox" role="switch"></div>
-        <div class="setting-line"><label for="push">Apple notifications <small>You’ll need the private Apple app, the Push Notifications capability and a signing key.</small></label><input id="push" type="checkbox" role="switch"></div>
+        <div class="setting-line"><label for="push">Apple notifications <small>You’ll need an Apple app that you sign yourself, the Push Notifications capability and a signing key.</small></label><input id="push" type="checkbox" role="switch"></div>
         <div id="push-options" class="integration-options" hidden>
           <div class="fields"><label>Apple team ID<input id="push-team" maxlength="10" placeholder="A1B2C3D4E5"></label><label>APNs key ID<input id="push-key" maxlength="10" placeholder="F6G7H8I9J0"></label></div>
           <details class="advanced nested"><summary>Advanced <small>Bundle ID and environment</small><i data-icon="drop"></i></summary>
