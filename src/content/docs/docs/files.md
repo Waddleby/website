@@ -10,7 +10,7 @@ Choose the paperclip in Chat or a topic, then add one image, PDF, Word document 
 
 > Compare the dates in this confirmation with our itinerary. Save a revised plan and flag anything I still need to verify.
 
-Open the file to preview it. From the menu beside it, you can save the original or attach it to an open task in the same conversation (each task can hold one file). Files sent with `/private` stay out of tasks.
+Open the file to preview it. From the menu beside it, you can save the original or attach it to an open task in the same conversation (each task can hold one file).
 
 ## Keep a document up to date
 

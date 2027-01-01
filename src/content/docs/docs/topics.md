@@ -42,7 +42,7 @@ A small panel opens over the conversation. Pip knows what you were talking about
 
 The panel disappears when you close it, and nothing from it reaches your history or memory. Choose **Keep in chat** under an answer to add that question and answer to the conversation. If you leave the panel open, it expires after an hour without a new question.
 
-The Apple app doesn’t have the panel yet. The server refuses a message that starts with `/btw` instead of saving it. To skip history and memory for a question, use [`/private`](/docs/memory/#keep-details-local-to-a-trip), which stays in the chat.
+The Apple app doesn’t have the panel yet. The server refuses a message that starts with `/btw` instead of saving it.
 
 ## When a reply takes longer
 
@@ -54,4 +54,4 @@ If you see an unsent draft instead, check your connection and send it again. You
 
 You talk to Pip in every topic. See the [kinds of work](/docs/roles/) behind it.
 
-For example, a travel update can change a route comparison while you keep chatting. Open **Activity → Background** to see what ran. A private result can stay with its parent until it matters. If a worker asks a question on a card in the topic, answer there to continue the investigation.
+For example, a travel update can change a route comparison while you keep chatting. Open **Activity → Background** to see what ran.

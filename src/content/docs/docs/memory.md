@@ -24,12 +24,12 @@ Use the Apple app's **Operating Manual** to tell Pip how to compare options, res
 
 Select the name at the top of the conversation and choose **Memory** (switch to Main Chat for global notes, or open a topic for its own notes). Use the pencil icon to confirm, change or forget a note. When you archive a topic, Pip can spot preferences that may help elsewhere, and you can check their source and expiry here. Suggestions marked for confirmation stay out of recall until you accept them.
 
-Send `/correct I prefer direct trains. => I prefer the cheapest fare.` to replace an exact note. Use `/forget I prefer the cheapest fare.` to remove it along with memories derived from that revision. A partial match can pause use of several notes for review. Original chat messages and backups are separate.
+Pip can't forget a note from a chat message. If you ask with “forget that …”, it points you to **Memory**. Forgetting a note also removes memories derived from it. Original chat messages and backups are separate.
 
 ## Keep details local to a trip
 
-Inside a trip topic, try `/remember We need space for two bikes.` Use `/remember --global` for a preference that applies to every trip. Direct commands save immediately in the **General** category. You can pick a more specific category in the memory editor. **Global** controls where Pip can use a note. In ordinary chat, Pip picks a category based on what you're deciding (for instance, a flight preference can stay under Travel even when a hotel cost affects your choice). Workers can receive selected notes or permission to search a specific category, though later additions stay outside that grant.
+Inside a trip topic, try “Remember that we need space for two bikes.” For a preference that applies to every trip, say so in Main Chat. Pip saves a message that starts with “Remember that …” immediately and word for word, in the **General** category. You can pick a more specific category in the memory editor. **Global** controls where Pip can use a note. In ordinary chat, Pip picks a category based on what you're deciding (for instance, a flight preference can stay under Travel even when a hotel cost affects your choice).
 
-Start a message with `/private` to ask about only that text. It skips history, saved memory and tools, though the message still goes to OpenAI and stays in chat. Keep secrets out of messages and notes.
+Keep secrets out of messages and notes.
 
 See how to [change your instructions](/docs/profile/) or [review learned suggestions](/docs/learning/).

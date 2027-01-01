@@ -13,8 +13,6 @@ function makeSetup(profiles, config) {
   for(const [key,on] of Object.entries({scheduledAI,connectorChecks})) if(typeof on!=='boolean') fail(key,'Turn this setting on or off.')
   integer('total',total,1,32,'Concurrent turns')
   integer('reserved',reserved,0,31,'Reserved turns')
-  const window = config.batchSeconds??180
-  integer('batch',window,1,3600,'Grouping interval')
   if (reserved >= total) fail('reserved','Reserve fewer turns than the total so background work can run.')
   const feeds=config.feeds??[]
   const ids=feeds.map(f=>f.id)
@@ -25,7 +23,7 @@ function makeSetup(profiles, config) {
     TIMEZONE:zone, SCHEDULED_AI:JSON.stringify(String(scheduledAI)), CONNECTOR_CHECKS:JSON.stringify(String(connectorChecks)),
     INFERENCE_MAX_CONCURRENT:total, INTERACTIVE_RESERVED:reserved
   }
-  Object.assign(values,agentModels.environment(config.models),{TRIAGE_WINDOW:window+'s'})
+  Object.assign(values,agentModels.environment(config.models))
   profile=agentModels.screenTemplate(profile,profiles,config,values)
   const scorer=connectorChecks && config.screening
   if(push){
