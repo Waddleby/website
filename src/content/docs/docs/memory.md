@@ -28,8 +28,8 @@ Send `/correct I prefer direct trains. => I prefer the cheapest fare.` to replac
 
 ## Keep details local to a trip
 
-Inside a trip topic, try `/remember We need space for two bikes.` Use `/remember --global` for a preference that applies to every trip. Direct commands save immediately in the **General** category. You can pick a more specific category in the memory editor. **Global** controls where Pip can use a note. In ordinary chat, Pip picks a category based on what you're deciding (for instance, a flight preference can stay under Travel even when a hotel cost affects your choice). Workers can receive selected notes or permission to search a specific category, though later additions stay outside that grant.
+Inside a trip topic, try `/remember We need space for two bikes.` Use `/remember --global` for a preference that applies to every trip. Direct commands save immediately in the **General** category. You can pick a more specific category in the memory editor. **Global** controls where Pip can use a note. In ordinary chat, Pip picks a category based on what you're deciding (for instance, a flight preference can stay under Travel even when a hotel cost affects your choice).
 
-Start a message with `/private` to ask about only that text. It skips history, saved memory and tools, though the message still goes to OpenAI and stays in chat. Keep secrets out of messages and notes.
+Keep secrets out of messages and notes.
 
 See how to [change your instructions](/docs/profile/) or [review learned suggestions](/docs/learning/).

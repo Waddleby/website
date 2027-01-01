@@ -16,7 +16,7 @@ Open the schedule from the link in chat to confirm the next run and time zone. F
 
 ## Plan work across topics
 
-Try “Wait for the hotel to confirm before preparing my arrival notes.” Pip can link tasks to expected outcomes, pause an investigation until evidence arrives, or schedule a private check-in with another worker. A check-in alone never authorizes a booking or a send.
+Try “Wait for the hotel to confirm before preparing my arrival notes.” Pip can link tasks to expected outcomes and continue once they arrive. That alone never authorizes a booking or a send.
 
 > When my time off is confirmed, compare direct flights from Zurich to Tokyo in April 2027. After that, compare hotels near Tokyo Station.
 
