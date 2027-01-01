@@ -54,7 +54,9 @@ Pip also compares bookings that share a reservation reference. This runs on your
 
 ## Time and limits
 
-By default, generated installations group routine changes for three minutes after each connector's own timing rules. Adjust the window in **Routine → Advanced**.
+Pip looks at a message to you about 20 seconds after the last one. Doors, windows and locks wait up to three minutes, and everything nobody waits for up to 15 minutes, so that one check covers several updates. These times are fixed. Some updates need no check at all, such as a pull request you merged yourself or a lamp while somebody is home.
+
+If your `.env` or Helm values still set `WADDLEBY_TRIAGE_WINDOW` or `usage.triageWindow`, delete it. It has no effect anymore.
 
 Connectors can mark a change as critical, sending it straight to Pip for its own check (though your pause and mute choices still apply). Pip separately decides whether it warrants an alert during quiet hours, and every external change still needs your approval.
 

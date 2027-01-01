@@ -82,16 +82,11 @@ import Analytics from '../components/Analytics.astro'
       </div>
       <div class="tip"><i data-icon="moon"></i><p>Quiet hours start as 22:00 to 07:00. After setup, choose your own under <strong>Settings → Your Day</strong>.</p></div>
       <details class="extra advanced" id="routine-advanced">
-        <summary><i data-icon="tune"></i> Advanced <small>Grouping and screening</small><i data-icon="drop"></i></summary>
+        <summary><i data-icon="tune"></i> Advanced <small>Screening</small><i data-icon="drop"></i></summary>
         <div id="wake-controls">
-          <label>Collect related updates for<select id="batch">
-            <option value="30">30 seconds</option><option value="60">1 minute</option>
-            <option value="120">2 minutes</option><option value="180" selected>3 minutes</option>
-            <option value="300">5 minutes</option><option value="600">10 minutes</option><option value="900">15 minutes</option>
-          </select></label>
           <div class="screen-settings" id="screen-settings"></div>
         </div>
-        <p class="field-text" id="wake-off" hidden>Turn on automatic connector checks to change how updates are grouped and sorted.</p>
+        <p class="field-text" id="wake-off" hidden>Turn on automatic connector checks to change how updates are screened.</p>
       </details>
     </section>
     <section class="step" aria-labelledby="models-title" hidden>

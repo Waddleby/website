@@ -50,7 +50,7 @@ for (const [name,options] of Object.entries({
   'Home Assistant and local screening':{...defaults,ha:true,screening:local},
   // Backends up to v0.1.0-beta.11 cannot use another screening provider.
   push:{...defaults,push,screening:composeProfile.codex?undefined:provider},
-  everything:{...sample,connectorChecks:true,ha:true,push,voice:true,feeds,models,batchSeconds:300,screening:hosted}
+  everything:{...sample,connectorChecks:true,ha:true,push,voice:true,feeds,models,screening:hosted}
 })) {
   const output = makeSetup(composeProfile,options)
   execFileSync('sh',['-n'],{input:output.setup})
@@ -85,7 +85,7 @@ for (const [name,options] of Object.entries({
     SCHEDULED_AI:String(options.scheduledAI??true),CONNECTOR_CHECKS:String(options.connectorChecks??true)})
   for (const service of [worker,agent]) has(service,{INFERENCE_MAX_CONCURRENT:String(options.total)})
   has(worker,{INTERACTIVE_RESERVED:String(options.reserved),
-    TRIAGE_WINDOW:(options.batchSeconds??180)+'s',TRIAGE_MODE:options.screening?.mode??'local'})
+    TRIAGE_MODE:options.screening?.mode??'local'})
   has(chat,{WEB_ORIGIN:origin,LIVE_VOICE_API_KEY:options.voice?env.WADDLEBY_LIVE_VOICE_API_KEY:undefined,APNS_TOPIC:options.push?.topic,
     [composeProfile.codex?'APNS_TEAM':'APPLE_TEAM']:options.push?.team})
   has(gateway,{TIMEZONE:options.zone,CONNECTIONS_HOMEASSISTANT:options.ha?'true':undefined})

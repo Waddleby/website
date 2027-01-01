@@ -44,7 +44,7 @@ function initConfigurator() {
     const value = id => get(id).value.trim()
     return {
       host:value('host').toLowerCase(),internalTLS:get('internalTLS').checked,port:number('port'),zone:value('zone'),scheduledAI:get('scheduledAI').checked,connectorChecks:get('connectorChecks').checked,total:number('total'),reserved:number('reserved'),
-      screening:readScreening(get('connectorChecks').checked),batchSeconds:Number(value('batch')),models:selection.raw,selection,
+      screening:readScreening(get('connectorChecks').checked),models:selection.raw,selection,
       ha,push,voice:get('live-voice').checked,feeds:active
     }
   }
@@ -83,7 +83,6 @@ function initConfigurator() {
     rows[0].textContent=zone.replaceAll('_',' ')+' · '+address+' · Caddy '+(config.internalTLS?'private certificates':'public certificates')
     const routine=[config.scheduledAI?'Pip follows up by itself':'Scheduled AI checks paused']
     if(!config.connectorChecks)routine.push('Automatic connector checks paused')
-    else routine.push('Updates grouped for '+get('batch').selectedOptions[0].textContent)
     rows[1].textContent=routine.join('\n')
     const capacity=total!==4||reserved!==1?' · '+total+' turns at once, '+reserved+' kept for chat':''
     rows[2].textContent=selection.summary+capacity
