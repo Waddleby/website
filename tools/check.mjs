@@ -44,7 +44,7 @@ console.log('PASS setup refuses another backend revision')
 // Releases replace the Compose templates without a review. Each template and overlay appears once,
 // so a renamed setting or a credential in the wrong service stops the deployment.
 const feeds = connectionOptions.ids.map(id=>({id}))
-for (const [name,options] of Object.entries({
+for (const [name,options] of Object.entries(composeProfile.settings ? {defaults,'private network':sample} : {
   defaults,
   'private network':sample,
   'Home Assistant and local screening':{...defaults,ha:true,screening:local},
@@ -81,6 +81,19 @@ for (const [name,options] of Object.entries({
   has(caddy,{HOST:options.host,CADDY_TLS:options.internalTLS?'tls internal':''})
   assert(output.setup.includes('-fsSi '+(options.internalTLS?'--cacert ./Waddleby-root.crt ':'')+origin+'/readyz'),name)
 
+  if (composeProfile.settings) {
+    // The settings page owns these. A value here would be ignored or taken over unseen.
+    assert.doesNotMatch(output.compose,/WADDLEBY_(?:MODELS|TRIAGE|DECISIONS|SLACK|APNS|APPLE|MEET|LIVE_VOICE|SCHEDULED_AI|CONNECTOR_CHECKS)/,name)
+    has(chat,{WEB_ORIGIN:origin,TIMEZONE:options.zone})
+    has(gateway,{WEB_ORIGIN:origin})
+    has(worker,{INFERENCE_MAX_CONCURRENT:String(options.total),INTERACTIVE_RESERVED:String(options.reserved)})
+    assert.deepEqual(sources(gateway),['bus_gateway'],name)
+    // Without its volume an app disappears from the settings, and its accounts with it.
+    for (const id of ['google','slack','github','homeassistant']) assert(gateway.volumes.some(v=>v.source==='accounts_'+id),name+': '+id)
+    for (const service of [gateway,agent]) assert(!('db' in service.networks),name)
+    assert.deepEqual(JSON.parse(output.slack).oauth_config.redirect_urls,[origin+'/oauth/slack/callback'])
+    continue
+  }
   for (const service of [worker,chat]) has(service,{TIMEZONE:options.zone,
     SCHEDULED_AI:String(options.scheduledAI??true),CONNECTOR_CHECKS:String(options.connectorChecks??true)})
   for (const service of [worker,agent]) has(service,{INFERENCE_MAX_CONCURRENT:String(options.total)})
@@ -143,7 +156,7 @@ for (const [name,options] of Object.entries({
     assert.deepEqual(JSON.parse(unpacked),entries)
   }
 }
-assert(!makeSetup(composeProfile,{...defaults,screening:local,connectorChecks:false}).compose.includes('\n  triage:\n'))
+assert(composeProfile.settings || !makeSetup(composeProfile,{...defaults,screening:local,connectorChecks:false}).compose.includes('\n  triage:\n'))
 assert(composeProfile.split || composeProfile.caddyfile.includes('remote_ip private_ranges') && composeProfile.caddyfile.includes('reverse_proxy chat:8080'))
 console.log('PASS Compose profiles, credential isolation, shell syntax and ZIP contents')
 
@@ -155,7 +168,7 @@ for (const [field,changes] of [
   ['screen-temp',{screening:{...local,temperature:4}}],['screen-endpoint',{screening:{...local,endpoint:'http://test.invalid/?key=1'}}],
   ['screen-endpoint',{screening:{...local,endpoint:'http://name@test.invalid/v1'}}],['screen-budget',{screening:{...hosted,budget:-1}}],
   [composeProfile.codex?'screening':'screen-endpoint',{screening:{...provider,endpoint:'http://models.example.org/api/v1'}}]
-]) assert.throws(()=>makeSetup(composeProfile,{...defaults,...changes}),{field},JSON.stringify(changes))
+].filter(([field])=>!composeProfile.settings || /^(?:host|port|total|reserved)$/.test(field))) assert.throws(()=>makeSetup(composeProfile,{...defaults,...changes}),{field},JSON.stringify(changes))
 console.log('PASS invalid inputs')
 
 const guides = new URL('../src/content/docs/docs/', import.meta.url)

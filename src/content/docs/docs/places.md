@@ -58,7 +58,13 @@ With a key from a paid Apple developer account, the Weather and Maps connectors 
 
 1. In [Identifiers](https://developer.apple.com/account/resources/identifiers/list), register a **Maps ID** such as `maps.com.example.pip` and a **Services ID** such as `com.example.pip.weather`.
 2. In [Keys](https://developer.apple.com/account/resources/authkeys/list), create a key with **Maps** and **WeatherKit**. For Maps, choose **Configure** and select your Maps ID. Download the `.p8` file. You can also add both to a key you already use for push.
+:::web
+3. Open **Settings → Server → Apple Weather and Maps**, choose the file and enter the team ID, the key ID and the Services ID.
+:::
+
+:::env
 3. With Docker Compose, save the file as `private/apple_maps_key` and set `WADDLEBY_APPLE_TEAM`, `WADDLEBY_APPLE_KEY_ID` and `WADDLEBY_APPLE_WEATHER_SERVICE` (the Services ID). Then add `apple` to your [enabled apps](/docs/connectors/). With Helm, set `connectors.apple` and add the file to the Secret as `apple_maps_key`.
+:::
 
 The key stays on your server. Apple receives the places you ask about. If Apple Weather answers `NOT_ENABLED`, check that the Services ID exists and that WeatherKit is turned on for the key.
 

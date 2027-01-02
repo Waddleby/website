@@ -72,6 +72,8 @@
   "/docs/meetings/#take-meeting-notes-on-mac": "/docs/mac-notes/#take-meeting-notes-on-mac",
   "/docs/connectors/#choose-an-event-source": "/docs/events/#choose-an-event-source",
   "/docs/connectors/#optional-webhooks": "/docs/events/#optional-webhooks",
+  "/docs/google/#create-a-google-cloud-project": "/docs/google/#choose-the-kind-of-app",
+  "/docs/google/#choose-apis-and-permissions": "/docs/google/#turn-on-the-apis",
   "/docs/google/#link-your-account": "/docs/google-accounts/#link-your-account",
   "/docs/google/#troubleshoot-google-sign-in": "/docs/google-accounts/#troubleshoot-google-sign-in",
   "/docs/google/#google-tasks": "/docs/google-tools/#google-tasks",

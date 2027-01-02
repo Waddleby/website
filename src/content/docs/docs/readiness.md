@@ -30,7 +30,13 @@ The installer validates the selected services and mounts, prepares credentials, 
 For a local test without provider sign-in use `python3 deploy/install.py --skip-login`. Set the owner password in the browser, then stop at the ChatGPT step. To continue later, run `docker compose exec agent codex login --device-auth` and retry the step. The separate plan provider has its own sign-in flow.
 :::
 
+:::web
+Apps, keys and models are set up afterwards in the web app under [**Settings → Server**](/docs/settings-guide/#settings--server). If you downloaded the website generator ZIP, follow its `setup.sh` instructions instead. That script checks one live model reply.
+:::
+
+:::env
 For manual connectors, prepare your [complete app list](/docs/connectors/#manual-installations) first, including any credential files, and add `private/apps.json` to your Compose selection. If you downloaded the website generator ZIP, follow its `setup.sh` instructions instead. That script checks one live model reply.
+:::
 
 ## Diagnostics
 

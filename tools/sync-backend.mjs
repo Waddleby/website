@@ -26,6 +26,8 @@ const origin = 'https://github.com/Waddleby/backend'
 const codex = source('compose.yaml').includes('codex_home')
 // Later the web app got its own container, and Caddy became a part of every installation.
 const split = /^  web:$/m.test(source('compose.yaml'))
+// After beta.20 apps, keys and models moved from the environment to the web app.
+const settings = split && !git('ls-tree','--name-only',commit,'deploy/compose/apps.json').trim()
 let webImage
 if (split && tag) {
   const response = await fetch('https://api.github.com/repos/Waddleby/backend/releases/tags/'+tag, {
@@ -71,22 +73,23 @@ function templateFor(files) {
 function generate() {
   writeFileSync(join(directory,'compose.yaml'),source('compose.yaml'))
   writeFileSync(join(directory,'compose.caddy.yaml'),source('deploy/compose/caddy.yaml'))
-  const apps = JSON.parse(source('deploy/compose/apps.json'))
-  for (const key of ['homeassistant','push']) {
+  const apps = settings ? {} : JSON.parse(source('deploy/compose/apps.json'))
+  for (const key of Object.keys(apps).filter(key=>['homeassistant','push'].includes(key))) {
     const {environment,volumes=[],secrets={}} = apps[key]
     const service = {environment,volumes,secrets:Object.keys(secrets)}
     const mounts = Object.fromEntries(volumes.map(mount=>[mount.split(':')[0],{}]))
     writeFileSync(join(directory,'compose.'+key+'.yaml'),JSON.stringify({services:{[key==='push'?'chat':'gateway']:service},volumes:mounts,secrets}))
   }
-  const profiles = {commit,tag,codex,split,webImage}
+  const profiles = {commit,tag,codex,split,settings,webImage}
   for (const ha of [false,true]) for(const push of [false,true]) {
+    if (settings && (ha || push)) continue
     const files=[]
     if (ha) files.push('homeassistant')
     if (push) files.push('push')
     profiles[['base',...files].join('-')]=templateFor(files)
   }
   profiles.scorers={}
-  for (const key of ['model','triage']) {
+  for (const key of settings ? [] : ['model','triage']) {
     const overlay=source('deploy/compose/'+key+'.yaml')
     const [service,secrets]=overlay.split('\n  triage:\n')[1].split('\nsecrets:\n')
     profiles.scorers[key]={service:'  triage:\n'+service.trimEnd()+'\n',secrets:secrets.trimEnd()+'\n'}
@@ -110,7 +113,7 @@ function generate() {
   }
   assert(sections.length >= 3)
   guide('environment','Compose environment',
-    'This reference covers the [source installation](/docs/source/) with a separate gateway. See [how screening works](/docs/settings-guide/#screen-routine-changes). These are the base Compose and Caddy settings before the [generator](/configure/) applies your choices. Optional overlays add their own settings. Expressions of the form `${NAME:-value}` use the fallback when the variable is empty or unset.\n\n'+sections.join('\n\n'))
+    'This reference covers the [source installation](/docs/source/) with a separate gateway. '+(settings?'Apps, keys, models and background work are in the web app under **Settings → Server**. Settings without a value here only pass on what an older installation still has, once. ':'See [how screening works](/docs/settings-guide/#screen-routine-changes). ')+'These are the base Compose and Caddy settings before the [generator](/configure/) applies your choices. Optional overlays add their own settings. Expressions of the form `${NAME:-value}` use the fallback when the variable is empty or unset.\n\n'+sections.join('\n\n'))
 
   const contract = 'contracts/client/v1/'
   const spec = JSON.parse(source(contract+'openapi.json'))
@@ -129,7 +132,7 @@ try {
     writeFileSync(new URL('../'+file,import.meta.url),content)
     hashes[file] = createHash('sha256').update(content).digest('hex')
   }
-  writeFileSync(new URL('../backend.lock.json',import.meta.url),JSON.stringify({commit, architectureCommit, tag, download, codex, split, hashes},null,2)+'\n')
+  writeFileSync(new URL('../backend.lock.json',import.meta.url),JSON.stringify({commit, architectureCommit, tag, download, codex, split, settings, hashes},null,2)+'\n')
   console.log('Updated', files.size, 'public files from',commit)
 } finally {
   rmSync(directory,{recursive:true,force:true})

@@ -33,11 +33,17 @@ Choose **Refresh tools** to load the provider’s current list. Tools you’ve r
 
 ## Manual installations
 
+:::web
+Every connector is ready after the installation. Google and Slack need an app of your own first, which you add under [**Settings → Server**](/docs/settings-guide/#settings--server). You can link several accounts of every kind.
+:::
+
+:::env
 For a manual Compose install, run `python3 deploy/prepare.py --apps google slack` with the complete list of apps you want. Choose from `google`, `meet-events` (requires `google`), `slack`, `discord`, `github`, `linear`, `notion`, `homeassistant`, `push` and `voice`. Set up the required credentials before starting the services.
 
 Add `private/apps.json` once to `COMPOSE_FILE` after `compose.yaml` and before `deploy/compose/caddy.yaml`. The file contains environment references and mounts for the selected apps. If you run setup again without `--apps`, it keeps your selection. A new list replaces the old one.
 
 If you used the [generator](/configure/), select the apps there instead. Your downloaded Compose file already includes them.
+:::
 
 ## Manage connectors and skills
 

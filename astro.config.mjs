@@ -12,10 +12,11 @@ const backendVersions = {
     'astro:config:setup'({config}) {
       config.markdown.processor.options.mdastPlugins.push({
         // Text in :::codex is for v0.1.0-beta.11 and older, text in :::plan for later versions.
+        // Text in :::env is for versions up to v0.1.0-beta.20, text in :::web for those with Settings → Server.
         name: 'backend-runtime',
         // :::split is for releases with the web app in its own container, :::joined for earlier ones.
         containerDirective(node, ctx) {
-          if ([backend.codex ? 'plan' : 'codex', backend.split ? 'joined' : 'split'].includes(node.name)) ctx.removeNode(node)
+          if ([backend.codex ? 'plan' : 'codex', backend.split ? 'joined' : 'split', backend.settings ? 'env' : 'web'].includes(node.name)) ctx.removeNode(node)
         },
       }, {
         name: 'backend-versions',
