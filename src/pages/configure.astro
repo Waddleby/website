@@ -40,7 +40,7 @@ import Analytics from '../components/Analytics.astro'
   </div>
   <div class="ground"><div class="wrap">
     <h1>Build from source</h1>
-    <p>Answer five short steps and download a Docker Compose setup for <a href={`https://github.com/Waddleby/backend/tree/${backend.commit}`} target="_blank" rel="noopener">backend {backend.tag ?? backend.commit.slice(0,7)}</a>. If you don’t need to build it yourself, <a href="/docs/releases/">install the release</a> instead.</p>
+    <p>{backend.settings ? 'Answer a few questions' : 'Answer five short steps'} and download a Docker Compose setup for <a href={`https://github.com/Waddleby/backend/tree/${backend.commit}`} target="_blank" rel="noopener">backend {backend.tag ?? backend.commit.slice(0,7)}</a>. If you don’t need to build it yourself, <a href="/docs/releases/">install the release</a> instead.</p>
   </div></div>
 </div>
 <main id="configure" tabindex="-1" class="builder">

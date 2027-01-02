@@ -1,6 +1,6 @@
 // Browser and test entry point. No form data leaves this page.
 function makeSetup(profiles, config) {
-  const {ha,push,zone,total,reserved} = config
+  const {zone,total,reserved} = config, {ha,push} = profiles.settings ? {} : config
   const fail = (field, message) => { throw Object.assign(new Error(message), {field}) }
   function integer(key, n, min, max, label) {
     if (!Number.isInteger(n) || n < min || n > max) fail(key, label+' must be a whole number from '+min+' to '+max+'.')
@@ -9,6 +9,8 @@ function makeSetup(profiles, config) {
   if (!/^[a-zA-Z0-9_+/-]+$/.test(zone)) fail('zone','Select a time zone.')
   try { new Intl.DateTimeFormat('en', {timeZone:zone}) }
   catch { fail('zone','Select a valid time zone.') }
+  // Later versions have apps, keys, models and background work in the web app.
+  if (profiles.settings) config={host:config.host,port:config.port,internalTLS:config.internalTLS,zone,total,reserved}
   const {scheduledAI=true,connectorChecks=true}=config
   for(const [key,on] of Object.entries({scheduledAI,connectorChecks})) if(typeof on!=='boolean') fail(key,'Turn this setting on or off.')
   integer('total',total,1,32,'Concurrent turns')
@@ -19,12 +21,14 @@ function makeSetup(profiles, config) {
   if(new Set(ids).size!==ids.length||ids.some(id=>!connectionOptions.ids.includes(id))) fail('settings','Invalid connector selection.')
   let profile = profiles['base'+(ha?'-homeassistant':'')+(push?'-push':'')]
   if(typeof profile!=='string') fail('settings','Reload this page to get the matching Compose templates.')
-  const values = {
-    TIMEZONE:zone, SCHEDULED_AI:JSON.stringify(String(scheduledAI)), CONNECTOR_CHECKS:JSON.stringify(String(connectorChecks)),
-    INFERENCE_MAX_CONCURRENT:total, INTERACTIVE_RESERVED:reserved
+  const values = {TIMEZONE:zone, INFERENCE_MAX_CONCURRENT:total, INTERACTIVE_RESERVED:reserved}
+  if (profiles.settings) {
+    // They only pass on the settings of an older installation.
+    profile=profile.replace(/^ +WADDLEBY_(?:MODELS_\w+|TRIAGE_\w+|SCHEDULED_AI|CONNECTOR_CHECKS|UPDATE_TIMING): \$\{.*:-\}\n/gm,'')
+  } else {
+    Object.assign(values,{SCHEDULED_AI:JSON.stringify(String(scheduledAI)), CONNECTOR_CHECKS:JSON.stringify(String(connectorChecks))},agentModels.environment(config.models))
+    profile=agentModels.screenTemplate(profile,profiles,config,values)
   }
-  Object.assign(values,agentModels.environment(config.models))
-  profile=agentModels.screenTemplate(profile,profiles,config,values)
   const scorer=connectorChecks && config.screening
   if(push){
     for(const key of ['team','key','topic']){
@@ -44,7 +48,7 @@ function makeSetup(profiles, config) {
     compose = compose.replace(/(\n  chat:\n(?:    [^\n]*\n)*?    environment:\n)/,'$1'+(profiles.codex?'      WADDLEBY_LIVE_VOICE: "true"\n':'')+'      WADDLEBY_LIVE_VOICE_API_KEY: ${WADDLEBY_LIVE_VOICE_API_KEY:?Set the OpenAI key for calls}\n')
   }
   let slack
-  if (ids.includes('slack')) {
+  if (profiles.settings || ids.includes('slack')) {
     const manifest = profiles.slackManifest
     if (!manifest?.oauth_config) fail('settings','Reload the page for the Slack app manifest.')
     slack = JSON.stringify({...manifest,oauth_config:{...manifest.oauth_config,
@@ -91,7 +95,7 @@ function makeSetup(profiles, config) {
     // A release names its web app. For any other commit the script picks a signed one, once.
     ...(profiles.split && !profiles.webImage ? ['grep -q "^WADDLEBY_WEB_IMAGE=" .env 2>/dev/null || python3 deploy/web.py'] : []),
     ...connectionOptions.setupNotes(feeds),
-    ...(slack ? ['# Import slack-manifest.json at https://api.slack.com/apps before running setup.',
+    ...(slack && !profiles.settings ? ['# Import slack-manifest.json at https://api.slack.com/apps before running setup.',
       '# Set WADDLEBY_SLACK_CLIENT_ID and WADDLEBY_SLACK_CLIENT_SECRET in the private .env file.',
       '# For live events add WADDLEBY_SLACK_APP_TOKEN with connections:write.'] : []),
     ...(ids.includes('google') ? ['# Register '+origin+'/oauth/google/callback before downloading the Web client JSON.'] : []),

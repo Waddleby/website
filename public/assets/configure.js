@@ -6,12 +6,19 @@ function initConfigurator() {
   const names = {compose:'compose.waddleby.yaml',setup:'setup.sh',slack:'slack-manifest.json'}
   const help = {
     compose:'Extract the ZIP into your backend folder. If you already use a proxy, check deploy/Caddyfile before you replace its configuration.',
-    slack:'Import this file when creating your Slack app. Keep the client ID and secret in your server’s private .env file.',
+    slack:'Import this file when creating your Slack app. '+(composeProfile.settings?'Then enter its client ID and secret under Settings → Server in the web app.':'Keep the client ID and secret in your server’s private .env file.'),
     setup:'Read through the script, then run sh setup.sh in the backend folder. It uses your account to test one live reply.',
   }
   let selected = 'compose', files, copyTimer
-  const panels = [...form.querySelectorAll('.step')]
-  const steps = [...get('steps').querySelectorAll('button')]
+  // These steps are in the web app of later versions. Their fields keep the defaults.
+  const moved = panel => composeProfile.settings && ['routine-title','models-title','tools-title'].includes(panel.getAttribute('aria-labelledby'))
+  const everyPanel = [...form.querySelectorAll('.step')]
+  const everyStep = [...get('steps').querySelectorAll('button')]
+  const panels = everyPanel.filter(panel=>!moved(panel))
+  const steps = everyStep.filter((button,i)=>!moved(everyPanel[i]))
+  everyStep.forEach(button=>{ button.hidden=!steps.includes(button) })
+  steps.forEach((button,i)=>{ button.querySelector('span').textContent=String(i+1) })
+  get('review').querySelectorAll('button').forEach((button,i)=>{ button.hidden=moved(everyPanel[i]) })
   const review = panels.length - 1
   let current = 0, editing = false
   let touched = new WeakSet()
@@ -128,7 +135,7 @@ function initConfigurator() {
     get('reserved').max=String(Math.max(0,total-1))
     get('capacity-note').textContent=total>reserved?('Pip can work on '+(total-reserved===1?'one thing':total-reserved+' things')+' in the background at once. Each conversation takes one turn at a time.'):'Keep fewer turns for chat, so at least one is left for background work.'
     get('bundle-contents').textContent='Your ZIP includes compose.waddleby.yaml, deploy/Caddyfile'+(composeProfile.split?', deploy/https.caddy':'')+' and setup.sh'+
-      (config.feeds.some(f=>f.id==='slack')?', plus slack-manifest.json.':'.')
+      (composeProfile.settings?', plus slack-manifest.json for a Slack app. Connect apps, add keys and choose models after the setup under Settings → Server.':config.feeds.some(f=>f.id==='slack')?', plus slack-manifest.json.':'.')
     get('port-label').textContent=port||'Check port'
     get('advance').querySelector('span').textContent=editing?'Return to review':
       current===toolsStep ? (config.feeds.length||config.ha||config.push||config.voice?'Review setup':'Skip to review'):'Continue'
@@ -138,7 +145,7 @@ function initConfigurator() {
     const config=readConfig()
     describe(config)
     for (const tab of tabs) {
-      if (tab.dataset.output==='slack') tab.hidden=!config.feeds.some(f=>f.id==='slack')
+      if (tab.dataset.output==='slack') tab.hidden=!composeProfile.settings && !config.feeds.some(f=>f.id==='slack')
       if (tab.hidden && selected===tab.dataset.output) selected='compose'
     }
     for (const field of form.querySelectorAll('[aria-invalid]')) {
