@@ -6,7 +6,13 @@ With only [Google OAuth](/docs/google/), Calendar checks for a recap about 20 mi
 
 [Gmail events](/docs/google-events/#gmail) use the same topic, subscription and key, with one more permission.
 
+:::web
+These instructions need v0.1.0-beta.21 or newer and work for every kind of installation.
+:::
+
+:::env
 These instructions apply to manual Compose installations. The generator doesn’t include the Pub/Sub overlay. Before you start, check [which service handles connectors](/docs/readiness/#identify-your-installation).
+:::
 
 ## Prepare Google Cloud
 
@@ -39,6 +45,22 @@ The subscriber needs [consume permission on this subscription](https://docs.clou
 
 ## Configure the server
 
+:::web
+Create a key file for the reader on your computer or in Cloud Shell. If your organization prohibits service account keys, keep timer-based recaps.
+
+```sh
+gcloud iam service-accounts keys create waddleby-reader.json --iam-account="$READER"
+```
+
+1. Open **Settings → Server** and edit the Google app that belongs to this project.
+2. Open **Advanced settings** and choose the file under **Key for instant updates**.
+3. Leave the topic and the subscription empty if you used the names above. Otherwise enter both in full, such as `projects/my-project/topics/my-topic`.
+4. Save. The app now shows **instant updates**. Delete the downloaded file.
+
+Do the same in the project of every other Google app whose accounts should report changes right away.
+:::
+
+:::env
 On the Docker host, go to the backend directory and save the subscriber JSON as `private/google_pubsub.json`. Keep it separate from the existing OAuth JSON. Never paste the key into chat or the web form.
 
 If local service account keys are prohibited, keep timer-based recaps. If they’re allowed, you can create the file on the host with the following commands. First make sure you’ve selected the correct gcloud project and `READER`.
@@ -65,6 +87,7 @@ service=chat
 if docker compose config --services | grep -qx gateway; then service=gateway; fi
 docker compose up -d --wait "$service"
 ```
+:::
 
 ## Enable transcript checks
 
@@ -84,4 +107,10 @@ Look for a single recap in Activity and check the selected service’s log for s
 
 Clear the event option and save. Old grants can no longer trigger recaps, and short-lived Workspace subscriptions expire on their own.
 
+:::web
+To remove event delivery completely, remove the Google app under **Settings → Server** and add it again without the key. Its accounts then ask for a new sign-in. Retire the subscription, topic and key in Google Cloud after confirming they are unused.
+:::
+
+:::env
 To remove event delivery completely, rerun `python3 deploy/prepare.py --apps` with all previously selected apps except `meet-events`, recreate the selected service and retire the dedicated subscription, topic and subscriber key after confirming they are unused.
+:::

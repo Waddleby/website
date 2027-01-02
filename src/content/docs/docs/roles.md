@@ -4,7 +4,13 @@ title: "Kinds of work and glossary"
 
 Pip is the assistant you talk to, in Main Chat, in topics and in calls. Behind the scenes the work is split into parts that share an installation and provider account. Each part gets only the context for its task. You can [change the model each one uses](/docs/codex/#choose-a-model).
 
+:::web
+The apps and **Settings → Server** show the work. The setting name appears only in logs, metrics and `waddleby plan check`.
+:::
+
+:::env
 The apps and the generator show the work. The setting name appears only in `.env` and Helm values, logs and metrics.
+:::
 
 | Work | What Pip does there | Setting name |
 | --- | --- | --- |

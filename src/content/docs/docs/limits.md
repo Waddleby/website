@@ -8,10 +8,18 @@ Use these settings for Docker Compose. For Kubernetes, [set the chart limits](/d
 
 After you enable an account, review Activity. Allow only the reads you need and require review before sending messages or making other external changes. Pause background processing before disconnecting a provider during maintenance.
 
+:::web
+- **Scheduled work** under **Settings → Server** pauses scheduled AI work such as follow-ups, recurring tasks and research. Simple reminders still arrive.
+- **Changes in connected apps** there pauses automatic checks of your connected apps.
+:::
+
+:::env
 - `WADDLEBY_SCHEDULED_AI=false` pauses scheduled AI work such as follow-ups, recurring tasks and research. Simple reminders still arrive.
 - `WADDLEBY_CONNECTOR_CHECKS=false` pauses automatic checks of your connected apps.
 - Neither has a daily quota. Pip decides what is worth a notification, and Activity shows how much ran today.
-- [Screening with a provider](/docs/settings-guide/#screen-routine-changes) has a separate `WADDLEBY_TRIAGE_MONTHLY_TOKENS` allowance, defaulting to 50000000. Once you use up the allowance, Waddleby skips the scoring. Your own server has no allowance. Ordinary inference may continue. By default, Waddleby groups updates locally.
+:::
+
+- [Screening with a provider](/docs/settings-guide/#screen-routine-changes) has a separate monthly allowance, 50 million tokens by default. Once you use up the allowance, Waddleby skips the scoring. Your own server has no allowance. Ordinary inference may continue. By default, Waddleby groups updates locally.
 - Voice, direct chats, research, onboarding and background memory work can use other provider allowances. Use provider-side spending controls where available. No single Waddleby setting limits all spending.
 
 :::plan

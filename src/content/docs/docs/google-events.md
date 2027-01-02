@@ -27,7 +27,14 @@ Gmail sends its events through Google Pub/Sub. Waddleby fetches them, so you don
      --role=roles/pubsub.publisher
    ```
 
+:::web
+3. Add the key to the Google app of this project, as in [Configure the server](/docs/meet-events/#configure-the-server). Repeat all steps for each further Google app, because Google accepts only a topic in the app’s own project.
+:::
+
+:::env
 3. Add the topic, subscription and key to your server. For Compose, follow [Configure the server](/docs/meet-events/#configure-the-server). With Helm, set `connectors.meetTopic` and `connectors.meetSubscription`, and store the key as `google_pubsub` in your Secret.
+:::
+
 4. In **Settings → Connectors**, open Gmail. Set **Search threads** to **Always allow**, turn on scheduled reads and **Check for changes automatically**, then save.
 
 If your organization only shares with its own domain, an administrator has to make an exception for Gmail’s service account. Google sends your address and a history number through Pub/Sub, never the content of a message.

@@ -6,6 +6,23 @@ Start with [the chart and credentials](/docs/helm/#fresh-credentials-and-install
 
 ## Optional integrations
 
+:::web
+Apps at Google and Slack, keys, models, calls, push notifications, screening and background work are in the web app under [**Settings → Server**](/docs/settings-guide/#settings--server). The chart only decides what the pods may reach.
+
+| Value | Default | For |
+| --- | --- | --- |
+| `network.gatewayHTTPS` | true | Connected apps, remote MCP servers and screening |
+| `network.apiHTTPS` | true | Calls and push notifications |
+| `network.homeAssistant.cidr`, `port` | None | Home Assistant on a private address, as a single `/32` |
+| `network.triage.cidr`, `port` | None | A screening model on your own server, as a single `/32` |
+| `connectors.github` and so on | true | Set one to `false` to hide it |
+
+Register `/oauth/google/callback` and `/oauth/slack/callback` below `web.origin`. The settings page shows both addresses in full.
+
+**Values from earlier charts** such as `models`, `voice`, `push`, `triage` and `usage` are taken over by the first start and then ignored. The notes after the upgrade list the ones to delete.
+:::
+
+::::env
 - **Combined chart**. Enable `network.apiHTTPS` for cloud connectors, public MCP endpoints, voice or push. The API receives the corresponding Secret keys.
 - **Separate gateway chart**. Enable `network.gatewayHTTPS` for cloud connectors or public MCP endpoints and `network.apiHTTPS` for voice or push. Connector keys go to the gateway.
 
@@ -39,11 +56,17 @@ Add the keys below to the existing Secret before installation or upgrade.
 :::
 
 Use the exact API key values, because newlines in environment variables are significant. Your provider may charge for screening and voice.
+::::
 
 When you rotate credentials, increase `secretRevision`. Updating a Secret doesn’t reset existing PostgreSQL login passwords, so coordinate password changes with the database administrator. If you change broker credentials, regenerate the matching NATS configuration.
 
 ## Usage settings
 
+:::web
+The switches for scheduled work, changes in connected apps and screening are under **Settings → Server**. They do not cap foreground chat, all model usage or provider charges. See [operating checks](/docs/readiness/).
+:::
+
+:::env
 The API and worker use the same settings. Set them in your private values file before installing or upgrading.
 
 | Setting | Default | Scope |
@@ -55,3 +78,4 @@ The API and worker use the same settings. Set them in your private values file b
 Charts up to v0.1.0-beta.5 used `usage.dailyAIRuns` and `usage.dailyUpdates`. Remove both keys before upgrading, because the chart rejects unknown values. If `dailyAIRuns` was 0, set `scheduledAI: false` to keep that work paused.
 
 These settings do not cap foreground chat, all model usage or provider charges. Keep `triage: local` and `voice: false` unless you intend to use those services. See [operating checks](/docs/readiness/).
+:::

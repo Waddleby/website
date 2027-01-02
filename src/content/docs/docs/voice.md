@@ -2,7 +2,11 @@
 title: Voice mode
 ---
 
-Use the phone button to talk to Pip. Calls require a server with [live voice enabled](https://github.com/Waddleby/backend/blob/WADDLEBY_RELEASE_TAG/deploy/web.md#live-voice). Keep the API key on the server. Live audio and transcripts use an external provider and can incur charges.
+Use the phone button to talk to Pip. Calls require a server with [live voice enabled](https://github.com/Waddleby/backend/blob/WADDLEBY_RELEASE_TAG/deploy/web.md#live-voice). Live audio and transcripts use an external provider and can incur charges.
+
+:::web
+To enable calls, add an OpenAI key under **Settings → Server → Calls** and choose **Test**. Under **Advanced settings** you can enter the address and model of another provider that offers the same live sessions.
+:::
 
 ## Make a call
 
