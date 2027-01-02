@@ -12,7 +12,7 @@ Pip needs your approval each time it creates, completes or reopens a task. A sim
 
 ## Work with Google files
 
-Check the [APIs and scopes](/docs/google/#choose-apis-and-permissions) for Docs, Sheets and Slides. Connect each service separately. Choose the account and verify the file ID before approving a change.
+Check the [APIs and scopes](/docs/google/#turn-on-the-apis) for Docs, Sheets and Slides. Connect each service separately. Choose the account and verify the file ID before approving a change.
 
 - For **Docs and Slides**, ask for minutes from a recap or a presentation from an outline. A replacement changes every exact match. Review it again if the revision changed.
 - In **Sheets**, try “Analyze Budget!B2:C10.” Before editing, compare the old and new values for each cell. Formula cells are protected. Avoid simultaneous edits because you could lose changes made between the last check and the write.
