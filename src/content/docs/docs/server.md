@@ -21,7 +21,9 @@ COMPOSE_FILE=compose.yaml:deploy/compose/caddy.yaml
 WADDLEBY_HOST=pip.example.com
 ```
 
-In the generator, enter only the hostname. Waddleby uses the same HTTPS address for web settings, passkeys, Apple pairing and OAuth callbacks. :::joined
+In the generator, enter only the hostname. Waddleby uses the same HTTPS address for web settings, passkeys, Apple pairing and OAuth callbacks.
+
+:::joined
 The generator includes Caddy and mounts `deploy/Caddyfile` from the backend. Only Caddy publishes a port. It proxies HTTP and WebSocket traffic to `chat:8080` inside Docker.
 :::
 
